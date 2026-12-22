@@ -26,7 +26,7 @@ button{cursor:pointer;padding:0 14px}input[type=number]{appearance:textfield;-mo
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>try{const t=localStorage.getItem('dough-theme');if(t==='light'||t==='dark')document.documentElement.dataset.pick=t}catch{}</script></head><body><main>
 <style>
-.view,#theme{background:var(--surf)}.view{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:-10px 0 4px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}#theme{flex:0 0 44px;padding:0;display:grid;place-items:center;border:1px solid var(--line)}#theme [hidden]{display:none}.view button{border-radius:9px;color:var(--soft);position:relative}.view button[aria-pressed=true]{color:var(--bti);font-weight:600}
+.view,#theme{background:var(--surf)}.view{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:-10px 0 4px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}#theme{flex:0 0 44px;padding:0;display:grid;place-items:center;border:1px solid var(--line)}#theme [hidden]{display:none}.view button{border-radius:9px;color:var(--soft);position:relative}
 nav{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--line)}
 nav button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0;border-radius:0;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;max-width:100%;overflow-wrap:anywhere;text-align:left}
 nav button[aria-pressed=true]{color:var(--ink);font-weight:650}nav button:hover{color:var(--ink)}nav .drag{opacity:.55;cursor:grabbing}nav.on *{cursor:grabbing}
@@ -39,7 +39,7 @@ input[type=range]:disabled{opacity:.35;pointer-events:none}#lock{display:inline-
 /* Motion: short, quiet, and off under reduced motion (rule at the top) */
 :root{--ease:cubic-bezier(.22,.8,.26,1);interpolate-size:allow-keywords}
 button{transition:color .25s,background-color .25s,opacity .25s,transform .18s var(--ease)}button:active{transform:scale(.96)}.view button:active,nav button:active,.rw:active{transform:none}
-.view{position:relative}.pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:9px;background:var(--btn);transform:translateX(calc(var(--i,1)*100%));transition:transform .42s var(--ease)}
+.view{position:relative}.pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:9px;background:var(--btn);transform:translateX(calc(var(--i,1)*100%));transition:transform .42s var(--ease);overflow:hidden;pointer-events:none;z-index:1}.pill>span{display:grid;grid-template-columns:repeat(4,1fr);width:400%;height:100%;align-items:center;text-align:center;color:var(--bti);font-size:15px;font-weight:600;transform:translateX(calc(var(--i,1)*-25%));transition:inherit}.pill i{font-style:normal}
 #tabwrap{position:relative}#ink{position:absolute;left:0;top:0;width:1px;height:3px;border-radius:2px;background:var(--acc);transform-origin:0 0;opacity:0;pointer-events:none}#ink.go{transition:transform .42s var(--ease),width .42s var(--ease),opacity .2s}nav.on+#ink{opacity:0!important}
 input[type=range]{appearance:none;-webkit-appearance:none;background:none;border-radius:0;touch-action:pan-y;cursor:pointer;--fill:linear-gradient(90deg,var(--acc) calc(11px + var(--p,0)*(100% - 22px)),var(--line) 0)}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--fill)}input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--fill)}
@@ -63,10 +63,11 @@ footer{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:36px;border-top:1px sol
 .bub{animation:bub var(--t,3s) infinite ease-in}@keyframes bub{0%{transform:none;opacity:0}20%{opacity:.9}100%{transform:translateY(-22px);opacity:0}}.zz{animation:zz 3.200s infinite}@keyframes zz{0%{opacity:0;transform:none}40%{opacity:.8}100%{opacity:0;transform:translate(6px,-12px)}}
 #fill{animation:breathe 3.600s infinite alternate ease-in-out}@keyframes breathe{to{transform:translateY(-1.500px)}}
 .puff{position:fixed;z-index:9;width:9px;height:9px;border-radius:50%;background:light-dark(#fff,#f4ecd2);pointer-events:none}
+.stage{position:fixed;inset:0;overflow:hidden;z-index:4;pointer-events:none}
 #note{min-height:24px;font-size:15px}#note button{text-decoration:underline;padding:0 6px;min-height:24px}
 </style>
-<div class="topbar" id="topbar"><div class="view" role="group" aria-label="View"><span class="pill" id="pill"></span><button data-v="levain">Levain</button><button data-v="recipe">Recipe</button><button data-v="schedule">Schedule</button><button data-v="baking">Baking</button></div><button id="theme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="moon" d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/><g id="sun"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button></div>
-<div id="tabwrap"><nav id="tabs" aria-label="Defaults"></nav><span id="ink"></span></div>
+<div class="topbar" id="topbar"><div class="view" role="group" aria-label="View"><span class="pill" id="pill" aria-hidden="true"><span><i>Levain</i><i>Recipe</i><i>Schedule</i><i>Baking</i></span></span><button data-v="levain">Levain</button><button data-v="recipe">Recipe</button><button data-v="schedule">Schedule</button><button data-v="baking">Baking</button></div><button id="theme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="moon" d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/><g id="sun"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button></div>
+<div id="page"><div id="tabwrap"><nav id="tabs" aria-label="Defaults"></nav><span id="ink"></span></div>
 <div class="head" id="head"><input id="name" aria-label="Name of this default" maxlength="50" autocomplete="off" spellcheck="false">
 <div class="act"><button id="left" aria-label="Move this default earlier" title="Move earlier">←</button><button id="right" aria-label="Move this default later" title="Move later">→</button><button id="save">Save changes</button><button id="undo">Undo changes</button><button id="del">Delete</button></div></div>
 <p id="note" class="soft" role="status"></p>
@@ -146,7 +147,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 </section>
 <section><h2 class="big">Oven steps</h2><div id="bake"></div><div class="adds"><button id="addpre">+ Add preheat</button><button id="addbake">+ Add baking step</button></div></section>
 </div>
-<footer><button id="share">Share this recipe</button><button id="backup">Back up</button><button id="restore">Restore</button><button id="install" hidden>Install app</button><input type="file" id="file" accept=".json,application/json" hidden></footer></main>
+<footer><button id="share">Share this recipe</button><button id="backup">Back up</button><button id="restore">Restore</button><button id="install" hidden>Install app</button><input type="file" id="file" accept=".json,application/json" hidden></footer></div></main>
 <button id="bar" tabindex="-1"><span class="sr">Go to the result</span><div id="barin"></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><p id="say" class="sr" role="status"></p>
 
 <script src="recipes.js"></script>
@@ -208,7 +209,7 @@ let done=new Map(),doneAt=0;
 const TICK='<i class="ck"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.500l2.700 2.700L10 3.500"/></svg></i>';
 // Keyed list: rows keep their element, new ones ease in, the others move aside
 function flow(box,items){const old=new Map([...box.children].map(e=>[e.dataset.k,e])),had=old.size,move=!calm.matches&&box.offsetParent,was=new Map();if(move)for(const e of box.children)was.set(e,e.offsetTop);
- let next=box.firstElementChild;for(const x of items){let e=old.get(x.k);if(!e){e=document.createElement('li');e.dataset.k=x.k;e.className=x.c;e.innerHTML=x.c==='r'?`<button class="rw" data-tick="${esc(x.k)}">${TICK}<span></span><b></b></button>`:x.c==='h'?'<h2></h2>':x.c==='tot'?'<span></span><b></b>':'<span></span>';if(had&&move)e.classList.add('in')}
+ let next=box.firstElementChild;for(const x of items){let e=old.get(x.k);if(!e){e=document.createElement('li');e.dataset.k=x.k;e.className=x.c;e.innerHTML=x.c==='r'?`<button class="rw" data-tick="${esc(x.k)}">${TICK}<span></span><b></b></button>`:x.c==='h'?'<h2></h2>':x.c==='tot'?'<span></span><b></b>':'<span></span>';if(had&&move){e.classList.add('in');e.addEventListener('animationend',()=>e.classList.remove('in'),{once:true})}}
   old.delete(x.k);if(e!==next)box.insertBefore(e,next);else next=next.nextElementSibling;
   const t=e.querySelector('span,h2');if(t.textContent!==x.n)t.textContent=x.n;if(x.g!=null)roll(e.querySelector('b'),x.g);
   if(x.c==='r'){const d=done.get(x.k);if(d!=null&&Math.abs(d-x.g)>Math.max(.05,x.g*.005))done.delete(x.k);e.firstChild.setAttribute('aria-pressed',done.has(x.k))}}
@@ -416,16 +417,33 @@ $('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname'
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&dirty(A())){e.preventDefault();save()}});
 function bump(d){if(d.f){const f=S.feed+ +d.f,w=S.fwater+ +d.f;if(f>=.5&&f<=50&&w>=.2){S.feed=f;set('fwater',w)}}else{const[k,x]=d.s.split(',');set(k,S[k]+ +x)}}
 const goView=v=>{S.view=v;note('');tabs();render();scrollTo(0,0)};
-// Swipe left or right anywhere but on a slider to move between the views. The highlight follows the finger
-{let g=null;const area=()=>$('v-'+S.view),end=()=>{if(!g)return;$('pill').style.transition='';$('pill').style.setProperty('--i',OK.view.indexOf(S.view));const a=g.el;a.style.transition=calm.matches?'':'transform .25s cubic-bezier(.22,.8,.26,1)';a.style.transform='';setTimeout(()=>a.style.transition='',260);g=null};
- addEventListener('touchstart',e=>{const t=e.touches[0],x=e.target;if(g)end();if(e.touches.length>1||!x.closest?.('main')||x.closest('input[type=range]:not(:disabled),[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;g={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:0,el:area()}},{passive:true});
- addEventListener('touchmove',e=>{if(!g)return;if(drag||e.touches.length>1){end();return}const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
-  if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){g=null;return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.5)return;g.on=1;$('pill').style.transition='none'}
-  g.dx=dx;const i=OK.view.indexOf(S.view),n=OK.view.length-1,stop=dx>0&&i===0||dx<0&&i===n,f=Math.max(-1,Math.min(1,-dx/innerWidth*1.4))*(stop?.12:1);
-  $('pill').style.setProperty('--i',i+f);if(!calm.matches)g.el.style.transform=`translateX(${dx*(stop?.08:.3)}px)`},{passive:true});
- addEventListener('touchend',()=>{if(!g)return;const{dx,on,t,el}=g,quick=Math.abs(dx)/Math.max(1,Date.now()-t)>.25&&Math.abs(dx)>36,to=OK.view[OK.view.indexOf(S.view)+(dx<0?1:-1)];
-  if(on&&to&&(quick||Math.abs(dx)>innerWidth*.22)){$('pill').style.transition='';el.style.transform='';g=null;document.activeElement?.blur();goView(to)}else end()});
- addEventListener('touchcancel',end)}
+// Swipe left or right anywhere but on a slider. The neighbouring view is copied beside this one, both follow the finger,
+// and on release they glide the rest of the way; only then does the page itself change
+{let g=null;const page=$('page'),pill=x=>$('pill').style.setProperty('--i',x);
+ // A still picture of another view, as it looks at the top of the page
+ const peek=v=>{const keep=S.view,top=page.getBoundingClientRect(),q={left:top.left,width:top.width,y:top.top+scrollY};S.view=v;render();const c=page.cloneNode(true),a=page.querySelectorAll('input,select'),b=c.querySelectorAll('input,select');
+  a.forEach((x,i)=>{if(x.type!=='file'){b[i].value=x.value;b[i].checked=x.checked}});S.view=keep;render();c.style.transform='';for(const e of c.querySelectorAll('.in'))e.classList.remove('in');
+  const st=document.createElement('div');st.className='stage';st.inert=true;st.append(c);c.style.cssText=`position:absolute;left:${q.left}px;width:${q.width}px;top:${q.y}px`;return st};
+ const place=(dx,ms)=>{const W=innerWidth,t=ms?`transform ${ms}ms cubic-bezier(.25,.7,.3,1)`:'none';page.style.transition=t;page.style.transform=dx?`translate3d(${dx}px,0,0)`:ms?'translate3d(0,0,0)':'';
+  for(const[k,st]of g.side){const c=st.firstChild;c.style.transition=t;c.style.transform=`translate3d(${dx+k*W}px,0,0)`}
+  $('pill').style.transition=ms?t:'none';const n=OK.view.length-1;pill(Math.max(-.06,Math.min(n+.06,g.i-dx/W)))};
+ const clean=()=>{for(const st of g.side.values())st.remove();page.style.transition=page.style.transform='';$('pill').style.transition='none';const to=g.to;g.off();g=null;if(to)goView(to);pill(OK.view.indexOf(S.view));void $('pill').offsetWidth;$('pill').style.transition='';barShow()};
+ const start=e=>{const t=e.touches[0],x=e.target;if(g?.out){clearTimeout(g.out);clean()}else if(g)return;
+  if(e.touches.length>1||!x.closest?.('main')||x.closest('input[type=range]:not(:disabled),[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;
+  // Listening on the touched element itself: it keeps getting the moves even if a redraw replaces it
+  const off=()=>{x.removeEventListener('touchmove',move);x.removeEventListener('touchend',up);x.removeEventListener('touchcancel',up)};
+  g={x:t.clientX,y:t.clientY,on:0,dx:0,i:OK.view.indexOf(S.view),side:new Map(),log:[],off};x.addEventListener('touchmove',move,{passive:true});x.addEventListener('touchend',up);x.addEventListener('touchcancel',up)};
+ const move=e=>{if(!g||g.out)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(!g.on){if(drag||e.touches.length>1||Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){g.off();g=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.4)return;
+   g.on=1;g.x=t.clientX;document.activeElement?.blur();$('bar').classList.remove('up');$('topbar').classList.remove('away')}
+  let d=t.clientX-g.x;const k=d<0?1:-1,v=OK.view[g.i+k];g.log.push([e.timeStamp,t.clientX]);if(g.log.length>6)g.log.shift();
+  if(!v)d*=.22;else if(!g.side.has(k)&&d&&!calm.matches){const st=peek(v);$('bar').classList.remove('up');g.side.set(k,st);document.querySelector('main').append(st)}
+  g.dx=d;if(!calm.matches)place(d)};
+ const up=e=>{if(!g||g.out)return;if(!g.on){g.off();g=null;return}
+  const a=g.log[0],b=g.log.at(-1),sp=b[0]>a[0]&&e.timeStamp-b[0]<80?(b[1]-a[1])/(b[0]-a[0]):0,k=g.dx<0?1:-1,v=OK.view[g.i+k],W=innerWidth;
+  const go=e.type==='touchend'&&v&&(Math.abs(sp)>.3?Math.sign(sp)===-k:Math.abs(g.dx)>W*.35);if(go)g.to=v;if(calm.matches){g.out=1;clean();return}
+  const end=go?-k*W:0,left=Math.abs(end-g.dx),ms=Math.round(Math.min(340,Math.max(160,left/Math.max(.9,Math.abs(sp))*1.3)));place(end,ms);g.out=setTimeout(clean,ms+20)};
+ addEventListener('touchstart',start,{passive:true})}
 // Double click or double tap on a slider: back to 0, or, where 0 makes no sense (hydration, temperatures), to the saved or starting value
 let tapAt=0,tapOn=null,twice=null;
 document.addEventListener('pointerdown',e=>{const x=e.target;twice=null;
