@@ -1,0 +1,39 @@
+// Keeps each person's recipes on their own device, in the browser's storage. Nothing is sent anywhere.
+{
+const KEY = 'dough-db', subs = [];
+let mem = null;
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || mem } catch { return mem } };
+const save = all => { mem = all; localStorage.setItem(KEY, JSON.stringify(all)); tell() };
+const doc = (id, data) => ({ id, exists: data !== undefined, data: () => data, metadata: { fromCache: false } });
+const list = col => { const c = (read() || {})[col] || {}; return { docs: Object.keys(c).map(id => doc(id, c[id])), metadata: { fromCache: false } } };
+const one = (col, id) => doc(id, ((read() || {})[col] || {})[id]);
+const tell = () => setTimeout(() => subs.forEach(f => f()));
+const change = async (col, id, fn) => {
+  const all = structuredClone(read() || {});
+  all[col] ||= {};
+  const v = fn(all[col][id]);
+  if (v === undefined) delete all[col][id]; else all[col][id] = v;
+  save(all);
+};
+const ref = (col, id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)) => ({
+  id,
+  set: data => change(col, id, () => structuredClone(data)),
+  update: data => change(col, id, old => ({ ...old, ...data })),
+  delete: () => change(col, id, () => undefined),
+  onSnapshot: next => { const f = () => next(one(col, id)); subs.push(f); setTimeout(f) },
+});
+// First visit: start with the recipes in recipes.js
+if (!read()) {
+  const defaults = {};
+  window.STARTER_RECIPES.forEach((r, i) => { defaults['start-' + i] = { ...r, at: i + 1 } });
+  mem = { defaults };
+  try { localStorage.setItem(KEY, JSON.stringify(mem)) } catch {}
+}
+addEventListener('storage', e => { if (e.key === KEY) tell() });
+// Ask the browser not to clear the recipes when space runs low
+navigator.storage?.persist?.().catch(() => {});
+window.doughStore = {
+  doc: path => ref(...path.split('/')),
+  collection: col => ({ doc: id => ref(col, id), onSnapshot: next => { const f = () => next(list(col)); subs.push(f); setTimeout(f) } }),
+};
+}
