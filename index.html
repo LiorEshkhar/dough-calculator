@@ -47,6 +47,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--knob);border:2px solid var(--acc);box-shadow:0 1px 4px #0003;transition:transform .2s var(--ease),box-shadow .2s}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.22);box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 20%,transparent)}input[type=range]:active::-moz-range-thumb{transform:scale(1.22);box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 20%,transparent)}
 input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent)}
+/* Touch: the slider itself ignores the finger, so scrolling over it is safe; script moves it after a hold */
+@media(pointer:coarse){input[type=range]{pointer-events:none}.f{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input[type=range].arm::-webkit-slider-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 32%,transparent);transition:box-shadow .5s linear}input[type=range].hot::-webkit-slider-thumb{transform:scale(1.35);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 32%,transparent)}
+input[type=range].arm::-moz-range-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 32%,transparent);transition:box-shadow .5s linear}input[type=range].hot::-moz-range-thumb{transform:scale(1.35)}}
+.tip2{position:fixed;z-index:8;transform:translate(-50%,-100%);background:var(--btn);color:var(--bti);font-size:14px;padding:6px 12px;border-radius:9px;white-space:nowrap;pointer-events:none}
 details::details-content{block-size:0;overflow:clip;transition:block-size .36s var(--ease),content-visibility .36s allow-discrete}details[open]::details-content{block-size:auto}
 #save.ok{pointer-events:none}#save svg{vertical-align:-4px;margin-right:6px}#save path{stroke-dasharray:24;animation:draw .4s .05s var(--ease) both}@keyframes draw{from{stroke-dashoffset:24}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
@@ -417,6 +422,21 @@ $('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname'
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&dirty(A())){e.preventDefault();save()}});
 function bump(d){if(d.f){const f=S.feed+ +d.f,w=S.fwater+ +d.f;if(f>=.5&&f<=50&&w>=.2){S.feed=f;set('fwater',w)}}else{const[k,x]=d.s.split(',');set(k,S[k]+ +x)}}
 const goView=v=>{S.view=v;note('');tabs();render();scrollTo(0,0)};
+// On touchscreens a slider moves only after its circle was held for half a second, so scrolling cannot change it
+let held=null;const coarse=matchMedia('(pointer:coarse)');
+// The slider under a touch: anywhere along its track, with onKnob telling whether the circle itself was hit
+function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[type=range]');if(!x||el.closest('button,input,select'))return null;const q=x.getBoundingClientRect();if(cy<q.top-8||cy>q.bottom+8)return null;
+ const k=q.left+11+(x.value-x.min)/(x.max-x.min)*(q.width-22);return{x,q,k,onKnob:Math.abs(cx-k)<=28}}
+{let h=null,tipEl=null;const drop=()=>{if(!h)return;clearTimeout(h.t);h.x.classList.remove('arm','hot');h=held=null};
+ const hint=h=>{tipEl?.remove();const e=tipEl=document.createElement('span');e.className='tip2';e.textContent='Hold, then slide';e.style.left=Math.min(innerWidth-75,Math.max(75,h.k))+'px';e.style.top=h.q.top-8+'px';document.body.append(e);setTimeout(()=>e.remove(),1400)};
+ addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(e.target,t.clientX,t.clientY);if(!a?.onKnob||a.x.disabled)return;
+  h={...a,sx:t.clientX,sy:t.clientY};h.x.classList.add('arm');h.t=setTimeout(()=>{held=h;h.v=+h.x.value;h.x.classList.replace('arm','hot');document.activeElement?.blur();navigator.vibrate?.(12)},500)},{passive:true});
+ addEventListener('touchmove',e=>{if(!h)return;const t=e.touches[0],dx=t.clientX-h.sx,dy=t.clientY-h.sy;
+  if(!held){if(e.touches.length>1||Math.hypot(dx,dy)>9){if(Math.abs(dx)>Math.abs(dy))hint(h);drop()}return}
+  if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,lo+Math.round((h.v+dx/(h.q.width-22)*(hi-lo)-lo)/st)*st));
+  if(Math.abs(v-x.value)>st/2){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
+ for(const t of['touchend','touchcancel'])addEventListener(t,drop);
+ document.addEventListener('contextmenu',e=>{if(h)e.preventDefault()})}
 // Swipe left or right anywhere but on a slider. The neighbouring view is copied beside this one, both follow the finger,
 // and on release they glide the rest of the way; only then does the page itself change
 {let g=null;const page=$('page'),pill=x=>$('pill').style.setProperty('--i',x);
@@ -429,7 +449,7 @@ const goView=v=>{S.view=v;note('');tabs();render();scrollTo(0,0)};
   $('pill').style.transition=ms?t:'none';const n=OK.view.length-1;pill(Math.max(-.06,Math.min(n+.06,g.i-dx/W)))};
  const clean=()=>{for(const st of g.side.values())st.remove();page.style.transition=page.style.transform='';$('pill').style.transition='none';const to=g.to;g.off();g=null;if(to)goView(to);pill(OK.view.indexOf(S.view));void $('pill').offsetWidth;$('pill').style.transition='';barShow()};
  const start=e=>{const t=e.touches[0],x=e.target;if(g?.out){clearTimeout(g.out);clean()}else if(g)return;
-  if(e.touches.length>1||!x.closest?.('main')||x.closest('input[type=range]:not(:disabled),[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;
+  if(e.touches.length>1||!x.closest?.('main')||x.closest('input[type=range]:not(:disabled),[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;const sl=sliderAt(x,t.clientX,t.clientY);if(sl&&!sl.x.disabled)return;
   // Listening on the touched element itself: it keeps getting the moves even if a redraw replaces it
   const off=()=>{x.removeEventListener('touchmove',move);x.removeEventListener('touchend',up);x.removeEventListener('touchcancel',up)};
   g={x:t.clientX,y:t.clientY,on:0,dx:0,i:OK.view.indexOf(S.view),side:new Map(),log:[],off};x.addEventListener('touchmove',move,{passive:true});x.addEventListener('touchend',up);x.addEventListener('touchcancel',up)};
@@ -449,7 +469,7 @@ let tapAt=0,tapOn=null,twice=null;
 document.addEventListener('pointerdown',e=>{const x=e.target;twice=null;
  // On phones a tapped slider or button does not take the focus, and a focused field would keep showing its old number
  const on=document.activeElement;if(on?.type==='number'&&on!==x&&x.closest('button,input[type=range]'))on.blur();
- if(x.type!=='range'||e.button)return;const n=Date.now();if(tapOn===x&&n-tapAt<400){twice=x;tapOn=null}else{tapOn=x;tapAt=n}});
+ const y=x.type==='range'?x:e.pointerType==='touch'?sliderAt(x,e.clientX,e.clientY)?.x:null;if(!y||y.disabled||e.button)return;const n=Date.now();if(tapOn===y&&n-tapAt<400){twice=y;tapOn=null}else{tapOn=y;tapAt=n}});
 document.addEventListener('pointercancel',()=>{twice=tapOn=null});
 document.addEventListener('pointerup',()=>{const x=twice;twice=null;if(x)setTimeout(()=>{if(x.dataset.inc)setInc(x.dataset.inc,0);else{const k=key(x.id.slice(2)),lo=R[k][0];set(k,lo===0?0:dough.orig?.[k]??base[k])}})});
 // Holding − or + keeps counting, faster the longer it is held
