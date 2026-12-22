@@ -49,8 +49,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.22);box-shadow:
 input[type=range]:focus-visible{outline:0}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent)}
 /* Touch: the slider itself ignores the finger, so scrolling over it is safe; script moves it after a hold */
 @media(pointer:coarse){input[type=range]{pointer-events:none}.f{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-input[type=range].arm::-webkit-slider-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 32%,transparent);transition:box-shadow .2s linear}input[type=range].hot::-webkit-slider-thumb{transform:scale(1.35);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 32%,transparent)}
-input[type=range].arm::-moz-range-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 32%,transparent);transition:box-shadow .2s linear}input[type=range].hot::-moz-range-thumb{transform:scale(1.35)}}
+input[type=range].arm::-webkit-slider-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 32%,transparent);transition:box-shadow .1s linear}input[type=range].hot::-webkit-slider-thumb{transform:scale(1.35);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 32%,transparent)}
+input[type=range].arm::-moz-range-thumb{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 32%,transparent);transition:box-shadow .1s linear}input[type=range].hot::-moz-range-thumb{transform:scale(1.35)}}
 .tip2{position:fixed;z-index:8;transform:translate(-50%,-100%);background:var(--btn);color:var(--bti);font-size:14px;padding:6px 12px;border-radius:9px;white-space:nowrap;pointer-events:none}
 details::details-content{block-size:0;overflow:clip;transition:block-size .36s var(--ease),content-visibility .36s allow-discrete}details[open]::details-content{block-size:auto}
 #save.ok{pointer-events:none}#save svg{vertical-align:-4px;margin-right:6px}#save path{stroke-dasharray:24;animation:draw .4s .05s var(--ease) both}@keyframes draw{from{stroke-dashoffset:24}}
@@ -422,7 +422,7 @@ $('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname'
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&dirty(A())){e.preventDefault();save()}});
 function bump(d){if(d.f){const f=S.feed+ +d.f,w=S.fwater+ +d.f;if(f>=.5&&f<=50&&w>=.2){S.feed=f;set('fwater',w)}}else{const[k,x]=d.s.split(',');set(k,S[k]+ +x)}}
 const goView=v=>{S.view=v;note('');tabs();render();scrollTo(0,0)};
-// On touchscreens a slider moves only after its circle was held for 0.2 s, so scrolling cannot change it
+// On touchscreens a slider moves only after its circle was held for 0.1 s, so scrolling cannot change it
 let held=null;const coarse=matchMedia('(pointer:coarse)');
 // The slider under a touch: anywhere along its track, with onKnob telling whether the circle itself was hit
 function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[type=range]');if(!x||el.closest('button,input,select'))return null;const q=x.getBoundingClientRect();if(cy<q.top-8||cy>q.bottom+8)return null;
@@ -430,7 +430,7 @@ function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[typ
 {let h=null,tipEl=null;const drop=()=>{if(!h)return;clearTimeout(h.t);h.x.classList.remove('arm','hot');h=held=null};
  const hint=h=>{tipEl?.remove();const e=tipEl=document.createElement('span');e.className='tip2';e.textContent='Hold, then slide';e.style.left=Math.min(innerWidth-75,Math.max(75,h.k))+'px';e.style.top=h.q.top-8+'px';document.body.append(e);setTimeout(()=>e.remove(),1400)};
  addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(e.target,t.clientX,t.clientY);if(!a?.onKnob)return;
-  h={...a,sx:t.clientX,sy:t.clientY};h.x.classList.add('arm');h.t=setTimeout(()=>{held=h;h.v=+h.x.value;h.x.classList.replace('arm','hot');document.activeElement?.blur();navigator.vibrate?.(12)},200)},{passive:true});
+  h={...a,sx:t.clientX,sy:t.clientY};h.x.classList.add('arm');h.t=setTimeout(()=>{held=h;h.v=+h.x.value;h.x.classList.replace('arm','hot');document.activeElement?.blur();navigator.vibrate?.(12)},100)},{passive:true});
  addEventListener('touchmove',e=>{if(!h)return;const t=e.touches[0],dx=t.clientX-h.sx,dy=t.clientY-h.sy;
   if(!held){if(e.touches.length>1||Math.hypot(dx,dy)>9){if(Math.abs(dx)>Math.abs(dy))hint(h);drop()}return}
   if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,lo+Math.round((h.v+dx/(h.q.width-22)*(hi-lo)-lo)/st)*st));
