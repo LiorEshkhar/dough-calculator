@@ -13,12 +13,12 @@
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 /* Palette: lime cream dde392, dry sage afbe8f, dusty olive 7d8570 and 646f58, dark khaki 504b3a */
-:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#171a10);--surf:light-dark(#fafbf2,#202417);--ink:light-dark(#37342a,#f0eddc);--soft:light-dark(#5b6450,#b0b492);--line:light-dark(#7d857065,#747a4c66);--acc:light-dark(#646f58,#a2aa66);--panel:light-dark(#c9d5a8,#323a20);--pline:light-dark(#646f5870,#939a5e4d);--psoft:light-dark(#474e3c,#c2c6a3);--pnum:light-dark(#37342a,#e8deae);--btn:light-dark(#504b3a,#5d673a);--bti:light-dark(#fff,#ffffff);--knob:light-dark(#fff,#e9e6cf)}
+:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#0c0e07);--surf:light-dark(#fafbf2,#171a10);--ink:light-dark(#37342a,#f0eddc);--soft:light-dark(#5b6450,#b0b492);--line:light-dark(#7d857065,#747a4c66);--acc:light-dark(#646f58,#a2aa66);--panel:light-dark(#c9d5a8,#323a20);--pline:light-dark(#646f5870,#939a5e4d);--psoft:light-dark(#474e3c,#c2c6a3);--pnum:light-dark(#37342a,#e8deae);--btn:light-dark(#504b3a,#5d673a);--bti:light-dark(#fff,#ffffff);--knob:light-dark(#fff,#e9e6cf)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,18px) 64px}
+html{overscroll-behavior-x:none}main{touch-action:pan-y pinch-zoom;max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,18px) 64px}
 h1,h2,p{margin:0}h2{font-size:17px;font-weight:600}[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;margin:0}
 button{cursor:pointer;padding:0 14px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
@@ -415,6 +415,17 @@ $('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname'
  const el=[...document.querySelectorAll('#inc input[type=number]')].find(x=>same(x.dataset.inc,n));el?.focus();el?.select()});
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter'&&dirty(A())){e.preventDefault();save()}});
 function bump(d){if(d.f){const f=S.feed+ +d.f,w=S.fwater+ +d.f;if(f>=.5&&f<=50&&w>=.2){S.feed=f;set('fwater',w)}}else{const[k,x]=d.s.split(',');set(k,S[k]+ +x)}}
+const goView=v=>{S.view=v;note('');tabs();render();scrollTo(0,0)};
+// Swipe left or right anywhere but on a slider to move between the views. The highlight follows the finger
+{let g=null;const area=()=>$('v-'+S.view),end=()=>{if(!g)return;$('pill').style.transition='';$('pill').style.setProperty('--i',OK.view.indexOf(S.view));const a=g.el;a.style.transition=calm.matches?'':'transform .25s cubic-bezier(.22,.8,.26,1)';a.style.transform='';setTimeout(()=>a.style.transition='',260);g=null};
+ addEventListener('touchstart',e=>{const t=e.touches[0],x=e.target;if(g)end();if(e.touches.length>1||!x.closest?.('main')||x.closest('input[type=range]:not(:disabled),[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;g={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:0,el:area()}},{passive:true});
+ addEventListener('touchmove',e=>{if(!g)return;if(drag||e.touches.length>1){end();return}const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){g=null;return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.5)return;g.on=1;$('pill').style.transition='none'}
+  g.dx=dx;const i=OK.view.indexOf(S.view),n=OK.view.length-1,stop=dx>0&&i===0||dx<0&&i===n,f=Math.max(-1,Math.min(1,-dx/innerWidth*1.4))*(stop?.12:1);
+  $('pill').style.setProperty('--i',i+f);if(!calm.matches)g.el.style.transform=`translateX(${dx*(stop?.08:.3)}px)`},{passive:true});
+ addEventListener('touchend',()=>{if(!g)return;const{dx,on,t,el}=g,quick=Math.abs(dx)/Math.max(1,Date.now()-t)>.25&&Math.abs(dx)>36,to=OK.view[OK.view.indexOf(S.view)+(dx<0?1:-1)];
+  if(on&&to&&(quick||Math.abs(dx)>innerWidth*.22)){$('pill').style.transition='';el.style.transform='';g=null;document.activeElement?.blur();goView(to)}else end()});
+ addEventListener('touchcancel',end)}
 // Double click or double tap on a slider: back to 0, or, where 0 makes no sense (hydration, temperatures), to the saved or starting value
 let tapAt=0,tapOn=null,twice=null;
 document.addEventListener('pointerdown',e=>{const x=e.target;twice=null;
@@ -436,7 +447,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if((d.s||d.f)&&Date.now()-heldAt<400)return;
  if(d.t){if(Date.now()-moved<80)return;const X=A(),x=X.D.find(x=>x.id===d.t);if(!x)return;const old=dirty(X)?{v:pack(X,S),cur:X.cur,orig:X.orig}:null;load(X,x);
   if(old)note(`Unsaved changes to ${old.orig[X.nk]} were set aside.`,()=>{S={...S,...old.v};X.cur=old.cur;X.orig=old.orig;tabs();render();note('')});else note('')}
- else if(d.v){if(d.v===S.view)scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});else{b.blur();S.view=d.v;note('');tabs();render();scrollTo(0,0)}}
+ else if(d.v){if(d.v===S.view)scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});else{b.blur();goView(d.v)}}
  else if(d.m){S.fmode=d.m;render()}
  else if(b.id==='lock'){S.lock=!S.lock;render()}
  else if(b.id==='pace0')setPace(1);
@@ -467,7 +478,7 @@ async function copy(b,t){const was=b.dataset.was??=b.textContent;try{await navig
  let pick=root.dataset.pick||null;const now=()=>pick||auto();
  // The page around this one may set color-scheme on the root itself, so a picked theme is set there too, with priority
  const show=()=>{const st=root.style;if(pick){if(st.getPropertyValue('color-scheme')!==pick||st.getPropertyPriority('color-scheme')!=='important')st.setProperty('color-scheme',pick,'important')}else if(st.getPropertyPriority('color-scheme')==='important')st.removeProperty('color-scheme');
-  const d=now()==='dark',t=d?'Switch to light theme':'Switch to dark theme';$('sun').toggleAttribute('hidden',!d);$('moon').toggleAttribute('hidden',d);$('theme').title=t;document.querySelector('meta[name=theme-color]').content=d?'#171a10':'#f1f4e2';$('theme').setAttribute('aria-label',t)};
+  const d=now()==='dark',t=d?'Switch to light theme':'Switch to dark theme';$('sun').toggleAttribute('hidden',!d);$('moon').toggleAttribute('hidden',d);$('theme').title=t;document.querySelector('meta[name=theme-color]').content=d?'#0c0e07':'#f1f4e2';$('theme').setAttribute('aria-label',t)};
  $('theme').addEventListener('click',()=>{const t=now()==='dark'?'light':'dark',back=t===auto();const turn=()=>{pick=back?null:t;if(back)delete root.dataset.pick;else root.dataset.pick=t;show()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(turn);else turn();try{back?localStorage.removeItem('dough-theme'):localStorage.setItem('dough-theme',t)}catch{}});
  mq.addEventListener('change',show);const seen=new MutationObserver(show);seen.observe(root,{attributes:true,attributeFilter:['data-theme','style','class']});show()}
 
