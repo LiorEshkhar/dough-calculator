@@ -1,7 +1,7 @@
 {
  "id": "./",
  "name": "Dough calculator",
- "short_name": "Dough",
+ "short_name": "Dough calculator",
  "description": "Ingredient weights, levain, schedule and baking steps.",
  "start_url": "./",
  "scope": "./",
