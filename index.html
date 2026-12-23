@@ -13,7 +13,7 @@
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 /* Palette: lime cream dde392, dry sage afbe8f, dusty olive 7d8570 and 646f58, dark khaki 504b3a */
-:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#141615);--surf:light-dark(#fafbf2,#1c2421);--ink:light-dark(#37342a,#ece9e0);--soft:light-dark(#5b6450,#9fb0a6);--line:light-dark(#7d857065,#5f7a6c59);--acc:light-dark(#646f58,#cba765);--panel:light-dark(#c9d5a8,#22302a);--pline:light-dark(#646f5870,#7d9a8a47);--psoft:light-dark(#474e3c,#a9bdb1);--pnum:light-dark(#37342a,#e6c98d);--btn:light-dark(#504b3a,#3f5f50);--bti:light-dark(#fff,#f4f1e6);--knob:light-dark(#fff,#e9dcc0)}
+:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#191c1a);--surf:light-dark(#fafbf2,#252a26);--ink:light-dark(#37342a,#e8e8df);--soft:light-dark(#5b6450,#b0b3a8);--line:light-dark(#7d857065,#414841);--acc:light-dark(#646f58,#9eae98);--panel:light-dark(#c9d5a8,#2d342e);--pline:light-dark(#646f5870,#414841);--psoft:light-dark(#474e3c,#b0b3a8);--pnum:light-dark(#37342a,#e8e8df);--btn:light-dark(#504b3a,#39433a);--bti:light-dark(#fff,#e8e8df);--knob:light-dark(#fff,#e8e8df)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -89,9 +89,9 @@ footer{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:36px;border-top:1px sol
 .res h2{margin:22px 0 2px}.res h2:first-child{margin-top:0}.tot{display:flex;justify-content:space-between;padding-top:14px;font-weight:600}
 .amt li.h,.amt li.s,.amt li.warn{display:block;padding:0;border:0}.amt li.h h2{margin:22px 0 2px}.amt li.h:first-child h2{margin-top:0}.amt li.warn{margin-top:10px}.amt li.tot{border:0;padding:14px 0 0}.amt li.tot b{font-size:16px;color:inherit}.amt li.r{padding:0}
 .rw{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-radius:6px}.rw span{flex:1;overflow-wrap:anywhere}.rw span,.rw b{transition:opacity .3s}.rw[aria-pressed=true] span,.rw[aria-pressed=true] b{opacity:.42}
-.ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--pline);display:grid;place-items:center;transition:background-color .25s,border-color .25s}.ck svg{width:12px;height:12px;stroke:var(--panel);stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}[aria-pressed=true] .ck{background:var(--psoft);border-color:var(--psoft)}[aria-pressed=true] .ck svg{stroke-dashoffset:0}
+.ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid light-dark(var(--pline),var(--psoft));display:grid;place-items:center;transition:background-color .25s,border-color .25s}.ck svg{width:12px;height:12px;stroke:var(--panel);stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}[aria-pressed=true] .ck{background:var(--psoft);border-color:var(--psoft)}[aria-pressed=true] .ck svg{stroke-dashoffset:0}
 .amt .in{animation:arrive .42s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(-8px)}}.untick{color:var(--psoft);padding:0;text-decoration:underline;text-underline-offset:3px}
-.cp{border:1px solid var(--ink);margin-top:18px;width:100%}
+.cp{border:1px solid light-dark(var(--ink),var(--acc));margin-top:18px;width:100%}
 </style>
 <div class="grid" id="v-recipe">
 <section>
@@ -539,7 +539,7 @@ async function copy(b,t){const was=b.dataset.was??=b.textContent;try{await navig
  let pick=root.dataset.pick||null;const now=()=>pick||auto();
  // The page around this one may set color-scheme on the root itself, so a picked theme is set there too, with priority
  const show=()=>{const st=root.style;if(pick){if(st.getPropertyValue('color-scheme')!==pick||st.getPropertyPriority('color-scheme')!=='important')st.setProperty('color-scheme',pick,'important')}else if(st.getPropertyPriority('color-scheme')==='important')st.removeProperty('color-scheme');
-  const d=now()==='dark',t=d?'Switch to light theme':'Switch to dark theme';$('sun').toggleAttribute('hidden',!d);$('moon').toggleAttribute('hidden',d);$('theme').title=t;document.querySelector('meta[name=theme-color]').content=d?'#141615':'#f1f4e2';$('theme').setAttribute('aria-label',t)};
+  const d=now()==='dark',t=d?'Switch to light theme':'Switch to dark theme';$('sun').toggleAttribute('hidden',!d);$('moon').toggleAttribute('hidden',d);$('theme').title=t;document.querySelector('meta[name=theme-color]').content=d?'#191c1a':'#f1f4e2';$('theme').setAttribute('aria-label',t)};
  $('theme').addEventListener('click',()=>{const t=now()==='dark'?'light':'dark',back=t===auto();const turn=()=>{pick=back?null:t;if(back)delete root.dataset.pick;else root.dataset.pick=t;show()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(turn);else turn();try{back?localStorage.removeItem('dough-theme'):localStorage.setItem('dough-theme',t)}catch{}});
  mq.addEventListener('change',show);const seen=new MutationObserver(show);seen.observe(root,{attributes:true,attributeFilter:['data-theme','style','class']});show()}
 
