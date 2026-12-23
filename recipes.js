@@ -66,5 +66,66 @@ window.STARTER_RECIPES = [
    "shyd": 100,
    "prep": 30,
    "name": "Sourdough loaf"
+  },
+  {
+   "mode": "pieces",
+   "n": 4,
+   "w": 200,
+   "hyd": 70,
+   "salt": 2,
+   "leaven": "starter",
+   "starter": 25,
+   "sunit": "%",
+   "shyd": 100,
+   "steps": [
+    {
+     "n": "Fold",
+     "t": "30 min",
+     "x": 3,
+     "r": ""
+    },
+    {
+     "n": "Bulk rise",
+     "t": "5 h",
+     "x": 1,
+     "r": "bulk"
+    },
+    {
+     "n": "Divide and shape into balls",
+     "t": "15 min",
+     "x": 1,
+     "r": "fix"
+    },
+    {
+     "n": "Proof, covered",
+     "t": "2 h",
+     "x": 1,
+     "r": "proof"
+    },
+    {
+     "n": "Stretch and top",
+     "t": "10 min",
+     "x": 1,
+     "r": "fix"
+    }
+   ],
+   "bake": [
+    {
+     "k": "pre",
+     "n": "Preheat with a stone or steel",
+     "c": 250,
+     "m": 45,
+     "s": false
+    },
+    {
+     "k": "bake",
+     "n": "Bake each pizza",
+     "c": 250,
+     "m": 8,
+     "s": false
+    }
+   ],
+   "tmode": "temp",
+   "name": "Pizza"
   }
 ];
