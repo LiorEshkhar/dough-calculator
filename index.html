@@ -130,12 +130,12 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <section class="res" aria-label="Ingredients"><button id="round" role="switch" aria-checked="false"><span>Round amounts</span><i></i></button><ul id="out" class="amt"></ul><button class="untick" data-clear="o" hidden>Untick all</button><button id="copy" class="cp">Copy recipe</button><button id="share" class="cp">Share recipe</button></section></div>
 <style>
 #start{text-align:right;font-weight:600;font-size:20px;padding:0}.sub select{min-height:38px;color:var(--ink);font-weight:600;flex:none}.sub input[readonly]{border-color:transparent;color:var(--acc)}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.tri label{color:var(--soft);display:flex;flex-direction:column;justify-content:space-between}.tri input{width:100%;font-size:24px;font-weight:600;padding:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.tri label{color:var(--soft);display:flex;flex-direction:column;justify-content:space-between}.gr{position:relative;display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.gr input{font-variant-numeric:tabular-nums}.gr i{position:absolute;left:calc(var(--n,2)*1ch + .28em);top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft);pointer-events:none}.tri input{width:100%;font-size:24px;font-weight:600;padding:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink)}
 .big{font-size:21px;font-weight:650;display:flex;justify-content:space-between;margin-bottom:8px}.big b{font-size:16px;font-weight:600;color:var(--soft)}.res .line li{display:grid;grid-template-columns:92px minmax(0,1fr) auto}.res .line b{font-size:19px}.res .line small{font-size:15px;color:var(--psoft)}.line span{overflow-wrap:anywhere}
 </style>
 <div class="grid" id="v-levain">
 <section>
-  <div class="tri"><label>Have now<input type="number" enterkeyhint="done" step="any" id="have"></label><label>For the dough<input type="number" enterkeyhint="done" step="any" id="use"></label><label>Leftover<input type="number" enterkeyhint="done" step="any" id="rest"></label></div>
+  <div class="tri"><label>Have now<span class="gr"><input type="number" enterkeyhint="done" step="any" id="have"><i>g</i></span></label><label>For the dough<span class="gr"><input type="number" enterkeyhint="done" step="any" id="use"><i>g</i></span></label><label>Leftover<span class="gr"><input type="number" enterkeyhint="done" step="any" id="rest"><i>g</i></span></label></div>
   <div class="mode"><div class="seg" role="group" aria-label="What to set"><button data-m="all">No discard</button><button data-m="ratio">Set peak time</button><button data-m="time">Set ratio</button></div></div>
   <div id="ratiobox"><div class="ratio" role="group" aria-label="Feeding ratio"><button data-f="-1" id="less" aria-label="One part less flour and water">−</button><span><i>Starter</i><b>1</b></span><em>:</em><label><i>Flour</i><input type="number" enterkeyhint="done" step="any" id="feed"></label><em>:</em><label><i>Water</i><input type="number" enterkeyhint="done" step="any" id="fwater"></label><button data-f="1" aria-label="One part more flour and water">+</button></div></div>
   <div id="plan"></div>
@@ -192,6 +192,8 @@ function clean(o,from=base){const s={...from};if(!o)return s;
  for(const k in R)if(Number.isFinite(o[k]))s[k]=Math.min(R[k][1],Math.max(R[k][0],o[k]));
  for(const k in OK)if(OK[k].includes(o[k]))s[k]=o[k];
  if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if('inc'in o)s.inc=tidy(o.inc);if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);
+ // Test versions kept the rounding as a number
+ if(typeof o.round==='number')s.round=o.round>0;
  // Recipes saved earlier hold the flour for all pieces together
  if(!('fe'in o)&&Number.isFinite(o.flour))s.fe=Math.min(R.fe[1],Math.max(R.fe[0],Math.round(o.flour/s.n*10)/10));return s}
 let drag=null,moved=0,S=clean(null),db=null,busy=false;
@@ -206,7 +208,7 @@ function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeas
  r.over=r.pf>fl+.5||r.pw>p(s.hyd)+.5;r.mf=Math.max(0,fl-r.pf);r.mw=Math.max(0,p(s.hyd)-r.pw);r.my=r.y-r.py;return r}
 /* Round amounts: weights that are easy to read on the scale, for nearly the same recipe. Every candidate for the
    flour (and for the starter or preferment) gets a score: how crooked the numbers are, how far each percentage moves,
-   and how far the dough moves from the size that was set, at most 5% (2% where the flour itself was set). */
+   and, counting five times, how far the dough moves from the size that was set, at most 5% (2% where the flour itself was set). */
 const ladder=v=>{if(v<2)return[[1,0],[.5,.1],[.1,.5],[.05,.9],[.01,1.5]];if(v<20)return[[5,0],[1,.2],[.5,.5],[.1,1.5]];if(v<100)return[[50,0],[10,.1],[5,.4],[1,1.2]];
  const k=v<2000?1:10**Math.floor(Math.log10(v/200));return[[100,0],[50,.1],[25,.3],[10,.5],[5,.8],[1,2]].map(([a,b])=>[a*k,b])};
 const near=(x,st)=>+(Math.round(x/st)*st).toFixed(2);
@@ -223,7 +225,7 @@ function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter'
    const wx=fl*s.hyd/100-pw;if(wx<0)continue;const w=wx<1?[0,0]:pick(wx,fl);c+=w[1];const ex={};let sum=mf+w[0]+(sour?pt:pf+pw);
    for(const[k,p]of extra){const q=pick(fl*p/100,fl);ex[k]=q[0];sum+=q[0];c+=q[1]}
    let py=0,my=0;const y=r.y/r.fl*fl;if(r.py){py=pick(r.py/r.fl*fl,fl)[0]}if(y-py>.004){const q=pick(y-py,fl);my=q[0];c+=q[1]}sum+=py+my;
-   const d=whole?fl/r.fl-1:sum/r.total-1;if(Math.abs(d)>cap)continue;c+=(d/(cap*.8))**2;
+   const d=whole?fl/r.fl-1:sum/r.total-1;if(Math.abs(d)>cap)continue;c+=5*(d/(cap*.8))**2;
    if(!best||c<best.c)best={c,fl,total:sum,each:sum/s.n,mf,mw:w[0],pf,pw,py,my,y:py+my,st:sour?pt:undefined,salt:ex.salt||0,ex,hyd:(w[0]+pw)/fl*100,over:false}}}
  return best||r}
 const yf=()=>S.leaven==='starter'?1:K[S.leaven].f;
@@ -250,7 +252,7 @@ function flow(box,items){const old=new Map([...box.children].map(e=>[e.dataset.k
  const b=box.nextElementSibling;b.hidden=![...done.keys()].some(k=>k.startsWith(b.dataset.clear))}
 let sayT;const say2=t=>{clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent=t,900)};
 // Rows are [name, grams, note]. Rounded amounts carry the percentage they come to, after the chosen one where it moved
-function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex,f=x=>+x.toFixed(x<10?2:1),to=(was,now,n='')=>{if(!ex)return'';const p=f(was),q=f(now);return n+(p===q?'':p+' → ')+q+' %'},of=g=>g/r.fl*100;
+function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex,f=x=>+x.toFixed(x<10?2:1),to=(was,now,n='')=>{if(!ex)return'';const p=f(was),q=f(now);return n+(p===q?'':p+'\u00a0→ ')+q+'\u00a0%'},of=g=>g/r.fl*100;
  const yn=()=>to(chem(S)?S.chem:S.yeast*y.f,of(r.y));
  if(!sour&&!chem(S)&&S.pre!=='none'){a.push(['Flour',r.pf],['Water',r.pw]);if(r.py)a.push([y.name,r.py,r.my>.004?'':yn()])}
  b.push(['Flour',r.mf],[chem(S)?'Water or milk':'Water',r.mw,to(S.hyd,r.hyd,'Hydration ')]);
@@ -371,6 +373,9 @@ $('jar').addEventListener('click',()=>{if(!calm.matches)$('jar').animate([{trans
 function ticked(b){if(S.view==='levain'&&[...b.closest('.amt').querySelectorAll('.rw')].every(x=>x.getAttribute('aria-pressed')==='true'))$('jar').click()}
 function setInc(n,p){if(!Number.isFinite(p))return;p=Math.min(100,Math.max(0,p));S.inc=tidy(S.inc.some(x=>x.n===n)?S.inc.map(x=>x.n===n?{n,p}:x):[...S.inc,{n,p}]);render()}
 const val=id=>{const k=key(id);return k==='yeast'?+(S[k]*yf()).toFixed(2):Math.round(S[k]*10)/10};
+// The g sits right behind the number, however long it is
+const grams=()=>{for(const x of document.querySelectorAll('.gr input'))x.parentElement.style.setProperty('--n',x.value.replace('.','').length+(x.value.includes('.')?.45:0))};
+document.addEventListener('input',e=>{if(e.target.closest?.('.gr'))grams()});
 const shown=()=>{const r=calc(S);return S.round?nice(S,r):r};
 function render(){const r=calc(S),w=shown(),{a,b}=rows(w),act=document.activeElement?.id,sour=S.leaven==='starter';
  // With a single piece its weight is the total, so only several pieces are spelled out
@@ -379,6 +384,7 @@ function render(){const r=calc(S),w=shown(),{a,b}=rows(w),act=document.activeEle
  flow($('out'),[...(a.length?[{k:'o#pre',c:'h',n:`${S.pre==='poolish'?'Poolish':'Biga'}, 12–16 h ahead`},...a.map(li('oa:')),{k:'o#final',c:'h',n:'Final dough'}]:[]),...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
  for(const[k,,lo,hi,st]of[...F,...E,...G,...H]){const m=k==='yeast'?yf():1,x=$('r-'+k);x.min=lo*m;x.max=hi*m;x.step=st;x.value=S[k]*m;if(key(k)==='sg'){x.min=5;x.max=1000;x.step=5;x.value=S.sg}if(act!==k)$(k).value=val(k)}
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
+ grams();
  for(const k of['leaven','pre'])$(k).value=S[k];
  if(S.view==='recipe')barDraw(b.map(x=>({n:x[0],g:x[1]})));
  $('round').setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=pct(r.enr/r.fl);$('sum-inc').textContent=pct(r.inc/r.fl);steps(act);baking(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
