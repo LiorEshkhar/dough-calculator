@@ -92,7 +92,8 @@ footer{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:36px;border-top:1px sol
 .amt li.h,.amt li.s,.amt li.warn{display:block;padding:0;border:0}.amt li.h h2{margin:22px 0 2px}.amt li.h:first-child h2{margin-top:0}.amt li.warn{margin-top:10px}.amt li.tot{border:0;padding:14px 0 0}.amt li.tot b{font-size:16px;color:inherit}.amt li.r{padding:0}
 .rw{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-radius:6px}.rw span{flex:1;overflow-wrap:anywhere}.rw span,.rw b{transition:opacity .3s}.rw[aria-pressed=true] span,.rw[aria-pressed=true] b{opacity:.42}
 .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid light-dark(var(--pline),var(--psoft));display:grid;place-items:center;transition:background-color .25s,border-color .25s}.ck svg{width:12px;height:12px;stroke:var(--panel);stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}[aria-pressed=true] .ck{background:var(--psoft);border-color:var(--psoft)}[aria-pressed=true] .ck svg{stroke-dashoffset:0}
-.amt .in{animation:arrive .42s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(-8px)}}.untick{color:var(--psoft);padding:0;text-decoration:underline;text-underline-offset:3px}
+.amt .in{animation:arrive .42s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(-8px)}}#round{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;margin:-8px 0 4px;color:light-dark(var(--psoft),#d5d8cb)}#round i{position:relative;width:44px;height:26px;border-radius:13px;border:1.5px solid var(--psoft);transition:background-color .25s,border-color .25s}#round i::after{content:"";position:absolute;left:3.5px;top:3.5px;width:16px;height:16px;border-radius:50%;background:var(--psoft);transition:transform .3s var(--ease),background-color .25s}#round[aria-checked=true]{color:var(--ink)}#round[aria-checked=true] i{background:var(--acc);border-color:var(--acc)}#round[aria-checked=true] i::after{transform:translateX(18px);background:light-dark(#fff,#191c1a)}
+.rw .t{display:block;opacity:1!important}.rw small{display:block;font-size:14px;line-height:1.3;color:light-dark(var(--psoft),#d5d8cb)}.rw small:empty{display:none}.untick{color:var(--psoft);padding:0;text-decoration:underline;text-underline-offset:3px}
 #share{margin-top:10px}.cp{border:1px solid light-dark(var(--ink),var(--soft));margin-top:18px;width:100%}
 </style>
 <div class="grid" id="v-recipe">
@@ -126,7 +127,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
  <details><summary>Inclusions<b id="sum-inc"></b></summary><div id="inc"></div>
   <form id="incadd"><input type="text" id="incname" aria-label="New inclusion for this recipe" placeholder="Add another, for this recipe" maxlength="40" autocomplete="off"><button>Add</button></form></details>
 </section>
-<section class="res" aria-label="Ingredients"><ul id="out" class="amt"></ul><button class="untick" data-clear="o" hidden>Untick all</button><button id="copy" class="cp">Copy recipe</button><button id="share" class="cp">Share recipe</button></section></div>
+<section class="res" aria-label="Ingredients"><button id="round" role="switch" aria-checked="false"><span>Round amounts</span><i></i></button><ul id="out" class="amt"></ul><button class="untick" data-clear="o" hidden>Untick all</button><button id="copy" class="cp">Copy recipe</button><button id="share" class="cp">Share recipe</button></section></div>
 <style>
 #start{text-align:right;font-weight:600;font-size:20px;padding:0}.sub select{min-height:38px;color:var(--ink);font-weight:600;flex:none}.sub input[readonly]{border-color:transparent;color:var(--acc)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.tri label{color:var(--soft);display:flex;flex-direction:column;justify-content:space-between}.tri input{width:100%;font-size:24px;font-weight:600;padding:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink)}
@@ -173,10 +174,10 @@ const H=[['dtemp','Dough temperature',15,32,1]];
 // Inclusions offered in every recipe, savoury to sweet; a recipe can hold others of its own
 const INC=['Olives','Dried tomatoes','Seeds','Walnuts','Dates','Chocolate'];
 const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000]};[...F,...E,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
-const OK={sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],view:['levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
-const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',dtemp:24,start:'09:00',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,name:'New dough'};
+const OK={sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],round:[false,true],view:['levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
+const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,dtemp:24,start:'09:00',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,name:'New dough'};
 // Only recipes are saved as defaults. The levain values, temperatures and start time stay on this device
-const LEV=['have','use','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start'].includes(k));
+const LEV=['have','use','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round'].includes(k));
 const lim=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d;
 const tidySteps=a=>(Array.isArray(a)?a.slice(0,40):[]).filter(x=>x&&typeof x.n==='string'&&typeof x.t==='string'&&(x.n.trim()||x.t.trim())).map(x=>({n:x.n.slice(0,120),t:x.t.slice(0,40),x:lim(x.x,1,20,1),r:['fix','bulk','proof'].includes(x.r)?x.r:''}));
 const bname=x=>x.k==='pre'?'Preheat':'Bake';
@@ -203,10 +204,32 @@ function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeas
  if(sour){r.st=s.sunit==='g'?s.sg:p(s.starter);r.pf=r.st/(1+s.shyd/100);r.pw=r.st-r.pf}
  else if(s.pre!=='none'&&!chem(s)){r.pf=p(s.prep);r.pw=r.pf*(s.pre==='poolish'?1:.5);r.py=Math.min(r.y,r.pf*(s.pre==='poolish'?.001:.003)*K[s.leaven].f)}
  r.over=r.pf>fl+.5||r.pw>p(s.hyd)+.5;r.mf=Math.max(0,fl-r.pf);r.mw=Math.max(0,p(s.hyd)-r.pw);r.my=r.y-r.py;return r}
+/* Round amounts: weights that are easy to read on the scale, for nearly the same recipe. Every candidate for the
+   flour (and for the starter or preferment) gets a score: how crooked the numbers are, how far each percentage moves,
+   and how far the dough moves from the size that was set, at most 5% (2% where the flour itself was set). */
+const ladder=v=>{if(v<2)return[[1,0],[.5,.1],[.1,.5],[.05,.9],[.01,1.5]];if(v<20)return[[5,0],[1,.2],[.5,.5],[.1,1.5]];if(v<100)return[[50,0],[10,.1],[5,.4],[1,1.2]];
+ const k=v<2000?1:10**Math.floor(Math.log10(v/200));return[[100,0],[50,.1],[25,.3],[10,.5],[5,.8],[1,2]].map(([a,b])=>[a*k,b])};
+const near=(x,st)=>+(Math.round(x/st)*st).toFixed(2);
+function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter',half=!sour&&r.pf>0,whole=s.mode==='flour',W=s.shyd/100,K1=s.pre==='poolish'?1:.5;
+ const off=(v,x,fl,slack=1)=>{const d=(v-x)/fl*100,t=.06*Math.sqrt(x/fl*100)*slack;return(d/t)**2};
+ // The best weight near x: [weight, score]
+ const pick=(x,fl)=>{let b=null;for(const[st,u]of ladder(x)){const v=near(x,st);if(v<=0)continue;const c=u+off(v,x,fl);if(!b||c<b[1])b=[v,c]}return b||[x,9]};
+ const extra=[...s.salt?[['salt',s.salt]]:[],...E.filter(e=>s[e[0]]).map(e=>[e[0],s[e[0]]]),...s.inc.filter(x=>x.p).map(x=>['i:'+x.n,x.p])];
+ const part=sour?r.st:r.pf,parts=!part?[[0,0]]:sour&&s.sunit==='g'?[[part,0]]:ladder(part).map(([st,u])=>[near(part,st),u]).filter(([v])=>v>0&&Math.abs(v/part-1)<=.12);if(!parts.length)parts.push([part,0]);
+ let best=null;const cap=whole?.02:.05,lad=ladder(r.mf),small=lad.at(-1)[0];
+ for(const[pt,pu]of parts){const pf=sour?pt/(1+W):pt,pw=sour?pt-pf:half?pf*K1:0;
+  for(let mf=near(r.mf*(1-cap*1.6),small);mf<=r.mf*(1+cap*1.6)+small;mf=near(mf+small,small)){if(mf<=0)continue;const fl=mf+pf;let c=pu+lad.find(([st])=>Math.abs(mf/st-Math.round(mf/st))<1e-6)[1];
+   if(part&&!(sour&&s.sunit==='g'))c+=off(pt,part/r.fl*fl,fl,2);
+   const wx=fl*s.hyd/100-pw;if(wx<0)continue;const w=wx<1?[0,0]:pick(wx,fl);c+=w[1];const ex={};let sum=mf+w[0]+(sour?pt:pf+pw);
+   for(const[k,p]of extra){const q=pick(fl*p/100,fl);ex[k]=q[0];sum+=q[0];c+=q[1]}
+   let py=0,my=0;const y=r.y/r.fl*fl;if(r.py){py=pick(r.py/r.fl*fl,fl)[0]}if(y-py>.004){const q=pick(y-py,fl);my=q[0];c+=q[1]}sum+=py+my;
+   const d=whole?fl/r.fl-1:sum/r.total-1;if(Math.abs(d)>cap)continue;c+=(d/(cap*.8))**2;
+   if(!best||c<best.c)best={c,fl,total:sum,each:sum/s.n,mf,mw:w[0],pf,pw,py,my,y:py+my,st:sour?pt:undefined,salt:ex.salt||0,ex,hyd:(w[0]+pw)/fl*100,over:false}}}
+ return best||r}
 const yf=()=>S.leaven==='starter'?1:K[S.leaven].f;
 const pct=x=>x>0?+(x*100).toFixed(1)+' %':'';
 // by: the value that decides the decimals, so digits stay put while a number rolls towards it
-const wt=(g,by=g)=>(by<1?g.toFixed(2):by<20?g.toFixed(1):Math.round(g).toLocaleString('en'))+' g';
+const wt=(g,by)=>{const k=by??g,t=k<1?g.toFixed(2):k<20?g.toFixed(1):Math.round(g).toLocaleString('en');return(by==null&&k<20?+t:t)+' g'};
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),EASE='cubic-bezier(.22,.8,.26,1)';
 // Rolling numbers: every element glides from what it shows to its new target
 const rolling=new Set();let raf=0;
@@ -218,21 +241,23 @@ let done=new Map(),doneAt=0;
 const TICK='<i class="ck"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.500l2.700 2.700L10 3.500"/></svg></i>';
 // Keyed list: rows keep their element, new ones ease in, the others move aside
 function flow(box,items){const old=new Map([...box.children].map(e=>[e.dataset.k,e])),had=old.size,move=!calm.matches&&box.offsetParent,was=new Map();if(move)for(const e of box.children)was.set(e,e.offsetTop);
- let next=box.firstElementChild;for(const x of items){let e=old.get(x.k);if(!e){e=document.createElement('li');e.dataset.k=x.k;e.className=x.c;e.innerHTML=x.c==='r'?`<button class="rw" data-tick="${esc(x.k)}">${TICK}<span></span><b></b></button>`:x.c==='h'?'<h2></h2>':x.c==='tot'?'<span></span><b></b>':'<span></span>';if(had&&move){e.classList.add('in');e.addEventListener('animationend',()=>e.classList.remove('in'),{once:true})}}
+ let next=box.firstElementChild;for(const x of items){let e=old.get(x.k);if(!e){e=document.createElement('li');e.dataset.k=x.k;e.className=x.c;e.innerHTML=x.c==='r'?`<button class="rw" data-tick="${esc(x.k)}">${TICK}<span><span class="t"></span><small></small></span><b></b></button>`:x.c==='h'?'<h2></h2>':x.c==='tot'?'<span></span><b></b>':'<span></span>';if(had&&move){e.classList.add('in');e.addEventListener('animationend',()=>e.classList.remove('in'),{once:true})}}
   old.delete(x.k);if(e!==next)box.insertBefore(e,next);else next=next.nextElementSibling;
-  const t=e.querySelector('span,h2');if(t.textContent!==x.n)t.textContent=x.n;if(x.g!=null)roll(e.querySelector('b'),x.g);
+  const t=e.querySelector('.t')||e.querySelector('span,h2');if(x.c==='r'){const m=e.querySelector('small');if(m.textContent!==(x.p||''))m.textContent=x.p||''}if(t.textContent!==x.n)t.textContent=x.n;if(x.g!=null)roll(e.querySelector('b'),x.g);
   if(x.c==='r'){const d=done.get(x.k);if(d!=null&&Math.abs(d-x.g)>Math.max(.05,x.g*.005))done.delete(x.k);e.firstChild.setAttribute('aria-pressed',done.has(x.k))}}
  for(const e of old.values())e.remove();
  for(const[e,y]of was)if(e.isConnected&&e.offsetTop!==y)e.animate([{transform:`translateY(${y-e.offsetTop}px)`},{transform:'none'}],{duration:320,easing:EASE});
  const b=box.nextElementSibling;b.hidden=![...done.keys()].some(k=>k.startsWith(b.dataset.clear))}
 let sayT;const say2=t=>{clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent=t,900)};
-function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[];
- if(!sour&&!chem(S)&&S.pre!=='none'){a.push(['Flour',r.pf],['Water',r.pw]);if(r.py)a.push([y.name,r.py])}
- b.push(['Flour',r.mf],[chem(S)?'Water or milk':'Water',r.mw]);
- if(a.length)b.push([S.pre==='poolish'?'All the poolish':'All the biga',r.pf+r.pw+r.py]);
- if(sour)b.push(['Starter',r.st]);else if(r.my>.004)b.push([y.name,r.my]);
- if(r.salt)b.push(['Salt',r.salt]);
- for(const[k,n]of E)if(S[k])b.push([n,r.fl*S[k]/100]);for(const x of S.inc)if(x.p)b.push([x.n,r.fl*x.p/100]);return{a,b}}
+// Rows are [name, grams, note]. Rounded amounts carry the percentage they come to, after the chosen one where it moved
+function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex,f=x=>+x.toFixed(x<10?2:1),to=(was,now,n='')=>{if(!ex)return'';const p=f(was),q=f(now);return n+(p===q?'':p+' → ')+q+' %'},of=g=>g/r.fl*100;
+ const yn=()=>to(chem(S)?S.chem:S.yeast*y.f,of(r.y));
+ if(!sour&&!chem(S)&&S.pre!=='none'){a.push(['Flour',r.pf],['Water',r.pw]);if(r.py)a.push([y.name,r.py,r.my>.004?'':yn()])}
+ b.push(['Flour',r.mf],[chem(S)?'Water or milk':'Water',r.mw,to(S.hyd,r.hyd,'Hydration ')]);
+ if(a.length)b.push([S.pre==='poolish'?'All the poolish':'All the biga',r.pf+r.pw+r.py,to(S.prep,of(r.pf),'Flour in it ')]);
+ if(sour){const o=calc(S);b.push(['Starter',r.st,to(o.st/o.fl*100,of(r.st))])}else if(r.my>.004)b.push([y.name,r.my,yn()]);
+ if(r.salt)b.push(['Salt',r.salt,to(S.salt,of(r.salt))]);
+ for(const[k,n]of E)if(S[k]){const g=ex?ex[k]:r.fl*S[k]/100;b.push([n,g,to(S[k],of(g))])}for(const x of S.inc)if(x.p){const g=ex?ex['i:'+x.n]:r.fl*x.p/100;b.push([x.n,g,to(x.p,of(g))])}return{a,b}}
 
 const field=(f,u)=>`<div class="f" id="box-${f[0]}"><label for="${f[0]}">${f[1]}</label><input type="number" enterkeyhint="done" step="any" id="${f[0]}"><span class="soft">${u}</span><input type="range" id="r-${f[0]}" aria-label="${f[1]} slider"></div>`;
 $('fields').innerHTML=F.map(f=>field(f,'%')).join('');$('plan').innerHTML=G.map(f=>field(f,{ftemp:'°C',want:'h',fh:'%'}[f[0]])).join('');
@@ -346,16 +371,17 @@ $('jar').addEventListener('click',()=>{if(!calm.matches)$('jar').animate([{trans
 function ticked(b){if(S.view==='levain'&&[...b.closest('.amt').querySelectorAll('.rw')].every(x=>x.getAttribute('aria-pressed')==='true'))$('jar').click()}
 function setInc(n,p){if(!Number.isFinite(p))return;p=Math.min(100,Math.max(0,p));S.inc=tidy(S.inc.some(x=>x.n===n)?S.inc.map(x=>x.n===n?{n,p}:x):[...S.inc,{n,p}]);render()}
 const val=id=>{const k=key(id);return k==='yeast'?+(S[k]*yf()).toFixed(2):Math.round(S[k]*10)/10};
-function render(){const r=calc(S),{a,b}=rows(r),act=document.activeElement?.id,sour=S.leaven==='starter';
+const shown=()=>{const r=calc(S);return S.round?nice(S,r):r};
+function render(){const r=calc(S),w=shown(),{a,b}=rows(w),act=document.activeElement?.id,sour=S.leaven==='starter';
  // With a single piece its weight is the total, so only several pieces are spelled out
- const sub=[S.n>1&&`${S.n} × ${wt(r.each)}`,r.pf&&`${wt(r.fl)} flour in all`].filter(Boolean).join(', ');
- const li=p=>x=>({k:p+x[0],c:'r',n:x[0],g:x[1]});
- flow($('out'),[...(a.length?[{k:'o#pre',c:'h',n:`${S.pre==='poolish'?'Poolish':'Biga'}, 12–16 h ahead`},...a.map(li('oa:')),{k:'o#final',c:'h',n:'Final dough'}]:[]),...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:r.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
+ const less=w.ex&&S.mode==='pieces'?Math.round(w.total)-Math.round(r.total):0,sub=[S.n>1&&`${S.n} × ${wt(w.each)}`,w.pf&&`${wt(w.fl)} flour in all`,less&&`${Math.abs(less)} g ${less<0?'less':'more'} than set`].filter(Boolean).join(', ');
+ const li=p=>x=>({k:p+x[0],c:'r',n:x[0],g:x[1],p:x[2]||''});
+ flow($('out'),[...(a.length?[{k:'o#pre',c:'h',n:`${S.pre==='poolish'?'Poolish':'Biga'}, 12–16 h ahead`},...a.map(li('oa:')),{k:'o#final',c:'h',n:'Final dough'}]:[]),...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
  for(const[k,,lo,hi,st]of[...F,...E,...G,...H]){const m=k==='yeast'?yf():1,x=$('r-'+k);x.min=lo*m;x.max=hi*m;x.step=st;x.value=S[k]*m;if(key(k)==='sg'){x.min=5;x.max=1000;x.step=5;x.value=S.sg}if(act!==k)$(k).value=val(k)}
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
  for(const k of['leaven','pre'])$(k).value=S[k];
  if(S.view==='recipe')barDraw(b.map(x=>({n:x[0],g:x[1]})));
- incl(act);$('sum-enr').textContent=pct(r.enr/r.fl);$('sum-inc').textContent=pct(r.inc/r.fl);steps(act);baking(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+ $('round').setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=pct(r.enr/r.fl);$('sum-inc').textContent=pct(r.inc/r.fl);steps(act);baking(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
  const X=A();if($('name').value!==S[X.nk])$('name').value=S[X.nk];$('name').placeholder='New dough';
  $('pill').style.setProperty('--i',OK.view.indexOf(S.view));for(const e of[$('tabwrap'),$('head'),$('note')])e.hidden=S.view==='levain';
  if(S.view==='levain')jarDraw();document.querySelectorAll('input[type=range]').forEach(e=>{e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min))});ink();barShow();
@@ -507,6 +533,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-s],[data-
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tick){const k=d.tick;if(done.has(k))done.delete(k);else{done.set(k,b.lastChild._to);doneAt=Date.now()}render();if(done.has(k))ticked(b);return}
  if(d.clear){wipe(d.clear);render();return}
+ if(b.id==='round'){S.round=!S.round;render();return}
  if(b.id==='up'){b.blur();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});return}
  if(b.id==='bar'){document.querySelector(`#v-${S.view} .res`).scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});return}
  if((d.s||d.f)&&Date.now()-heldAt<400)return;
@@ -530,8 +557,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(b.id==='undo'){S={...S,...A().orig};note('');render()}
  else if(b.id==='by-pieces'&&S.mode!=='pieces'){const r=calc(S);S.mode='pieces';set('w',Math.round(r.each))}
  else if(b.id==='by-flour'&&S.mode!=='flour'){const r=calc(S);S.mode='flour';set('fe',Math.round(r.fl/S.n*10)/10)}
- else if(b.id==='copy'){const r=calc(S),{a,b:m}=rows(r),l=x=>`${x[0]}: ${wt(x[1])}`;
-  const t=[`${S.name}, ${S.n} × ${wt(r.each)}, ${S.hyd}% hydration`,'',...(a.length?[S.pre==='poolish'?'Poolish':'Biga',...a.map(l),'','Final dough']:[]),...m.map(l),'',`Total: ${wt(r.total)}`].join('\n');
+ else if(b.id==='copy'){const r=shown(),{a,b:m}=rows(r),l=x=>`${x[0]}: ${wt(x[1])}`;
+  const t=[`${S.name}, ${S.n} × ${wt(r.each)}, ${+(r.hyd??S.hyd).toFixed(1)}% hydration`,'',...(a.length?[S.pre==='poolish'?'Poolish':'Biga',...a.map(l),'','Final dough']:[]),...m.map(l),'',`Total: ${wt(r.total)}`].join('\n');
   copy(b,t)}
  else if(b.id==='copy3')copy(b,[S.name,'',...S.bake.map(say)].join('\n'));
  else if(b.id==='copy2'){let day=0;const o=[S.name,''];for(const x of plain()){if(x.d!==day){o.push('',dayOf(x.d));day=x.d}o.push(`${x.s}  ${x.n}${x.t?` (${x.t})`:''}`)}copy(b,o.join('\n'))}});
