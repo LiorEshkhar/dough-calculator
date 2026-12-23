@@ -13,7 +13,7 @@
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 /* Palette: lime cream dde392, dry sage afbe8f, dusty olive 7d8570 and 646f58, dark khaki 504b3a */
-:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#191c1a);--surf:light-dark(#fafbf2,#252a26);--ink:light-dark(#37342a,#e8e8df);--soft:light-dark(#5b6450,#b0b3a8);--line:light-dark(#7d857065,#414841);--acc:light-dark(#646f58,#9eae98);--panel:light-dark(#c9d5a8,#2d342e);--pline:light-dark(#646f5870,#414841);--psoft:light-dark(#474e3c,#b0b3a8);--pnum:light-dark(#37342a,#e8e8df);--btn:light-dark(#504b3a,#39433a);--bti:light-dark(#fff,#e8e8df);--knob:light-dark(#fff,#e8e8df)}
+:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#191c1a);--surf:light-dark(#fafbf2,#252a26);--ink:light-dark(#37342a,#e8e8df);--soft:light-dark(#5b6450,#b0b3a8);--line:light-dark(#7d857065,#414841);--acc:light-dark(#646f58,#c9d5a8);--panel:light-dark(#c9d5a8,#58614e);--pline:light-dark(#646f5870,#4a544a);--psoft:light-dark(#474e3c,#b0b3a8);--pnum:light-dark(#37342a,#e8e8df);--btn:light-dark(#504b3a,#58614e);--bti:light-dark(#fff,#e8e8df);--knob:light-dark(#fff,#e8e8df)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -93,7 +93,7 @@ footer{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:36px;border-top:1px sol
 .rw{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-radius:6px}.rw span{flex:1;overflow-wrap:anywhere}.rw span,.rw b{transition:opacity .3s}.rw[aria-pressed=true] span,.rw[aria-pressed=true] b{opacity:.42}
 .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid light-dark(var(--pline),var(--psoft));display:grid;place-items:center;transition:background-color .25s,border-color .25s}.ck svg{width:12px;height:12px;stroke:var(--panel);stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}[aria-pressed=true] .ck{background:var(--psoft);border-color:var(--psoft)}[aria-pressed=true] .ck svg{stroke-dashoffset:0}
 .amt .in{animation:arrive .42s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(-8px)}}.untick{color:var(--psoft);padding:0;text-decoration:underline;text-underline-offset:3px}
-#share{margin-top:10px}.cp{border:1px solid light-dark(var(--ink),var(--acc));margin-top:18px;width:100%}
+#share{margin-top:10px}.cp{border:1px solid light-dark(var(--ink),var(--soft));margin-top:18px;width:100%}
 </style>
 <div class="grid" id="v-recipe">
 <section>
