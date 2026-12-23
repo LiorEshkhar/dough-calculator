@@ -94,7 +94,7 @@ footer{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:36px;border-top:1px sol
 .res ul{list-style:none;margin:0;padding:0}.res li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--pline)}
 .res b{color:var(--pnum);font-size:28px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}.warn{margin-top:10px;font-weight:600}
 .res h2{margin:22px 0 2px}.res h2:first-child{margin-top:0}.tot{display:flex;justify-content:space-between;padding-top:14px;font-weight:600}
-.amt li.h,.amt li.s,.amt li.warn{display:block;padding:0;border:0}.amt li.h h2{margin:22px 0 2px}.amt li.h:first-child h2{margin-top:0}.amt li.warn{margin-top:10px}.amt li.tot{border:0;padding:14px 0 0}.amt li.tot b{font-size:16px;color:inherit}.amt li.r{padding:0}
+.amt li.h,.amt li.s,.amt li.warn{display:block;padding:0;border:0}.amt li.h h2{margin:22px 0 2px}.amt li.h:first-child h2{margin-top:0}.amt li.warn{margin-top:10px}.amt li.tot{border:0;padding:14px 0 0}.amt li.tot b{font-size:16px;color:inherit}.amt li[data-k="o#tot"]{align-items:baseline;font-size:20px}.amt li[data-k="o#tot"] b{font-size:26px;letter-spacing:-.01em}.amt li.r{padding:0}
 .rw{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-radius:6px}.rw span{flex:1;overflow-wrap:anywhere}.rw span,.rw b{transition:opacity .3s}.rw[aria-pressed=true] span,.rw[aria-pressed=true] b{opacity:.42}
 .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid light-dark(var(--pline),var(--psoft));display:grid;place-items:center;transition:background-color .25s,border-color .25s}.ck svg{width:12px;height:12px;stroke:var(--panel);stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}[aria-pressed=true] .ck{background:var(--psoft);border-color:var(--psoft)}[aria-pressed=true] .ck svg{stroke-dashoffset:0}
 .rw b[data-e]{cursor:text;align-self:stretch;display:flex;align-items:center;padding-left:14px;white-space:pre;}.amt li.r{position:relative}.edit{position:absolute;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:flex-end;gap:.25em;background:var(--panel);font-size:28px;font-weight:600;color:var(--pnum);letter-spacing:-.01em}.edit input{width:4.6em;min-height:46px;padding:0 6px;font:inherit;color:inherit;text-align:right;letter-spacing:inherit;font-variant-numeric:tabular-nums;border-radius:10px}
@@ -120,7 +120,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 .stp{border-bottom:1px solid var(--line);padding:6px 0}.stp>div{display:flex;align-items:center;gap:8px}.stp input{padding:0}.stp button{padding:0;flex:0 0 40px;color:var(--soft)}.stp .nm{flex:1;font-weight:600}.stp select{flex:1;font-weight:600;padding:0}
 .stp .sub{color:var(--soft);gap:18px;flex-wrap:wrap}.sub label{display:inline-flex;align-items:center;gap:8px}.sub input{min-height:38px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);border-radius:0;text-align:center;width:48px}.sub input[data-st]{width:84px}.sub input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--acc);border:0}
 .adds{display:flex;gap:22px;flex-wrap:wrap}.adds button{padding:0;color:var(--soft)}.mode{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:8px}.mode .seg{margin:0}
-#incadd{display:flex;gap:8px;padding:8px 0}#incadd input{flex:1;border-bottom:1px solid var(--line);border-radius:0}#incadd button{border:1px solid var(--line)}
+.own{display:flex;gap:8px;padding:8px 0}.own input{flex:1;border-bottom:1px solid var(--line);border-radius:0}.own button{border:1px solid var(--line)}.f.ask{grid-template-columns:minmax(0,1fr) 116px 18px;column-gap:4px;padding:10px 0}.f.ask input{border:1.5px solid var(--soft);border-radius:10px;padding:0 10px}.f.ask input::placeholder{color:var(--soft);font-weight:400;font-size:15px;opacity:1}.one .rm{display:none}#mixnote{padding:10px 0 14px;color:var(--soft);font-size:15px}
 .f .rm{min-height:36px;padding:0 10px;margin-left:4px;color:var(--soft)}.f label{overflow-wrap:anywhere}
 summary b{margin-left:auto;margin-right:14px;font-weight:600}
 .un{display:inline-flex;align-items:center;margin-left:8px}.un button{min-height:36px;min-width:36px;padding:0;color:var(--soft)}.un button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}.un span{margin-left:8px;color:var(--soft)}
@@ -129,9 +129,14 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
  <div class="pick"><label for="leaven">Leavening</label><select id="leaven"><option value="instant">Instant yeast</option><option value="active">Active dry yeast</option><option value="fresh">Fresh yeast</option><option value="starter">Sourdough starter</option><option value="powder">Baking powder</option><option value="soda">Baking soda</option></select></div>
  <div class="pick" id="prebox"><label for="pre">Preferment</label><select id="pre"><option value="none">None</option><option value="poolish">Poolish</option><option value="biga">Biga</option></select></div>
  <div id="fields"></div>
+ <details><summary>Flour composition<b id="sum-mix"></b></summary><div id="mix"></div>
+  <div class="pick"><label for="mixpick">Add a flour</label><select id="mixpick"></select></div>
+  <form id="mixadd" class="own"><input type="text" id="mixname" aria-label="Name of another flour" placeholder="Or type another one" maxlength="40" autocomplete="off"><button>Add</button></form><p id="mixnote"></p></details>
+ <details><summary>Additional leavening<b id="sum-add"></b></summary><div class="pick"><label for="leaven2">Type</label><select id="leaven2"><option value="instant">Instant yeast</option><option value="active">Active dry yeast</option><option value="fresh">Fresh yeast</option><option value="powder">Baking powder</option><option value="soda">Baking soda</option></select></div><div id="add2"></div></details>
  <details><summary>Enrichments<b id="sum-enr"></b></summary><div id="enr"></div></details>
  <details><summary>Inclusions<b id="sum-inc"></b></summary><div id="inc"></div>
-  <form id="incadd"><input type="text" id="incname" aria-label="New inclusion for this recipe" placeholder="Add another, for this recipe" maxlength="40" autocomplete="off"><button>Add</button></form></details>
+  <form id="incadd" class="own"><input type="text" id="incname" aria-label="New inclusion for this recipe" placeholder="Add another, for this recipe" maxlength="40" autocomplete="off"><button>Add</button></form></details>
+ <details><summary>Extra weight<b id="sum-more"></b></summary><div id="more"></div></details>
 </section>
 <section class="res" aria-label="Ingredients"><button id="round" role="switch" aria-checked="false"><span>Round amounts</span><i></i></button><ul id="out" class="amt"></ul><button class="untick" data-clear="o" hidden>Untick all</button><button id="copy" class="cp">Copy recipe</button><button id="share" class="cp">Share recipe</button></section></div>
 <style>
@@ -175,29 +180,40 @@ const chem=s=>K[s.leaven]?.chem||0,byTemp=()=>S.tmode==='temp'&&!chem(S);
 const F=[['hyd','Hydration',50,150,1],['starter','Starter',1,60,1],['shyd','Starter hydration',50,125,5],['yeast','Yeast',0,2,.01],['chem','Baking powder',0,10,.1],['salt','Salt',0,4,.1],['prep','Flour in preferment',5,50,1]];
 // Fats and sweeteners, kept in the folded section
 const E=[['oil','Oil',0,20,.5],['butter','Butter',0,50,.5],['sugar','Sugar',0,30,.5],['honey','Honey',0,30,.5]];
+// Dough that stays behind in the bowl and on the hands: that much more of everything is mixed
+const L=[['loss','Extra dough',0,10,.5]],more=s=>1+s.loss/100;
+// A second leavening next to the main one, such as a little yeast in a sourdough: its real weight in percent of the flour
+const M=[['lev2','Amount',0,10,.05]],EX=s=>[['lev2',K[s.leaven2].name],...E],other=l=>K[l]&&!K[l].chem?'powder':'instant';
 const G=[['ftemp','Temperature',15,32,1],['want','Peak in',2,30,.5],['fh','Hydration of the feed',50,125,5]];
 const H=[['dtemp','Dough temperature',15,32,1]];
 // Inclusions offered in every recipe, savoury to sweet; a recipe can hold others of its own
+// Every recipe says which flours it uses; together they are 100% of the flour weighed for the dough
+const FLOURS=[['Whole grain',['Whole wheat flour','Whole spelt flour','Rye flour']],['German types',['Wheat flour 405','Wheat flour 550','Wheat flour 1050','Spelt flour 630','Spelt flour 1050']],['Swiss types',['Halbweissmehl','Ruchmehl']],['Other',['White flour','Type 00 flour','Semolina']]],
+ PLAIN='Whole wheat flour',WHITE='White flour',KNOWN=FLOURS.flatMap(x=>x[1]);
 const INC=['Olives','Dried tomatoes','Seeds','Walnuts','Dates','Chocolate'];
-const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000]};[...F,...E,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
-const OK={sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],round:[false,true],view:['levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
-const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,dtemp:24,start:'09:00',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,name:'New dough'};
+const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000],bowl:[0,20000]};[...F,...M,...E,...L,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
+const OK={sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
+const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[{n:PLAIN,p:100}],inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,dtemp:24,start:'09:00',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,name:'New dough'};
 // Only recipes are saved as defaults. The levain values, temperatures and start time stay on this device
-const LEV=['have','use','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round'].includes(k));
+const LEV=['have','use','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round','bowl'].includes(k));
 const lim=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d;
 const tidySteps=a=>(Array.isArray(a)?a.slice(0,40):[]).filter(x=>x&&typeof x.n==='string'&&typeof x.t==='string'&&(x.n.trim()||x.t.trim())).map(x=>({n:x.n.slice(0,120),t:x.t.slice(0,40),x:lim(x.x,1,20,1),r:['fix','bulk','proof'].includes(x.r)?x.r:''}));
 const bname=x=>x.k==='pre'?'Preheat':'Bake';
 const tidyBake=a=>(Array.isArray(a)?a.slice(0,30):[]).filter(x=>x&&['pre','bake'].includes(x.k)).map(x=>({k:x.k,n:typeof x.n==='string'?x.n.slice(0,60):bname(x),c:lim(x.c,30,550,230),m:lim(x.m,0,600,20),s:x.s===true}));
 // Inclusions are a list of {n: name, p: percent of flour}: the standard ones in use, then the recipe's own
 const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
-function tidy(a){const own=[],std={};for(const x of Array.isArray(a)?a.slice(0,60):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;
-  const n=x.n.trim().slice(0,40),p=Math.min(100,Math.max(0,x.p)),k=INC.find(i=>same(i,n));if(k)std[k]=p;else if(n&&!own.some(o=>same(o.n,n)))own.push({n,p})}
- return[...INC.filter(k=>std[k]>0).map(n=>({n,p:std[n]})),...own]}
+function tidy(a,list=INC){const own=[],std={};for(const x of Array.isArray(a)?a.slice(0,60):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;
+  const n=x.n.trim().slice(0,40),p=Math.min(100,Math.max(0,x.p)),k=list.find(i=>same(i,n));if(k)std[k]=p;else if(n&&!own.some(o=>same(o.n,n)))own.push({n,p})}
+ return[...list.filter(k=>std[k]>0).map(n=>({n,p:std[n]})),...own]}
+// Flours keep their order and always come to 100%. What an older recipe left open was white flour
+const flourName=n=>{n=n.trim().slice(0,40);return KNOWN.find(k=>same(k,n)||same(k,n+' flour'))||n};
+function tidyMix(a){const m=[];let left=100;for(const x of Array.isArray(a)?a.slice(0,30):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;const n=flourName(x.n);if(!n||m.some(y=>same(y.n,n)))continue;const p=Math.min(Math.max(0,x.p),left);left-=p;m.push({n,p})}
+ if(!m.some(x=>x.p>0))return base.mix;if(left>.01){const w=m.find(x=>x.n===WHITE);if(w)w.p+=left;else m.push({n:WHITE,p:left})}return m}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 function clean(o,from=base){const s={...from};if(!o)return s;
  for(const k in R)if(Number.isFinite(o[k]))s[k]=Math.min(R[k][1],Math.max(R[k][0],o[k]));
  for(const k in OK)if(OK[k].includes(o[k]))s[k]=o[k];
- if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if('inc'in o)s.inc=tidy(o.inc);if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);
+ if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if('inc'in o)s.inc=tidy(o.inc);if('mix'in o)s.mix=tidyMix(o.mix);if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);if(s.leaven2===s.leaven)s.lev2=0;if(!s.lev2)s.leaven2=other(s.leaven);
  // Test versions kept the rounding as a number
  if(typeof o.round==='number')s.round=o.round>0;
  // Recipes saved earlier hold the flour for all pieces together
@@ -205,10 +221,10 @@ function clean(o,from=base){const s={...from};if(!o)return s;
 let drag=null,moved=0,S=clean(null),db=null,busy=false;
 const mk=(col,keys,nk)=>({col,keys,nk,D:[],cur:null,orig:null,ready:false}),dough=mk('defaults',SAVE,'name'),A=()=>dough;
 const pack=(X,s)=>Object.fromEntries(X.keys.map(k=>[k,s[k]]));
-const dirty=X=>!!X.orig&&X.keys.some(k=>typeof base[k]==='object'?JSON.stringify(S[k])!==JSON.stringify(X.orig[k]):S[k]!==X.orig[k]);
+const dirty=X=>!!X.orig&&X.keys.some(k=>k==='leaven2'&&!S.lev2&&!X.orig.lev2?false:typeof base[k]==='object'?JSON.stringify(S[k])!==JSON.stringify(X.orig[k]):S[k]!==X.orig[k]);
 
-function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeast*K[s.leaven].f,inc=s.inc.reduce((t,x)=>t+x.p,0),enr=s.oil+s.butter+s.sugar+s.honey,sum=1+(s.hyd+s.salt+enr+inc+yp)/100;
- const fl=s.mode==='flour'?s.n*s.fe:s.n*s.w/sum,p=x=>fl*x/100,r={fl,total:fl*sum,each:fl*sum/s.n,salt:p(s.salt),enr:p(enr),inc:p(inc),y:p(yp),pf:0,pw:0,py:0};
+function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeast*K[s.leaven].f,inc=s.inc.reduce((t,x)=>t+x.p,0),enr=s.oil+s.butter+s.sugar+s.honey,sum=1+(s.hyd+s.salt+enr+inc+yp+s.lev2)/100;
+ const fl=(s.mode==='flour'?s.n*s.fe:s.n*s.w/sum)*more(s),p=x=>fl*x/100,r={fl,total:fl*sum,each:fl*sum/s.n/more(s),salt:p(s.salt),enr:p(enr),inc:p(inc),y:p(yp),pf:0,pw:0,py:0};
  if(sour){r.st=s.sunit==='g'?s.sg:p(s.starter);r.pf=r.st/(1+s.shyd/100);r.pw=r.st-r.pf}
  else if(s.pre!=='none'&&!chem(s)){r.pf=p(s.prep);r.pw=r.pf*(s.pre==='poolish'?1:.5);r.py=Math.min(r.y,r.pf*(s.pre==='poolish'?.001:.003)*K[s.leaven].f)}
  r.over=r.pf>fl+.5||r.pw>p(s.hyd)+.5;r.mf=Math.max(0,fl-r.pf);r.mw=Math.max(0,p(s.hyd)-r.pw);r.my=r.y-r.py;return r}
@@ -222,17 +238,18 @@ function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter'
  const off=(v,x,fl,slack=1)=>{const d=(v-x)/fl*100,t=.06*Math.sqrt(x/fl*100)*slack;return(d/t)**2};
  // The best weight near x: [weight, score]
  const pick=(x,fl)=>{let b=null;for(const[st,u]of ladder(x)){const v=near(x,st);if(v<=0)continue;const c=u+off(v,x,fl);if(!b||c<b[1])b=[v,c]}return b||[x,9]};
- const extra=[...s.salt?[['salt',s.salt]]:[],...E.filter(e=>s[e[0]]).map(e=>[e[0],s[e[0]]]),...s.inc.filter(x=>x.p).map(x=>['i:'+x.n,x.p])];
+ const extra=[...s.salt?[['salt',s.salt]]:[],...EX(s).filter(e=>s[e[0]]).map(e=>[e[0],s[e[0]]]),...s.inc.filter(x=>x.p).map(x=>['i:'+x.n,x.p])];
  const part=sour?r.st:r.pf,parts=!part?[[0,0]]:sour&&s.sunit==='g'?[[part,0]]:ladder(part).map(([st,u])=>[near(part,st),u]).filter(([v])=>v>0&&Math.abs(v/part-1)<=.12);if(!parts.length)parts.push([part,0]);
- let best=null;const cap=whole?.02:.05,lad=ladder(r.mf),small=lad.at(-1)[0];
+ // Rounding may not eat up the extra dough: at least half of it stays
+ let best=null;const low=(1+s.loss/200)/more(s)-1,cap=whole?.02:.05,lad=ladder(r.mf),small=lad.at(-1)[0];
  for(const[pt,pu]of parts){const pf=sour?pt/(1+W):pt,pw=sour?pt-pf:half?pf*K1:0;
   for(let mf=near(r.mf*(1-cap*1.6),small);mf<=r.mf*(1+cap*1.6)+small;mf=near(mf+small,small)){if(mf<=0)continue;const fl=mf+pf;let c=pu+lad.find(([st])=>Math.abs(mf/st-Math.round(mf/st))<1e-6)[1];
    if(part&&!(sour&&s.sunit==='g'))c+=off(pt,part/r.fl*fl,fl,2);
    const wx=fl*s.hyd/100-pw;if(wx<0)continue;const w=wx<1?[0,0]:pick(wx,fl);c+=w[1];const ex={};let sum=mf+w[0]+(sour?pt:pf+pw);
    for(const[k,p]of extra){const q=pick(fl*p/100,fl);ex[k]=q[0];sum+=q[0];c+=q[1]}
    let py=0,my=0;const y=r.y/r.fl*fl;if(r.py){py=pick(r.py/r.fl*fl,fl)[0]}if(y-py>.004){const q=pick(y-py,fl);my=q[0];c+=q[1]}sum+=py+my;
-   const d=whole?fl/r.fl-1:sum/r.total-1;if(Math.abs(d)>cap)continue;c+=5*(d/(cap*.8))**2;
-   if(!best||c<best.c)best={c,fl,total:sum,each:sum/s.n,mf,mw:w[0],pf,pw,py,my,y:py+my,st:sour?pt:undefined,salt:ex.salt||0,ex,hyd:(w[0]+pw)/fl*100,over:false}}}
+   const d=whole?fl/r.fl-1:sum/r.total-1;if(Math.abs(d)>cap||s.loss&&d<low)continue;c+=5*(d/(cap*.8))**2;
+   if(!best||c<best.c)best={c,fl,total:sum,each:sum/s.n/more(s),mf,mw:w[0],pf,pw,py,my,y:py+my,st:sour?pt:undefined,salt:ex.salt||0,ex,hyd:(w[0]+pw)/fl*100,over:false}}}
  return best||r}
 const yf=()=>S.leaven==='starter'?1:K[S.leaven].f;
 const pct=x=>x>0?+(x*100).toFixed(1)+' %':'';
@@ -257,20 +274,28 @@ function flow(box,items){const old=new Map([...box.children].map(e=>[e.dataset.k
  for(const[e,y]of was)if(e.isConnected&&e.offsetTop!==y)e.animate([{transform:`translateY(${y-e.offsetTop}px)`},{transform:'none'}],{duration:320,easing:EASE});
  const b=box.nextElementSibling;b.hidden=![...done.keys()].some(k=>k.startsWith(b.dataset.clear))}
 let sayT;const say2=t=>{clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent=t,900)};
+// The weighed flour, split into its kinds. With rounded amounts every kind but the largest goes to the roundest weight
+// within 1% of all the flour, and the largest takes what is left
+function flours(w){const a=S.mix.filter(x=>x.p>0).map(x=>({n:x.n,p:x.p,g:w.mf*x.p/100}));if(!w.ex||a.length<2)return a;const big=a.reduce((m,x)=>x.g>m.g?x:m);let left=w.mf;
+ for(const x of a)if(x!==big){const g=x.g;for(const st of[100,50,10,5,1,.5]){const t=near(g,st);if(t>0&&Math.abs(t-g)<=Math.min(.01*w.mf,.15*g)+1e-9){x.g=t;break}}left-=x.g}big.g=left;return a}
 // Rows are [name, grams, note]. Rounded amounts carry the percentage they come to, after the chosen one where it moved
 function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex,f=x=>+x.toFixed(x<10?2:1),to=(was,now,n='')=>{if(!ex)return'';const p=f(was),q=f(now);return n+(p===q?'':p+'\u00a0→ ')+q+'\u00a0%'},of=g=>g/r.fl*100;
  const yn=()=>to(chem(S)?S.chem:S.yeast*y.f,of(r.y));
  if(!sour&&!chem(S)&&S.pre!=='none'){a.push(['Flour',r.pf,'','pf'],['Water',r.pw,'','pw']);if(r.py)a.push([y.name,r.py,r.my>.004?'':yn()])}
- b.push(['Flour',r.mf,'','mf'],[chem(S)?'Water or milk':'Water',r.mw,to(S.hyd,r.hyd,'Hydration '),'mw']);
+ for(const x of flours(r))b.push([x.n,x.g,to(x.p,x.g/r.mf*100),'m:'+x.n]);
+ b.push([chem(S)?'Water or milk':'Water',r.mw,to(S.hyd,r.hyd,'Hydration '),'mw']);
  if(a.length)b.push([S.pre==='poolish'?'All the poolish':'All the biga',r.pf+r.pw+r.py,to(S.prep,of(r.pf),'Flour in it ')]);
  if(sour){const o=calc(S);b.push(['Starter',r.st,to(o.st/o.fl*100,of(r.st)),'st'])}else if(r.my>.004)b.push([y.name,r.my,yn(),'my']);
+ if(S.lev2){const g=ex?ex.lev2:r.fl*S.lev2/100;b.push([K[S.leaven2].name,g,to(S.lev2,of(g)),'lev2'])}
  if(r.salt)b.push(['Salt',r.salt,to(S.salt,of(r.salt)),'salt']);
  for(const[k,n]of E)if(S[k]){const g=ex?ex[k]:r.fl*S[k]/100;b.push([n,g,to(S[k],of(g)),k])}for(const x of S.inc)if(x.p){const g=ex?ex['i:'+x.n]:r.fl*x.p/100;b.push([x.n,g,to(x.p,of(g)),'i:'+x.n])}return{a,b}}
 
 const field=(f,u)=>`<div class="f" id="box-${f[0]}"><label for="${f[0]}">${f[1]}</label><input type="number" enterkeyhint="done" step="any" id="${f[0]}"><span class="soft">${u}</span><input type="range" id="r-${f[0]}" aria-label="${f[1]} slider"></div>`;
 $('fields').innerHTML=F.map(f=>field(f,'%')).join('');$('plan').innerHTML=G.map(f=>field(f,{ftemp:'°C',want:'h',fh:'%'}[f[0]])).join('');
 $('tplan').innerHTML=H.map(f=>field(f,'°C')).join('');
+$('add2').innerHTML=M.map(f=>field(f,'%')).join('');
 $('enr').innerHTML=E.map(f=>field(f,'%')).join('');
+$('more').innerHTML=L.map(f=>field(f,'%')).join('')+'<div class="f ask"><label for="bowl">Container weight</label><input type="number" enterkeyhint="done" step="any" min="0" id="bowl" placeholder="Type weight"><span class="soft">g</span></div>';
 {const l=$('box-starter').firstElementChild,w=document.createElement('div');l.before(w);w.append(l);w.insertAdjacentHTML('beforeend','<span class="un" role="group" aria-label="Starter unit"><button data-u="%" aria-label="Starter in percent">%</button><button data-u="g" aria-label="Starter in grams">g</button><span id="spct"></span></span>')}
 // The starter row edits either a percentage or a fixed weight
 const key=id=>id==='starter'&&S.sunit==='g'?'sg':id;
@@ -304,8 +329,9 @@ const tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short=q.f&&s>S.have+.05,row=(n,g,
    27 °C, in the middle of published charts). Baker's yeast: 2.1 h in all at 25 °C with 1% instant
    yeast, longer with less. Hydration, salt and sugar are modest corrections. */
 function rises(){const r=calc(S),sour=S.leaven==='starter',adj=2**((70-S.hyd)/60)*(1+.12*(S.salt-2))*(1+.03*Math.max(0,S.sugar+S.honey-5)),k=slow(S.dtemp)*adj;
- if(sour){const b=.62*k*(LAG+DBL*Math.log2(r.fl/r.pf));return{b:b*60,p:b*60*.35}}
- if(S.yeast<.01)return null;const t=2.1*k*S.yeast**-.7*60;return{b:t*.65,p:t*.35}}
+ // Added yeast works alongside: two yeasts add up, starter and yeast add their speeds
+ const y=(sour?0:S.yeast)+(K[S.leaven2].chem?0:S.lev2/K[S.leaven2].f),t=y<.01?0:2.1*k*y**-.7*60,Y=t?{b:t*.65,p:t*.35}:null;if(!sour)return Y;
+ const b=.62*k*(LAG+DBL*Math.log2(r.fl/r.pf))*60,p=b*.35;return Y?{b:1/(1/b+1/Y.b),p:1/(1/p+1/Y.p)}:{b,p}}
 const role=x=>x.x>1?'fix':x.r||(cold(x)?'fix':/proof|prove|final rise/i.test(x.n)?'proof':/bulk|rise|rest|ferment/i.test(x.n)?'bulk':'fix');
 const q15=m=>Math.round(m/15)*15,dur=m=>{const h=Math.floor(m/60),x=m%60;return!h?x+' min':h+' h'+(x?' '+x:'')};
 const cold=x=>/fridge|cold|retard/i.test(x.n);
@@ -347,10 +373,15 @@ function baking(act){const sig=S.bake.map(x=>x.k).join();if(sig!==ovens||!$('bak
  $('copy3').hidden=!S.bake.length;$('addpre').hidden=S.bake.some(x=>x.k==='pre')}
 const setBake=(i,o)=>{S.bake=S.bake.map((x,j)=>j===i?{...x,...o}:x);render()};
 const setStep=(i,o)=>{S.steps=S.steps.map((x,j)=>j===i?{...x,...o}:x);render()};
-let drawn='';
-function incl(act){const own=S.inc.filter(x=>!INC.includes(x.n)).map(x=>x.n),all=[...INC,...own],sig=JSON.stringify(all);
- if(sig!==drawn){drawn=sig;$('inc').innerHTML=all.map((n,i)=>`<div class="f"><div><label for="inc-${i}">${esc(n)}</label>${i<INC.length?'':`<button class="rm" data-x="${i}" aria-label="Remove ${esc(n)}">Remove</button>`}</div><input type="number" enterkeyhint="done" step="any" id="inc-${i}" data-inc="${esc(n)}"><span class="soft">%</span><input type="range" min="0" max="60" step="1" id="incr-${i}" data-inc="${esc(n)}" aria-label="${esc(n)} slider"></div>`).join('')}
- all.forEach((n,i)=>{const p=S.inc.find(x=>x.n===n)?.p??0;$('incr-'+i).value=p;if(act!=='inc-'+i)$('inc-'+i).value=Math.round(p*10)/10})}
+const drawn={};let picks='';
+// Presets and the recipe's own entries, for inclusions and for flours (whose names carry "mix:" in the page)
+function kinds(box,list,have,pre,max,step,act){const own=have.filter(x=>!list.includes(x.n)).map(x=>x.n),all=[...list,...own],sig=JSON.stringify(all);
+ if(sig!==drawn[box]){drawn[box]=sig;$(box).innerHTML=all.map((n,i)=>`<div class="f"><div><label for="${box}-${i}">${esc(n)}</label>${i<list.length?'':`<button class="rm" data-x="${esc(pre+n)}" aria-label="Remove ${esc(n)}">Remove</button>`}</div><input type="number" enterkeyhint="done" step="any" id="${box}-${i}" data-inc="${esc(pre+n)}"><span class="soft">%</span><input type="range" min="0" max="${max}" step="${step}" id="${box}r-${i}" data-inc="${esc(pre+n)}" aria-label="${esc(n)} slider"></div>`).join('')}
+ all.forEach((n,i)=>{const p=have.find(x=>x.n===n)?.p??0;$(box+'r-'+i).value=p;if(act!==box+'-'+i)$(box+'-'+i).value=Math.round(p*10)/10})}
+function incl(act){kinds('inc',INC,S.inc,'',60,1,act);kinds('mix',[],S.mix,'mix:',100,5,act);const on=S.mix.filter(x=>x.p>0),one=S.mix.length<2;
+ $('sum-mix').textContent=on.length===1?on[0].n:on.length+' flours';$('mix').classList.toggle('one',one);
+ const left=FLOURS.map(([g,l])=>[g,l.filter(n=>!S.mix.some(x=>x.n===n))]).filter(x=>x[1].length),h='<option value="">Choose</option>'+left.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');if(h!==picks){picks=h;$('mixpick').innerHTML=h}
+ $('mixnote').textContent=(one?'Add another flour to change the mix.':'Changing one flour adjusts the largest of the others, so they always add up to 100 %.')+(S.leaven==='starter'?' The flour in the starter is not counted here.':S.pre!=='none'&&!chem(S)?' The flour in the preferment is not counted here.':'')}
 // Slim bar for phones: the first amounts, shown while their panel is out of sight
 function barDraw(x){const b=$('barin');x=x.slice(0,4);while(b.children.length>x.length)b.lastChild.remove();while(b.children.length<x.length){const e=document.createElement('span');e.append(document.createElement('i'),document.createElement('b'));e.firstChild.style.fontStyle='normal';b.append(e)}
  x.forEach((v,i)=>{const e=b.children[i];e.firstChild.textContent=v.n;const t=e.lastChild;if(v.s==null)roll(t,v.g);else{rolling.delete(t);t._now=t._to=null;t.textContent=v.s}});say2((S.view==='levain'?$('ans').textContent+'. ':'')+x.map(v=>v.n+' '+(v.s??wt(v.g))).join(', '))}
@@ -377,23 +408,35 @@ function jarDraw(){const q=plan(),tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short
 $('jar').addEventListener('click',()=>{if(!calm.matches)$('jar').animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0)'}],{duration:620,easing:'ease-out'})});
 // The jar wiggles once the whole feed is ticked off
 function ticked(b){if(S.view==='levain'&&[...b.closest('.amt').querySelectorAll('.rw')].every(x=>x.getAttribute('aria-pressed')==='true'))$('jar').click()}
-function setInc(n,p){if(!Number.isFinite(p))return;p=Math.min(100,Math.max(0,p));S.inc=tidy(S.inc.some(x=>x.n===n)?S.inc.map(x=>x.n===n?{n,p}:x):[...S.inc,{n,p}]);render()}
-const val=id=>{const k=key(id);return k==='yeast'?+(S[k]*yf()).toFixed(2):Math.round(S[k]*10)/10};
+// A flour that grows takes from the largest other flour, then the next; one that shrinks gives to the largest.
+// While the same flour is being moved, every step starts from the same mix, so sliding back undoes it
+let bal=null;
+function setMix(n,p){if(bal?.n!==n||bal.out!==S.mix)bal={n,from:S.mix.some(x=>x.n===n)?S.mix:[...S.mix,{n,p:0}]};
+ const m=bal.from.map(x=>({...x})),me=m.find(x=>x.n===n),rest=m.filter(x=>x!==me).sort((a,b)=>b.p-a.p);
+ if(rest.length){let d=p-me.p;me.p=p;if(d<0)rest[0].p-=d;else for(const x of rest){const t=Math.min(x.p,d);x.p-=t;d-=t}}
+ bal.out=S.mix=m;render()}
+function dropMix(n){if(S.mix.length<2)return;const m=S.mix.map(x=>({...x})),gone=m.find(x=>x.n===n),rest=m.filter(x=>x!==gone);rest.reduce((a,x)=>x.p>a.p?x:a).p+=gone.p;S.mix=rest;render()}
+function setInc(n,p){if(!Number.isFinite(p))return;p=Math.min(100,Math.max(0,p));
+ if(n.startsWith('mix:')){setMix(n.slice(4),p);return}
+ S.inc=tidy(S.inc.some(x=>x.n===n)?S.inc.map(x=>x.n===n?{n,p}:x):[...S.inc,{n,p}]);render()}
+const val=id=>{const k=key(id);return k==='yeast'?+(S[k]*yf()).toFixed(2):k==='lev2'?+S.lev2.toFixed(2):Math.round(S[k]*10)/10};
 // The g sits right behind the number, however long it is
 const grams=()=>{for(const x of document.querySelectorAll('.gr input'))x.parentElement.style.setProperty('--n',x.value.replace('.','').length+(x.value.includes('.')?.45:0))};
 document.addEventListener('input',e=>{if(e.target.closest?.('.gr'))grams()});
 const shown=()=>{const r=calc(S);return S.round?nice(S,r):r};
 function render(){const r=calc(S),w=shown(),{a,b}=rows(w),act=document.activeElement?.id,sour=S.leaven==='starter';
  // With a single piece its weight is the total, so only several pieces are spelled out
- const less=w.ex&&S.mode==='pieces'?Math.round(w.total)-Math.round(r.total):0,sub=[S.n>1&&`${S.n} × ${wt(w.each)}`,w.pf&&`${wt(w.fl)} flour in all`,less&&`${Math.abs(less)} g ${less<0?'less':'more'} than set`].filter(Boolean).join(', ');
- const li=p=>x=>({k:p+x[0],c:'r',n:x[0],g:x[1],p:x[2]||'',e:r.over?'':x[3]||''});
- flow($('out'),[...(a.length?[{k:'o#pre',c:'h',n:`${S.pre==='poolish'?'Poolish':'Biga'}, 12–16 h ahead`},...a.map(li('oa:')),{k:'o#final',c:'h',n:'Final dough'}]:[]),...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(oops?[{k:'o#oops',c:'warn',n:oops}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
- for(const[k,,lo,hi,st]of[...F,...E,...G,...H]){const m=k==='yeast'?yf():1,x=$('r-'+k);x.min=lo*m;x.max=hi*m;x.step=st;x.value=S[k]*m;if(key(k)==='sg'){x.min=5;x.max=1000;x.step=5;x.value=S.sg}if(act!==k)$(k).value=val(k)}
+ const less=w.ex&&S.mode==='pieces'?Math.round(w.total)-Math.round(r.total):0,own=S.loss&&w.ex&&S.mode==='pieces',each=own?S.w:w.each,left=w.total-each*S.n,sub=[S.n>1&&`${S.n} × ${wt(each)}`,S.loss&&`${left<1?wt(left):Math.round(left)+' g'} extra`,w.pf&&`${wt(w.fl)} flour in all`,!own&&less&&`${Math.abs(less)} g ${less<0?'less':'more'} than set`].filter(Boolean).join(', ');
+ const li=p=>x=>({k:p+(x[3]?.startsWith('m:')?x[3]:x[0]),c:'r',n:x[0],g:x[1],p:x[2]||'',e:r.over?'':x[3]||''});
+ flow($('out'),[...(a.length?[{k:'o#pre',c:'h',n:`${S.pre==='poolish'?'Poolish':'Biga'}, 12–16 h ahead`},...a.map(li('oa:')),{k:'o#final',c:'h',n:'Final dough'}]:[]),...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(S.bowl?[{k:'o#bowl',c:'tot',n:`With ${wt(S.bowl)} container`,g:w.total+S.bowl}]:[]),...(oops?[{k:'o#oops',c:'warn',n:oops}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
+ for(const[k,,lo,hi,st]of[...F,...M,...E,...L,...G,...H]){const m=k==='yeast'?yf():1,x=$('r-'+k);x.min=lo*m;x.max=hi*m;x.step=st;x.value=S[k]*m;if(key(k)==='sg'){x.min=5;x.max=1000;x.step=5;x.value=S.sg}if(act!==k)$(k).value=val(k)}
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
  grams();
- for(const k of['leaven','pre'])$(k).value=S[k];
- if(S.view==='recipe')barDraw(b.map(x=>({n:x[0],g:x[1]})));
- $('round').setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=pct(r.enr/r.fl);$('sum-inc').textContent=pct(r.inc/r.fl);steps(act);baking(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+ if(act!=='bowl')$('bowl').value=S.bowl?val('bowl'):'';
+ for(const k of['leaven','pre','leaven2'])$(k).value=S[k];for(const o of $('leaven2').options)o.hidden=o.disabled=o.value===S.leaven;
+ {const x=$('r-lev2'),c=K[S.leaven2].chem;x.max=c?10:S.leaven2==='fresh'?5:2;x.step=c?.1:.05;x.value=S.lev2}$('sum-add').textContent=S.lev2?`${+S.lev2.toFixed(2)} % ${K[S.leaven2].name.toLowerCase()}`:'';
+ if(S.view==='recipe')barDraw([{n:'Flour',g:w.mf},...b.filter(x=>!x[3]?.startsWith('m:')).map(x=>({n:x[0],g:x[1]}))].filter((x,i)=>i||x.g));
+ $('round').setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=pct(r.enr/r.fl);$('sum-inc').textContent=pct(r.inc/r.fl);$('sum-more').textContent=[S.loss&&pct(S.loss/100),S.bowl&&wt(S.bowl)].filter(Boolean).join(' + ');steps(act);baking(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
  const X=A();if($('name').value!==S[X.nk])$('name').value=S[X.nk];$('name').placeholder='New dough';
  $('pill').style.setProperty('--i',OK.view.indexOf(S.view));for(const e of[$('tabwrap'),$('head'),$('note')])e.hidden=S.view==='levain';
  if(S.view==='levain')jarDraw();document.querySelectorAll('input[type=range]').forEach(e=>{e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min))});ink();barShow();
@@ -447,14 +490,15 @@ async function del(){const X=A(),d=X.D.find(x=>x.id===X.cur);if(!d)return;
    and the piece weight follow. A poolish or biga keeps its own flour to water ratio. */
 let oops='',oopsT;
 function amend(k,g){const w=shown(),ex=w.ex,sour=S.leaven==='starter',W=S.shyd/100,K1=S.pre==='poolish'?1:.5,a={mf:w.mf,mw:w.mw,pf:w.pf,pw:w.pw,y:w.y,st:w.st,salt:w.salt};
- for(const[e]of E)a[e]=S[e]?ex?ex[e]:w.fl*S[e]/100:0;const inc=S.inc.map(x=>({n:x.n,g:x.p?ex?ex['i:'+x.n]:w.fl*x.p/100:0}));
- if(k==='my')a.y=w.py+g;else if(k==='pf'||k==='pw'){a.pf=k==='pf'?g:g/K1;a.pw=a.pf*K1}else if(k.startsWith('i:')){for(const x of inc)if('i:'+x.n===k)x.g=g}else a[k]=g;
+ for(const[e]of EX(S))a[e]=S[e]?ex?ex[e]:w.fl*S[e]/100:0;const inc=S.inc.map(x=>({n:x.n,g:x.p?ex?ex['i:'+x.n]:w.fl*x.p/100:0}));
+ const mx=flours(w);if(k.startsWith('m:')){for(const x of mx)if('m:'+x.n===k)x.g=g;a.mf=mx.reduce((t,x)=>t+x.g,0)}
+ else if(k==='my')a.y=w.py+g;else if(k==='pf'||k==='pw'){a.pf=k==='pf'?g:g/K1;a.pw=a.pf*K1}else if(k.startsWith('i:')){for(const x of inc)if('i:'+x.n===k)x.g=g}else a[k]=g;
  if(k==='st'){a.pf=g/(1+W);a.pw=g-a.pf}
- const T=a.mf+a.pf,p=x=>x/T*100,total=T+a.mw+a.pw+a.salt+(sour?0:a.y)+E.reduce((t,[e])=>t+a[e],0)+inc.reduce((t,x)=>t+x.g,0),o={round:false,hyd:p(a.mw+a.pw),salt:p(a.salt),inc:inc.map(x=>({n:x.n,p:p(x.g)}))};
- for(const[e]of E)o[e]=p(a[e]);if(S.mode==='flour')o.fe=T/S.n;else o.w=total/S.n;
+ const T=a.mf+a.pf,p=x=>x/T*100,total=T+a.mw+a.pw+a.salt+(sour?0:a.y)+EX(S).reduce((t,[e])=>t+a[e],0)+inc.reduce((t,x)=>t+x.g,0),o={round:false,hyd:p(a.mw+a.pw),salt:p(a.salt),inc:inc.map(x=>({n:x.n,p:p(x.g)}))};if(a.mf>0)o.mix=S.mix.map(x=>({n:x.n,p:(mx.find(y=>y.n===x.n)?.g||0)/a.mf*100}));
+ for(const[e]of EX(S))o[e]=p(a[e]);if(S.mode==='flour')o.fe=T/S.n/more(S);else o.w=total/S.n/more(S);
  if(sour){if(S.sunit==='g')o.sg=a.st;else o.starter=p(a.st)}else if(chem(S))o.chem=p(a.y);else{o.yeast=p(a.y)/yf();if(S.pre!=='none')o.prep=p(a.pf)}
  // Nothing is changed quietly: a weight that leads outside the limits is turned down with the reason
- const lab={hyd:['Hydration','%'],salt:['Salt','%'],starter:['Starter','%'],yeast:[K[S.leaven]?.name,'%',yf()],chem:[K[S.leaven]?.name,'%'],prep:['Flour in the preferment','%'],w:['Each piece','g'],fe:['Flour per piece','g'],sg:['Starter','g']};for(const[e,n]of E)lab[e]=[n,'%'];
+ const lab={hyd:['Hydration','%'],salt:['Salt','%'],starter:['Starter','%'],yeast:[K[S.leaven]?.name,'%',yf()],chem:[K[S.leaven]?.name,'%'],prep:['Flour in the preferment','%'],w:['Each piece','g'],fe:['Flour per piece','g'],sg:['Starter','g']};for(const[e,n]of EX(S))lab[e]=[n,'%'];
  for(const e in lab)if(o[e]!=null&&!(o[e]>=R[e][0]-1e-9&&o[e]<=R[e][1]+1e-9)){const[n,u,m=1]=lab[e],f=x=>(+(x*m).toFixed(x*m<10?2:1)).toLocaleString('en');return`Not changed: ${n} would come to ${f(o[e])} ${u}, outside ${f(R[e][0])}–${f(R[e][1])} ${u}.`}
  if(o.inc.some(x=>x.p>100))return'Not changed: that would be more than the flour itself.';
  const n=clean({...S,...o});if(calc(n).over)return'Not changed: the starter or preferment would hold more than this dough needs.';S=n;return''}
@@ -467,59 +511,65 @@ function editRow(b){const li=b.closest('li'),k=b.dataset.e,was=b.textContent.rep
 document.addEventListener('click',e=>{const b=e.target.closest?.('#out b[data-e]');if(!b||e.detail===0)return;e.stopPropagation();e.preventDefault();if(!b.closest('li').querySelector('.edit'))editRow(b)},true);
 /* From amounts: the weights of a finished recipe, back to its percentages. The flour and water in the starter count too,
    as everywhere else, so the recipe that comes out gives exactly the weights that went in. */
-const blank=()=>({name:'',n:1,flour:[null],water:null,leaven:'starter',lv:null,sh:100,pre:'none',pf:null,salt:null,oil:null,butter:null,sugar:null,honey:null,inc:[],rich:false});
+const blank=()=>({name:'',n:1,flour:[null],fn:[''],water:null,leaven:'starter',lv:null,sh:100,pre:'none',pf:null,salt:null,oil:null,butter:null,sugar:null,honey:null,inc:[],rich:false,lev2:null,leaven2:'instant',more:false});
 let rev=blank();
-function reverse(v){const g=x=>x>0?x:0,F=v.flour.reduce((t,x)=>t+g(x),0);if(!F)return null;const lv=g(v.lv),sour=v.leaven==='starter'&&lv>0,ch=K[v.leaven]?.chem,sf=sour?lv/(1+v.sh/100):0,T=F+sf,p=x=>g(x)/T*100;
- const inc=v.inc.filter(x=>g(x.g)).map((x,i)=>({n:x.n.trim()||`Inclusion ${i+1}`,p:p(x.g)})),total=F+g(v.water)+lv+g(v.salt)+E.reduce((t,[k])=>t+g(v[k]),0)+v.inc.reduce((t,x)=>t+g(x.g),0),n=Math.max(1,Math.round(g(v.n)));
- const o={mode:'pieces',n,w:total/n,hyd:p(g(v.water)+lv*(sour?1:0)-sf),salt:p(v.salt),leaven:v.leaven==='starter'&&!sour?'instant':v.leaven,sunit:'%',shyd:v.sh,yeast:0,pre:'none',inc,steps:[],bake:[],name:v.name.trim()||'New dough'};
- for(const[k]of E)o[k]=p(v[k]);if(sour)o.starter=p(lv);else if(ch)o.chem=p(lv);else if(K[o.leaven])o.yeast=p(lv)/K[o.leaven].f;
+function reverse(v){const X=EX(v),g=x=>x>0?x:0,F=v.flour.reduce((t,x)=>t+g(x),0);if(!F)return null;const lv=g(v.lv),sour=v.leaven==='starter'&&lv>0,ch=K[v.leaven]?.chem,sf=sour?lv/(1+v.sh/100):0,T=F+sf,p=x=>g(x)/T*100;
+ const inc=v.inc.filter(x=>g(x.g)).map((x,i)=>({n:x.n.trim()||`Inclusion ${i+1}`,p:p(x.g)})),total=F+g(v.water)+lv+g(v.salt)+X.reduce((t,[k])=>t+g(v[k]),0)+v.inc.reduce((t,x)=>t+g(x.g),0),n=Math.max(1,Math.round(g(v.n)));
+ const o={mode:'pieces',n,w:total/n,hyd:p(g(v.water)+lv*(sour?1:0)-sf),salt:p(v.salt),leaven:v.leaven==='starter'&&!sour?'instant':v.leaven,leaven2:v.leaven2,sunit:'%',shyd:v.sh,yeast:0,pre:'none',inc,mix:[],steps:[],bake:[],name:v.name.trim()||'New dough'};
+ for(const[k]of X)o[k]=p(v[k]);if(sour)o.starter=p(lv);else if(ch)o.chem=p(lv);else if(K[o.leaven])o.yeast=p(lv)/K[o.leaven].f;
  if(!sour&&!ch&&v.pre!=='none'&&g(v.pf)){o.pre=v.pre;o.prep=p(v.pf)}
+ const nm=(x,i)=>flourName(v.fn[i]||'')||(i?`Flour ${i+1}`:PLAIN);o.mix=tidyMix(v.flour.map((x,i)=>({n:nm(x,i),p:g(x)/F*100})).filter(x=>x.p).reduce((a,x)=>{const y=a.find(y=>same(y.n,x.n));if(y)y.p+=x.p;else a.push(x);return a},[]));
  // What the calculator cannot hold is named rather than quietly changed
- const lab={hyd:'Hydration',salt:'Salt',starter:'Starter',shyd:'Starter hydration',yeast:K[o.leaven]?.name,chem:K[o.leaven]?.name,prep:'Flour in the preferment'};for(const[k,t]of E)lab[k]=t;
+ const lab={hyd:'Hydration',salt:'Salt',starter:'Starter',shyd:'Starter hydration',yeast:K[o.leaven]?.name,chem:K[o.leaven]?.name,prep:'Flour in the preferment'};for(const[k,t]of X)lab[k]=t;
  const f=x=>+x.toFixed(x<10?2:1);let bad='';for(const k in lab)if(!bad&&o[k]!=null&&(o[k]<R[k][0]-1e-9||o[k]>R[k][1]+1e-9)){const m=k==='yeast'?K[o.leaven].f:1;bad=`${lab[k]} comes to ${f(o[k]*m)} %, but the calculator only goes from ${f(R[k][0]*m)} to ${f(R[k][1]*m)} %.`}
+
  if(!bad)for(const x of inc)if(x.p>100)bad=`${x.n} comes to more than the flour itself.`;
  if(!bad&&(o.w<R.w[0]||o.w>R.w[1]||n>R.n[1]))bad=`Each piece comes to ${wt(o.w)}, but the calculator only goes from ${R.w[0]} to ${R.w[1].toLocaleString('en')} g.`;
  if(!bad&&new Set(inc.map(x=>x.n.toLowerCase())).size<inc.length)bad='Two inclusions have the same name.';
- const rows=[['Hydration',o.hyd],...sour?[['Starter',o.starter]]:lv?[[K[o.leaven].name,p(lv)]]:[],...o.prep!=null?[[o.pre==='poolish'?'Flour in the poolish':'Flour in the biga',o.prep]]:[],...o.salt?[['Salt',o.salt]]:[],...E.filter(e=>o[e[0]]).map(e=>[e[1],o[e[0]]]),...inc.map(x=>[x.n,x.p])].map(([a,b])=>[a,f(b)+' %']);
+ const rows=[['Hydration',o.hyd],...sour?[['Starter',o.starter]]:lv?[[K[o.leaven].name,p(lv)]]:[],...o.prep!=null?[[o.pre==='poolish'?'Flour in the poolish':'Flour in the biga',o.prep]]:[],...o.salt?[['Salt',o.salt]]:[],...X.filter(e=>o[e[0]]).map(e=>[e[1],o[e[0]]]),...inc.map(x=>[x.n,x.p]),...(o.mix.length>1?o.mix.map(x=>[x.n,x.p]):[])].map(([a,b])=>[a,f(b)+' %']);
  if(!bad&&calc(clean({...base,...o})).over)bad=sour?'The starter holds more water than the whole dough.':'The preferment holds more water than the whole dough.';
  return{o,rows,total,T,F,n,bad:g(v.water)?bad:'Now add the water.'}}
 function revBuild(){const v=rev,ch=K[v.leaven]?.chem,num=(k,l,x,u='g',ph='0')=>`<div class="rv"><label for="rv-${k}">${l}</label><input type="number" enterkeyhint="next" step="any" min="0" id="rv-${k}" data-rv="${k}" value="${x??''}" placeholder="${ph}"><span class="soft">${u}</span></div>`,opt=(a,s)=>a.map(([k,t])=>`<option value="${k}"${k===s?' selected':''}>${t}</option>`).join('');
- $('revin').innerHTML=v.flour.map((x,i)=>num('flour.'+i,i?`Flour ${i+1}`:'Flour',x)).join('')+num('water',ch?'Water or milk':'Water',v.water)
+ $('revin').innerHTML=v.flour.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="next" id="rv-fn.${i}" data-rv="fn.${i}" list="rvfl" aria-label="Name of flour ${i+1}" placeholder="${i?'Which flour':PLAIN}" maxlength="40" autocomplete="off" value="${esc(v.fn[i]||'')}"><input type="number" enterkeyhint="next" step="any" min="0" id="rv-flour.${i}" data-rv="flour.${i}" aria-label="Amount of flour ${i+1}" value="${x??''}" placeholder="0"><span class="soft">g</span></div>`).join('')+num('water',ch?'Water or milk':'Water',v.water)
  +`<div class="rv"><select data-rv="leaven" aria-label="Leavening">${opt([['starter','Sourdough starter'],['instant','Instant yeast'],['active','Active dry yeast'],['fresh','Fresh yeast'],['powder','Baking powder'],['soda','Baking soda']],v.leaven)}</select><input type="number" enterkeyhint="next" step="any" min="0" id="rv-lv" data-rv="lv" aria-label="Amount of leavening" value="${v.lv??''}" placeholder="0"><span class="soft">g</span></div>`
+ +(v.more?`<div class="rv"><select data-rv="leaven2" aria-label="Additional leavening">${opt([['instant','Instant yeast'],['active','Active dry yeast'],['fresh','Fresh yeast'],['powder','Baking powder'],['soda','Baking soda']].filter(x=>x[0]!==v.leaven),v.leaven2)}</select><input type="number" enterkeyhint="next" step="any" min="0" id="rv-lev2" data-rv="lev2" aria-label="Amount of additional leavening" value="${v.lev2??''}" placeholder="0"><span class="soft">g</span></div>`:'')
  +(v.leaven==='starter'?num('sh','Starter hydration',v.sh,'%','100'):'')+num('salt','Salt',v.salt)
  +(v.leaven!=='starter'&&!ch?`<div class="rv wide"><label for="rv-pre">Preferment</label><select id="rv-pre" data-rv="pre">${opt([['none','None'],['poolish','Poolish'],['biga','Biga']],v.pre)}</select></div>`+(v.pre!=='none'?num('pf','Flour in it',v.pf)+'<p class="soft">Count its flour, water and yeast in the amounts above too.</p>':''):'')
  +(v.rich?E.map(([k,l])=>num(k,l,v[k])).join(''):'')
  +v.inc.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="next" id="rv-in.${i}" data-rv="in.${i}" list="rvinc" aria-label="Name of inclusion ${i+1}" placeholder="Inclusion" maxlength="40" autocomplete="off" value="${esc(x.n)}"><input type="number" enterkeyhint="next" step="any" min="0" id="rv-ig.${i}" data-rv="ig.${i}" aria-label="Amount of inclusion ${i+1}" value="${x.g??''}" placeholder="0"><span class="soft">g</span></div>`).join('')
- +`<datalist id="rvinc">${INC.map(x=>`<option value="${x}">`).join('')}</datalist><button class="rvadd" data-more="flour">Flour</button>${v.rich?'':'<button class="rvadd" data-more="rich">Oil, butter, sugar</button>'}<button class="rvadd" data-more="inc">Inclusion</button>`
+ +`<datalist id="rvfl">${KNOWN.map(x=>`<option value="${x}">`).join('')}</datalist><datalist id="rvinc">${INC.map(x=>`<option value="${x}">`).join('')}</datalist><button class="rvadd" data-more="flour">Flour</button>${v.more?'':'<button class="rvadd" data-more="lev">Leavening</button>'}${v.rich?'':'<button class="rvadd" data-more="rich">Oil, butter, sugar</button>'}<button class="rvadd" data-more="inc">Inclusion</button>`
  +num('n','Pieces',v.n,'','1')+`<div class="rv wide"><label for="rv-name">Name</label><input type="text" enterkeyhint="done" id="rv-name" data-rv="name" placeholder="New dough" maxlength="50" autocomplete="off" value="${esc(v.name)}"></div>`;revDraw()}
 function revDraw(){const q=reverse(rev);$('revyes').disabled=!q||!!q.bad;$('revres').innerHTML=q?q.rows.map(([a,b])=>`<div><span>${esc(a)}</span><b>${b}</b></div>`).join('')+`<p>${q.n>1?`${q.n} × ${wt(q.total/q.n)}, `:''}${wt(q.total)} of dough${q.T>q.F?`, ${wt(q.T)} flour with the starter's`:''}</p>${q.bad?`<p><strong>${esc(q.bad)}</strong></p>`:''}`:''}
 async function revAdd(){const q=reverse(rev),X=dough;if(!q||q.bad)return;const v=pack(X,clean({...base,...q.o})),x=X.ready&&db.collection(X.col).doc(),at=Date.now();$('rev').close();
  if(await write(X,()=>x.set({...v,at}),`Added ${v.name}. Now you can adjust it.`)){rev=blank();S.round=false;S.view='recipe';if(!X.D.some(d=>d.id===x.id))X.D.push({id:x.id,at,v});load(X,{id:x.id,v});scrollTo(0,0)}}
 {const R=$('rev');R.addEventListener('input',e=>{const k=e.target.dataset.rv;if(!k)return;e.stopPropagation();const x=e.target.value,[a,i]=k.split('.'),n=x===''?null:+x;
-  if(a==='leaven'||a==='pre'){rev[a]=x;if(K[rev.leaven]?.chem||rev.leaven==='starter')rev.pre='none';revBuild();$('rev').querySelector(`[data-rv="${a}"]`)?.focus();return}
-  if(a==='name')rev.name=x;else if(a==='in')rev.inc[i].n=x;else if(a==='ig')rev.inc[i].g=n;else if(a==='flour')rev.flour[i]=n;else if(a==='sh')rev.sh=n??100;else rev[a]=n;revDraw()});
+  if(a==='leaven2'){rev.leaven2=x;revDraw();return}if(a==='leaven'||a==='pre'){rev[a]=x;if(rev.leaven2===rev.leaven)rev.leaven2=other(rev.leaven);if(K[rev.leaven]?.chem||rev.leaven==='starter')rev.pre='none';revBuild();$('rev').querySelector(`[data-rv="${a}"]`)?.focus();return}
+  if(a==='name')rev.name=x;else if(a==='in')rev.inc[i].n=x;else if(a==='fn')rev.fn[i]=x;else if(a==='ig')rev.inc[i].g=n;else if(a==='flour')rev.flour[i]=n;else if(a==='sh')rev.sh=n??100;else rev[a]=n;revDraw()});
  R.addEventListener('change',e=>e.stopPropagation());
  // Enter goes on to the next field, so a recipe can be typed in one go
  R.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;e.preventDefault();e.stopPropagation();const l=[...$('revin').querySelectorAll('input')],n=l[l.indexOf(e.target)+1];n?n.focus():e.target.blur()});
- R.addEventListener('click',e=>{const m=e.target.closest('[data-more]')?.dataset.more;if(m){if(m==='flour')rev.flour.push(null);else if(m==='inc')rev.inc.push({n:'',g:null});else rev.rich=true;revBuild();$(m==='flour'?`rv-flour.${rev.flour.length-1}`:m==='inc'?`rv-in.${rev.inc.length-1}`:'rv-oil').focus();return}
+ R.addEventListener('click',e=>{const m=e.target.closest('[data-more]')?.dataset.more;if(m){if(m==='flour')rev.flour.push(null);else if(m==='inc')rev.inc.push({n:'',g:null});else if(m==='lev')rev.more=true;else rev.rich=true;revBuild();$(m==='flour'?`rv-fn.${rev.flour.length-1}`:m==='inc'?`rv-in.${rev.inc.length-1}`:m==='lev'?'rv-lev2':'rv-oil').focus();return}
   if(e.target.closest('#revno'))R.close();else if(e.target.closest('#revyes'))revAdd();
   const q=R.getBoundingClientRect();if(e.target===R&&(e.clientX||e.clientY)&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))R.close()})}
 function set(k,v){if(!Number.isFinite(v))return;if(k==='n')v=Math.round(v);S[k]=Math.min(R[k][1],Math.max(R[k][0],v));render()}
 const num=(k,v)=>k==='yeast'?v/yf():v;
 document.addEventListener('input',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.inc;if(q){if(x!==''&&+x>=0&&+x<=100)setInc(q,+x);return}
- const w=e.target.dataset;if(id==='start'){S.start=x;render();return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:x});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
+ const w=e.target.dataset;if(id==='bowl'&&x==='')return set('bowl',0);if(id==='start'){S.start=x;render();return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:x});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
  if(w.bn)return setBake(+w.bn,{n:x});if(w.b==='s')return setBake(+w.i,{s:e.target.checked});if(w.b){const[lo,hi]=w.b==='c'?[30,550]:[0,600];if(x!==''&&+x>=lo&&+x<=hi)setBake(+w.i,{[w.b]:Math.round(+x)});return}if(id.startsWith('r-'))set(key(id.slice(2)),num(id.slice(2),+x));
  else if(id==='name'){S[A().nk]=x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v>=R[k][0]&&v<=R[k][1])set(k,v)}});
 document.addEventListener('change',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.inc;if(q){if(x!=='')setInc(q,+x);return}
  
  if(id==='start'){S.start=x;render();return}if(e.target.dataset.sr){setStep(+e.target.dataset.sr,{r:x});return}
- if(['leaven','pre'].includes(id)){S[id]=x;if(id==='leaven'&&chem(S))S.chem=chem(S);render()}
+ if(['leaven','pre'].includes(id)){S[id]=x;if(id==='leaven'){if(chem(S))S.chem=chem(S);if(S.leaven2===x)S.lev2=0;if(!S.lev2)S.leaven2=other(x)}render()}
+ // From one yeast to another the strength stays, as it does for the main leavening
+ if(id==='leaven2'){const a=K[S.leaven2],b=K[x];if(!a.chem&&!b.chem)S.lev2=Math.min(R.lev2[1],+(S.lev2/a.f*b.f).toFixed(3));S.leaven2=x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v<R[k][0]||v>R[k][1])set(k,v);$(id).value=val(id)}});
 document.addEventListener('focusout',e=>{if(R[e.target.id]||e.target.dataset.inc||e.target.dataset.b||e.target.dataset.sx)setTimeout(render)});
-$('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname').value.trim();if(!n)return;
- const has=[...INC,...S.inc.map(x=>x.n)].find(x=>same(x,n));if(!has)setInc(n,10);$('incname').value='';
- const el=[...document.querySelectorAll('#inc input[type=number]')].find(x=>same(x.dataset.inc,n));el?.focus();el?.select()});
+$('mixpick').addEventListener('change',e=>{const n=e.target.value;e.target.value='';if(n)setInc('mix:'+n,10)});
+for(const[box,list,key,pre]of[['inc',INC,'inc',''],['mix',KNOWN,'mix','mix:']])$(box+'add').addEventListener('submit',e=>{e.preventDefault();let n=$(box+'name').value.trim();if(!n)return;if(pre)n=flourName(n);
+ if(pre?!S.mix.some(x=>same(x.n,n)):![...list,...S.inc.map(x=>x.n)].some(x=>same(x,n)))setInc(pre+n,10);$(box+'name').value='';
+ const el=[...document.querySelectorAll(`#${box} input[type=number]`)].find(x=>same(x.dataset.inc,pre+n));el?.focus();el?.select()});
 /* Typing in a field: tapping it marks the old value, so typing replaces it. Enter, a tap anywhere else
    and closing the phone's keyboard all leave it again */
 {const typing=()=>{const a=document.activeElement;return a?.matches?.('input:not([type=range],[type=checkbox],[type=file])')?a:null};
@@ -528,7 +578,7 @@ $('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname'
  document.addEventListener('click',e=>{const x=e.target;if(x===fresh)x.select();fresh=null;
   // A label only names its field; just the value itself opens it
   const l=x.closest?.('label');if(l?.control&&l.control!==x&&l.control.type!=='checkbox')e.preventDefault()});
- document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a!==typing()||a.id==='incname'&&a.value.trim())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
+ document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a!==typing()||/^(inc|mix)name$/.test(a.id)&&a.value.trim())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
  let px=0,py=0;document.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
  document.addEventListener('pointerup',e=>{const a=typing();if(a&&e.target!==a&&!e.target.closest?.('input,select')&&Math.hypot(e.clientX-px,e.clientY-py)<10)a.blur()});
  // Going back on a phone hides the keyboard but keeps the field open: when the visible page grows again, leave it
@@ -582,14 +632,14 @@ function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[typ
 // Double click or double tap on a value, its name or its slider: enrichments and inclusions go back to 0,
 // everything else to what the recipe has saved, or to the starting value where recipes save nothing (levain, temperatures)
 const doubled=x=>{if(x.closest?.('button,select,summary'))return null;const f=x.closest?.('.f')?.querySelector('input[type=range]');return f||(x.matches?.('input[type=number]')&&R[x.id]?x:null)};
-function initial(k){if(E.some(e=>e[0]===k))return 0;const o=dough.orig||guest?.from;if(!o)return base[k];const r=calc({...S,...o});
+function initial(k){if(k==='loss'||E.some(e=>e[0]===k))return 0;const o=dough.orig||guest?.from;if(!o)return base[k];const r=calc({...S,...o});
  // Where the recipe is saved the other way (grams or percent, piece weight or flour), the same amount in today's terms
  if(k==='sg'&&o.sunit!=='g')return Math.round(o.leaven==='starter'?r.st:base.sg);if(k==='starter'&&o.sunit==='g'&&o.leaven==='starter')return+(r.st/r.fl*100).toFixed(1);
- if(k==='w'&&o.mode==='flour')return Math.round(r.each);if(k==='fe'&&o.mode!=='flour')return Math.round(r.fl/o.n*10)/10;
+ if(k==='w'&&o.mode==='flour')return Math.round(r.each);if(k==='fe'&&o.mode!=='flour')return Math.round(r.fl/o.n/more({...S,...o})*10)/10;
  if(k==='chem'&&o.leaven!==S.leaven)return chem(S);return o[k]??base[k]}
-function reset(x,touch){const inc=x.dataset.inc,id=x.type==='range'&&!inc?x.id.slice(2):x.id;if(inc)setInc(inc,0);else set(key(id),initial(key(id)));
+function reset(x,touch){const inc=x.dataset.inc,id=x.type==='range'&&!inc?x.id.slice(2):x.id;const back=inc?.startsWith('mix:')?dough.orig?.mix.find(y=>'mix:'+y.n===inc)?.p??0:0;if(inc)setInc(inc,back);else set(key(id),initial(key(id)));
  // The field may be open: show the new value there too. A finger leaves it, a mouse can type on
- const a=document.activeElement;if(a?.type==='number'&&(inc?a.dataset.inc===inc:a.id===id)){a.value=inc?0:val(id);if(touch)a.blur();else a.select()}}
+ const a=document.activeElement;if(a?.type==='number'&&(inc?a.dataset.inc===inc:a.id===id)){a.value=inc?back:val(id);if(touch)a.blur();else a.select()}}
 let tapAt=0,tapOn=null,twice=null;
 document.addEventListener('pointerdown',e=>{const x=e.target;twice=null;
  // On phones a tapped slider or button does not take the focus, and a focused field would keep showing its old number
@@ -622,14 +672,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.rm){S[d.k]=S[d.k].filter((_,i)=>i!==+d.rm);render()}
  else if(d.up){const a=[...S[d.k]],i=+d.up;[a[i-1],a[i]]=[a[i],a[i-1]];S[d.k]=a;render()}
  else if(d.f||d.s)bump(d);
- else if(d.x){const n=JSON.parse(drawn)[d.x];S.inc=S.inc.filter(x=>x.n!==n);render()}
+ else if(d.x){if(d.x.startsWith('mix:'))dropMix(d.x.slice(4));else{S.inc=S.inc.filter(x=>x.n!==d.x);render()}}
  else if(d.u&&d.u!==S.sunit){const r=calc(S);S.sunit=d.u;if(d.u==='g')set('sg',Math.round(r.st));else set('starter',+(r.st/r.fl*100).toFixed(1))}
  else if(b.id==='left'||b.id==='right'){const X=A();move(X,X.cur,X.D.findIndex(x=>x.id===X.cur)+(b.id==='left'?-1:1))}
  else if(b.id==='add')guest?keep():add();else if(b.id==='revopen'){revBuild();$('rev').showModal();$('rev').scrollTop=0}else if(b.id==='save')save();else if(b.id==='del'){$('askt').textContent=`Delete ${dough.orig?.name||'this recipe'}?`;$('ask').showModal()}
  else if(b.id==='askno')$('ask').close();else if(b.id==='askyes'){$('ask').close();del()}
  else if(b.id==='undo'){S={...S,...A().orig};note('');render()}
  else if(b.id==='by-pieces'&&S.mode!=='pieces'){const r=calc(S);S.mode='pieces';set('w',Math.round(r.each))}
- else if(b.id==='by-flour'&&S.mode!=='flour'){const r=calc(S);S.mode='flour';set('fe',Math.round(r.fl/S.n*10)/10)}
+ else if(b.id==='by-flour'&&S.mode!=='flour'){const r=calc(S);S.mode='flour';set('fe',Math.round(r.fl/S.n/more(S)*10)/10)}
  else if(b.id==='copy'){const r=shown(),{a,b:m}=rows(r),l=x=>`${x[0]}: ${wt(x[1])}`;
   const t=[`${S.name}, ${S.n} × ${wt(r.each)}, ${+(r.hyd??S.hyd).toFixed(1)}% hydration`,'',...(a.length?[S.pre==='poolish'?'Poolish':'Biga',...a.map(l),'','Final dough']:[]),...m.map(l),'',`Total: ${wt(r.total)}`].join('\n');
   copy(b,t)}
