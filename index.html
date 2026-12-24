@@ -235,7 +235,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.5.0';
+const VERSION='0.5.1';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[];
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
@@ -421,65 +421,85 @@ const daysTo=t=>Math.round((midnight(five(t))-midnight())/864e5),dayName=t=>{con
 let nightly=store.get('dough-night');if(!Array.isArray(nightly)||nightly.length!==2||!nightly.every(x=>/^\d\d:\d\d$/.test(x)))nightly=['23:00','07:00'];
 const mod=x=>{const[h,m]=x.split(':');return+h*60+ +m},isNight=m=>{const[a,b]=nightly.map(mod);m=(m%1440+1440)%1440;return a>b?m>=a||m<b:m>=a&&m<b};
 // What is chosen for this bake is kept with the recipe on this device; a recipe that is not one's own yet uses gu
-let gu={},sooner=false,ways=[];const U=()=>dough.cur?use(dough.cur):gu,PLAN=['start','day','end','lead','dx','fix','off','was','auto'];
+let gu={},sooner=false,ways=[];const U=()=>dough.cur?use(dough.cur):gu,PLAN=['start','day','end','lead','dx','fix','off','was','auto','warm'];
 const chosen=u=>!!u.start&&!!u.day&&!u.auto,begun=u=>!!u.auto||baking2(u),timeOf=u=>u.start&&u.day?new Date(u.day).setHours(...u.start.split(':').map(Number)):slot();
 const leads=()=>S.leaven==='starter'||!!ahead(),leadOf=u=>leads()&&(u.lead??store.get('dough-lead')!==false);
 const doneName=()=>S.bake.length||/cook|fry|bake/i.test(S.steps.at(-1)?.n)?'Ready':chem(S)?'Ready to cook':'Ready to bake';
 // The steps of the recipe in S, with the shortest and longest time each may take
 function parts(){const T=times().own,items=[];S.steps.forEach((x,i)=>{if(!x.n.trim()&&!x.t.trim()&&!T[i].auto)return;const v=T[i].auto?[T[i].m,T[i].m]:mins(x.t)||[0,0],mid=(v[0]+v[1])/2,r=role(x);
-  items.push({n:x.n.trim()||'Step',x:x.x,lo:x.x>1?mid:v[0],hi:x.x>1?mid:v[1],t:x.t.trim(),rest:x.x<2&&(r==='bulk'||r==='proof'||/^rest\b/i.test(x.n.trim()))})});
+  const far=x.x<2&&cold(x)&&v[1]<1440?Math.min(1440,v[1]*1.5):v[1];items.push({n:x.n.trim()||'Step',x:x.x,lo:x.x>1?mid:v[0],hi:x.x>1?mid:far,uh:v[1],t:x.t.trim(),rest:x.x<2&&(r==='bulk'||r==='proof'||/^rest\b/i.test(x.n.trim()))})});
  const i=S.bake.findIndex(x=>x.k!=='pre'),pre=i<0?S.bake:S.bake.slice(0,i),bake=[];for(const x of i<0?[]:S.bake.slice(i)){const l=bake.at(-1),n=bn(x);if(l&&l.n===n){l.m+=x.m;if(l.c.at(-1)!==x.c)l.c.push(x.c)}else bake.push({n,m:x.m,c:[x.c]})}
  return{items,pre,bake,mix:chem(S)?'Mix':'Mix the dough',done:doneName()}}
 // All rows with their minutes from the first one. q: how far into their range the flexible steps go, from 0 to 1
 function lay(v,q,ld){const a=[];let o=0;if(ld){a.push({n:ld.n,o,m:ld.m,ld,lead:1,tip:ld.tip});o+=ld.m}const mix=o;a.push({n:v.mix,o,m:0,mix:1});
- for(const x of v.items){const m=x.hi>x.lo?q15(x.lo+q*(x.hi-x.lo)):x.lo;if(x.x>1){a.push({n:`${x.n} ${x.x} times`,one:x.n,o:o+m,m:0,every:m,kids:Array.from({length:x.x},(_,i)=>o+m*(i+1))});o+=m*x.x}else{a.push({n:x.n,o,m,rest:x.rest,tip:x.hi>x.lo?`${x.t} is fine`:''});o+=m}}
+ for(const x of v.items){const m=x.hi>x.lo?q15(x.lo+q*(x.hi-x.lo)):x.lo;if(x.x>1){a.push({n:`${x.n} ${x.x} times`,one:x.n,o:o+m,m:0,every:m,kids:Array.from({length:x.x},(_,i)=>o+m*(i+1))});o+=m*x.x}else{a.push({n:x.n,o,m,rest:x.rest,tip:x.hi<=x.lo||x.uh===x.lo&&m===x.lo?'':m>x.uh?`Usually ${x.t}, a few hours more are fine`:`${x.t} is fine`});o+=m}}
  // The oven heats up while the dough still rests
  const heat=v.pre.reduce((t,x)=>t+x.m,0);o=Math.max(o,heat);let h=o-heat;for(const x of v.pre){const i=a.findLastIndex(y=>y.o<=h)+1;a.splice(i,0,{n:bn(x),o:h,m:x.m,tip:`${x.c} °C`});h+=x.m}
  for(const x of v.bake){a.push({n:x.n,o,m:x.m,tip:x.c.map(c=>`${c} °C`).join(', then ')});o+=x.m}
  return{rows:a,to:o,mix,work:a.flatMap(x=>x.rest?[]:x.kids||[x.o])}}
-function leadList(free){if(!leads())return[null];if(ahead()){const n=`Mix the ${ahead().toLowerCase()}`;return(free?[12,12.5,13,13.5,14,14.5,15,15.5,16]:[14]).map(h=>({n,m:h*60,c:Math.abs(h-14)*6,tip:'12–16 h is fine'}))}
- // The feed set on the Levain page comes first; other sizes only where they help
- const p=plan(),h=p.h||1,now=p.f&&p.t>=2&&p.t<=24?{m:Math.round(p.t*2)*30,f:p.f,w:p.w,c:0,cur:1}:null,of=x=>({...x,n:'Feed the starter',tip:`1 : ${dec(x.f)} : ${dec(x.w)}, peaks in about ${hh(x.m/60)}`}),L=now?[of(now)]:[],mid=now?now.m:Math.round(peak(1.5,h,S.ftemp)*2)*30;
- if(free||!now)for(let t=2;t<=24;t+=.5){const f=ratioFor(t,h,S.ftemp);if(f>=1&&f<=5.05&&t*60!==now?.m&&(free||t*60===mid))L.push(of({m:t*60,f,w:f*h,c:Math.abs(t*60-mid)*.3}))}
- return L.length?L:[of({m:mid,f:1.5,w:1.5*h,c:0})]}
-function combos(lead,free,c=0,y){const v=parts(),R=Math.max(0,...v.items.map(x=>x.hi-x.lo)),k=Math.min(32,Math.ceil(R/15)),out=[];for(const ld of lead?leadList(free):[null])for(let i=0;i<=k;i++){const q=k?i/k:.5;out.push({...lay(v,q,ld),q,ld,y,v,c:c+Math.abs(q-.5)*(k?60:0)+(ld?.c||0)})}return out}
+/* The levain can be used from a little before its peak until some hours later, so one fed in the evening does for the morning. For every waiting time
+   this keeps the most usual feed: the one set on the Levain page, or else one close to it. fed: it is already fed, with that one */
+const WAIT=5;
+function leadList(free,fed){if(!leads())return[null];if(ahead()){const n=`Mix the ${ahead().toLowerCase()}`;return(free?[12,12.5,13,13.5,14,14.5,15,15.5,16]:[14]).map(h=>({n,m:h*60,c:Math.abs(h-14)*6,tip:'12–16 h is fine'}))}
+ const p=plan(),h=p.h||1,now=p.f&&p.t>=2&&p.t<=24?{pk:Math.round(p.t*2)*30,f:p.f,w:p.w,c:0,cur:1}:null,mid=now?now.pk:Math.round(peak(1.5,h,S.ftemp)*2)*30,F=now?[now]:[];
+ if(!now||free&&!fed)for(let t=2;t<=24;t+=.5){const f=ratioFor(t,h,S.ftemp);if(f>=1&&f<=10&&t*60!==now?.pk&&(free||t*60===mid))F.push({pk:t*60,f,w:f*h,c:Math.abs(t*60-mid)*.3})}
+ if(!F.length)F.push({pk:mid,f:1.5,w:1.5*h,c:0});
+ const best=new Map();for(const x of F)for(let w=free||fed?-1:0;w<=(free||fed?WAIT:0);w+=.5){const m=x.pk+w*60,c=x.c+(w<0?-w*30:w*6+Math.max(0,w-1.5)*24);if(!(best.get(m)?.c<=c))best.set(m,{...x,m,c,n:'Feed the starter'})}
+ return[...best.values()]}
+// What to say about the feed, in clock times once it has to wait
+const feedNote=(x,t)=>{const l=x.ld,r=`1 : ${dec(l.f)} : ${dec(l.w)}`;return l.m<l.pk?`${r}, good to use a little before its peak`:l.m-l.pk<30?`${r}, peaks in about ${hh(l.pk/60)}`:`${r}, peaks around ${hm(Math.round((t+l.pk*MIN)/18e5)*18e5)} and is still good at ${hm(t+l.m*MIN)}`};
+// The same dough without its time in the fridge: it proofs at room temperature instead, for as long as the estimate says
+const canWarm=()=>!chem(S)&&S.butter<30&&S.steps.some(cold),WARM='Proof at room temperature',warmed=()=>({steps:thaw(false).map(x=>x.n==='Proof'?{...x,n:WARM}:x)});
+// The other way round: a sourdough that proofs at room temperature may spend that time in the fridge overnight. Not for mostly rye
+const canChill=()=>S.leaven==='starter'&&!S.steps.some(cold)&&S.steps.some(x=>role(x)==='proof')&&ryeShare()<50,chilled=()=>({steps:S.steps.map(x=>role(x)==='proof'?{n:'Proof in the fridge',t:'8–16 h',x:1,r:'fix'}:x)});
+function combos(lead,free,o={}){const{c=0,y,fed,warm,chill}=o;if(chill)return canChill()?under(chilled(),()=>combos(lead,free,{...o,chill:false,c:c+400}).map(x=>({...x,chill:1}))):[];
+ if(warm)return canWarm()?under(warmed(),()=>combos(lead,free,{...o,warm:false,c:c+400}).map(x=>({...x,warm:1}))):[];
+ const v=parts(),w=v.items.reduce((a,x)=>x.hi-x.lo>(a?a.hi-a.lo:0)?x:a,null),k=w?Math.min(48,Math.ceil((w.hi-w.lo)/15)):0,far=q=>{if(!w)return 0;const m=w.lo+q*(w.hi-w.lo);return Math.abs(m-(w.lo+w.uh)/2)/(w.uh-w.lo||120)*60+Math.max(0,m-w.uh)/60*25},out=[];for(const ld of lead?leadList(free,fed):[null])for(let i=0;i<=k;i++){const q=k?i/k:.5;out.push({...lay(v,q,ld),q,ld,y,v,c:c+far(q)+(ld?.c||0)})}return out}
+// All ways to make it. Leaving out the fridge, or using it, comes after everything the recipe says itself
+const choices=(u,lead,free,mode)=>{const fed=u.auto===2||!!u.c?.[2];return u.warm?combos(lead,free,{fed,warm:1}):[...combos(lead,free,{fed}),...(free?[...combos(lead,free,{fed,warm:1}),...combos(lead,free,{fed,chill:1})]:[])]};
 const under=(o,f)=>{const s=S;try{S={...s,...o};return f()}finally{S=s}};
+// The steps with everything cold taken out, and a rise or proof put in where one is missing. few: fewer folds, for a quick dough
+function thaw(few){const R=rises()||{b:120,p:60},iced=S.steps.some(cold),fold=x=>/fold/i.test(x.n),shape=x=>/shape|divide|cut|braid|ball|roll|stretch|spoon/i.test(x.n),st=[],bulk={n:'Bulk rise',t:dur(Math.max(30,q15(R.b))),x:1,r:'bulk'},proof={n:'Proof',t:dur(Math.max(45,q15(R.p))),x:1,r:'proof'},has=(r,a=S.steps)=>a.some(x=>role(x)===r);let seen=false;
+ for(const x of S.steps){if(iced&&/warm up/i.test(x.n))continue;if(cold(x)){if(shape(x)){st.push({n:'Shape',t:'15 min',x:1,r:'fix'});seen=true}if(seen&&!has('proof')&&!has('proof',st))st.push(proof);else if(!seen&&!has('bulk')&&!has('bulk',st))st.push(bulk);continue}if(shape(x))seen=true;st.push(few&&fold(x)&&x.x>2?{...x,x:2}:x)}
+ if(!has('bulk',st))st.splice(st.findLastIndex(fold)+1,0,bulk);if(!has('proof',st))st.push(proof);
+ return st}
 /* The quicker version: baker's yeast in place of the starter, or more of it. Rises follow the estimate used everywhere here; where a
    recipe has its own times they shrink from those. A night in the fridge or a preferment is dropped */
-function quicker(y){const sour=S.leaven==='starter',iced=S.steps.some(cold),fold=x=>/fold/i.test(x.n),shape=x=>/shape|divide|cut|braid|ball|roll|stretch|spoon/i.test(x.n);
+function quicker(y){const sour=S.leaven==='starter',iced=S.steps.some(cold);
  if(!sour&&!ahead()&&!iced){if(byTemp())return{yeast:y};const k=(S.yeast/y)**.7;return{yeast:y,steps:S.steps.map(x=>{const r=role(x),v=mins(x.t);if(r==='fix'||x.x>1||!v)return x;const m=(v[0]+v[1])/2;return{...x,t:dur(Math.min(q15(m),Math.max(r==='bulk'?30:45,q15(m*k))))}})}}
- const st=[],bulk={n:'Bulk rise',t:'2 h',x:1,r:'bulk'},proof={n:'Proof',t:'1 h',x:1,r:'proof'},has=(r,a=S.steps)=>a.some(x=>role(x)===r);let seen=false;
- for(const x of S.steps){if(iced&&/warm up/i.test(x.n))continue;if(cold(x)){if(shape(x)){st.push({n:'Shape',t:'15 min',x:1,r:'fix'});seen=true}if(seen&&!has('proof')&&!has('proof',st))st.push(proof);else if(!seen&&!has('bulk')&&!has('bulk',st))st.push(bulk);continue}if(shape(x))seen=true;st.push(fold(x)&&x.x>2?{...x,x:2}:x)}
- if(!has('bulk',st))st.splice(st.findLastIndex(fold)+1,0,bulk);if(!has('proof',st))st.push(proof);
- return{leaven:sour?'instant':S.leaven,yeast:y,pre:'none',tmode:'temp',steps:st,...(sour?{lev2:0,leaven2:'powder'}:{})}}
+ return{leaven:sour?'instant':S.leaven,yeast:y,pre:'none',tmode:'temp',steps:thaw(true),...(sour?{lev2:0,leaven2:'powder'}:{})}}
 // Doughs that live from the sourdough's acid (mostly rye) or need the cold (rich and layered ones) have no quick version
-const canQuick=u=>!u.was&&!chem(S)&&S.steps.length>0&&S.butter<30&&(S.leaven==='starter'?mixOf(S).filter(x=>/rye|roggen/i.test(x.n)).reduce((t,x)=>t+x.p,0)<50:S.yeast>0&&S.yeast<.6);
+const ryeShare=()=>mixOf(S).filter(x=>/rye|roggen/i.test(x.n)).reduce((t,x)=>t+x.p,0),canQuick=u=>!u.was&&!chem(S)&&S.steps.length>0&&S.butter<30&&(S.leaven==='starter'?ryeShare()<50:S.yeast>0&&S.yeast<.6);
 const YS=[.07,.1,.15,.2,.25,.3,.4,.5,.6,.8,1],pc=y=>+y.toFixed(2)+'\u00a0%';
-const quickSet=()=>{const sour=S.leaven==='starter',L=YS.filter(y=>sour?y>=.2:ahead()?y>=S.yeast:y>=S.yeast*1.3);return L.flatMap((y,i)=>{const o=quicker(y);return under(o,()=>combos(false,false,i*6,y))})};
+const quickSet=()=>{const sour=S.leaven==='starter',L=YS.filter(y=>sour?y>=.2:ahead()?y>=S.yeast:y>=S.yeast*1.3);return L.flatMap((y,i)=>{const o=quicker(y);return under(o,()=>combos(false,false,{c:i*6,y}))})};
 // The best way to meet a start or an end: no steps at night first, then the most usual lengths. s: a start that can no longer change
 function solve(C,mode,t,free,s){let best=null;const now=Date.now();for(const x of C){const a=s??(mode==='end'?t-x.to*MIN:t),late=mode==='end'&&s==null&&a<now-9e5,m0=ofDay(a);let bad=0;
   if(x.to>=180){for(const o of x.work)if((o||mode==='end')&&isNight(m0+o))bad++;if(mode!=='end'&&isNight(m0+x.to))bad++}
   const c=(late?1e6+(now-a)/MIN:0)+(free?bad*1e3:0)+x.c+(s!=null&&mode==='end'?Math.abs(a+x.to*MIN-t)/MIN*5:0);if(!best||c<best.c)best={...x,c,s:a,end:a+x.to*MIN,late,bad}}return best}
 const fine=(b,free)=>!b.late&&(!free||!b.bad);
-function soonest(C,free,from=Date.now()){for(let t=Math.ceil(from/9e5)*9e5,i=0;i<576;i++,t+=9e5){if(free&&isNight(ofDay(t)))continue;if(fine(solve(C,'end',t,free),free))return t}return null}
+const works=(C,mode,t,free)=>{const now=Date.now()-9e5,m0=ofDay(t);return C.some(x=>{if(mode==='end'&&t-x.to*MIN<now)return false;if(!free||x.to<180)return true;const o0=mode==='end'?m0-x.to:m0;if(mode!=='end'&&isNight(m0+x.to))return false;for(const o of x.work)if((o||mode==='end')&&isNight(o0+o))return false;return true})};
+function soonest(C,free,from=Date.now()){for(let t=Math.ceil(from/9e5)*9e5,i=0;i<576;i++,t+=9e5)if(!(free&&isNight(ofDay(t)))&&works(C,'end',t,free))return t;return null}
+// The closest time after (1) or before (-1) the one that was asked for
+function nearTo(C,t,free,way,max=576){for(let k=1;k<=max;k++){const x=t+way*k*9e5;if(way<0&&x<Date.now())return null;if(!(free&&isNight(ofDay(x)))&&works(C,'end',x,free))return x}return null}
 let memo=[];
 // The plan for the recipe in S. ok: whether it can be shown; a bake that is under way always can
 function planNow(u){if(!S.steps.length&&!S.bake.length)return null;const lead=leadOf(u),mode=u.end&&chosen(u)?'end':'start',t=timeOf(u),on=begun(u),free=!u.off,tag=!!u.was,{start:_,view:__,name:___,icon:____,...rest}=S,what=JSON.stringify([rest,lead,mode,t,free,nightly]);
- const key=what+[tag,on,u.fix?.s,Math.floor(Date.now()/3e5)],hit=memo.find(x=>x[0]===key);if(hit)return hit[1];
- let b,ok;const C=combos(lead,free||mode==='end'),kept=u.fix&&(on||u.fix.k===what||u.fix.s<=Date.now());
+ const key=what+[tag,u.warm,u.auto,u.c?.[2],on,u.fix?.s,Math.floor(Date.now()/3e5)],hit=memo.find(x=>x[0]===key);if(hit)return hit[1];
+ let b,ok;const C=choices(u,lead,free||mode==='end',mode),kept=u.fix&&(on||u.fix.k===what||u.fix.s<=Date.now());
  if(mode==='end'){b=solve(C,mode,t,free,kept?u.fix.s:undefined);ok=!!kept||fine(b,free);if(ok&&!kept)u.fix={k:what,s:b.s}}else{b=solve(C,mode,t,free);ok=on||t<Date.now()-9e5||fine(b,free)}
  b={...b,ok,mode,t,lead,free};memo=[[key,b],...memo].slice(0,6);return b}
 const planOf=d=>{const u=uses[d.id]||{};return under({...mineNow(d),start:u.start||nowT()},()=>planNow(u))};
-const moments=p=>p?[...p.rows.flatMap(x=>x.kids?x.kids.map((o,i)=>({n:`${x.one} ${i+1} of ${x.kids.length}`,t:p.s+o*MIN,m:0})):[{n:x.n,t:p.s+x.o*MIN,m:x.lead?0:x.m,rest:x.rest,tip:x.lead||x.tip&&!x.tip.endsWith('fine')?x.tip:''}]),{n:p.v.done,t:p.end,m:0,end:1}]:[];
+const moments=p=>p?[...p.rows.flatMap(x=>x.kids?x.kids.map((o,i)=>({n:`${x.one} ${i+1} of ${x.kids.length}`,t:p.s+o*MIN,m:0})):[{n:x.n,t:p.s+x.o*MIN,m:x.lead?0:x.m,rest:x.rest,tip:x.ld?.pk?feedNote(x,p.s):x.lead||x.tip&&!x.tip.endsWith('fine')?x.tip:''}]),{n:p.v.done,t:p.end,m:0,end:1}]:[];
 const yname=()=>K[S.leaven].name.toLowerCase();
 // The ways out when a plan does not fit, or takes too long: [name, note, what to do]
-function waysFor(u,p){const L=[],end=p.mode==='end',free=p.free,add=(C,name,extra,go)=>{let r=solve(C,p.mode,p.t,free),t=p.t,ok=fine(r,free);if(end&&!ok){t=soonest(C,free);if(!t)return;r=solve(C,'end',t,free)}else if(!ok)return;
+function waysFor(u,p){const L=[],end=p.mode==='end',free=p.free,own=end&&!p.ok?choices(u,p.lead,free,p.mode):null,after=own&&nearTo(own,p.t,free,1),before=own&&!p.late&&nearTo(own,p.t,free,-1,48),gap=Math.min(...[after,before].filter(Boolean).map(x=>Math.abs(x-p.t))),add=(C,name,extra,go)=>{let r=solve(C,p.mode,p.t,free),t=p.t,ok=fine(r,free);if(end&&!ok){const x=[nearTo(C,p.t,free,1),nearTo(C,p.t,free,-1,48)].filter(Boolean).sort((a,b)=>Math.abs(a-p.t)-Math.abs(b-p.t))[0];if(!x||Math.abs(x-p.t)>=gap)return;t=x;r=solve(C,'end',t,free)}else if(!ok)return;
    const x=extra(r);L.push({k:end?ok?0:t:r.end,name,note:`${x}${x?', ready':'Ready'} ${small(when(end?t:r.end))}${end&&ok?', as planned':''}`,go:()=>{go(r);if(end&&!ok)setAt(u,t)}})};
- if(p.lead&&S.leaven==='starter')add(combos(false,free),'Use a starter that is already fed',()=>'',()=>{u.lead=false});
+ if(p.lead&&S.leaven==='starter')add(choices(u,false,free,p.mode),'Use a starter that is already fed',()=>'',()=>{u.lead=false});
+ if(!end&&!u.warm&&canWarm())add(combos(p.lead,free,{warm:1}),'Skip the fridge',()=>'Proofs at room temperature',()=>{u.warm=1});
  if(canQuick(u)){const sour=S.leaven==='starter',iced=S.steps.some(cold),was=S.yeast*yf();add(quickSet(),sour?'Use yeast instead of starter':ahead()?`Skip the ${ahead().toLowerCase()}`:'Use more yeast',r=>sour?`${pc(r.y)} instant yeast`:`${r.y===S.yeast?`${pc(was)} ${yname()}`:`${pc(r.y*yf())} ${yname()} instead of ${pc(was)}`}${iced?', without the fridge':''}`,r=>quick(u,r.y))}
- if(!p.ok){const C=combos(p.lead,free);if(end){let t=null;if(p.late)t=soonest(C,free);else for(let k=1;k<=96&&!t;k++)for(const g of[k,-k]){const x=p.t+g*9e5;if(!isNight(ofDay(x))&&fine(solve(C,'end',x,free),free)){t=x;break}}if(t)L.push({k:t+1e13,name:t>p.t?'Make it later':'Make it earlier',note:`Ready ${small(when(t))}`,go:()=>setAt(u,t)})}
-  else for(let k=1;k<=192;k++){const x=p.t+k*9e5;if(!isNight(ofDay(x))&&fine(solve(C,'start',x,free),free)){L.push({k:-1,name:'Start later',note:`${when(x)}, with the night free`,go:()=>setAt(u,x)});break}}
-  if(!p.late){const n=under({},()=>solve(combos(p.lead,end),p.mode,p.t,false)).bad;L.push({k:9e15,name:'Plan it anyway',note:n===1?'With one step in the night':`With ${n} steps in the night`,go:()=>{u.off=1}})}}
+ if(!p.ok){const C=choices(u,p.lead,free,p.mode);if(end)for(const[t,name]of[[before,'Make it earlier'],[after,'Make it later']]){if(t)L.push({k:t+1e13,name,note:`Ready ${small(when(t))}`,go:()=>setAt(u,t)})}
+  else for(let k=1;k<=192;k++){const x=p.t+k*9e5;if(!isNight(ofDay(x))&&works(C,'start',x,free)){L.push({k:-1,name:'Start later',note:`${when(x)}, with the night free`,go:()=>setAt(u,x)});break}}
+  if(!p.late){const n=under({},()=>solve(choices(u,p.lead,end,p.mode),p.mode,p.t,false)).bad;L.push({k:9e15,name:'Plan it anyway',note:n===1?'With one step in the night':`With ${n} steps in the night`,go:()=>{u.off=1}})}}
  return L.sort((a,b)=>a.k-b.k)}
 // The quicker version changes this bake only: the recipe keeps what is saved until someone saves the change
 function quick(u,y){const o=quicker(y);u.was=Object.fromEntries(Object.keys(o).map(k=>[k,S[k]]));S={...S,...o};delete u.fix}
@@ -489,7 +509,7 @@ function clearAt(u){for(const k of PLAN)if(k!=='was')delete u[k];S.start=nowT();
 // A time without a day: a start may lie up to 8 hours back, a time to be ready is always ahead
 function dayAt(u,x){const last=u.end?Date.now():Date.now()-288e5,d=u.dx??(u.end?midnight():null);if(d==null)return dayFor(x);for(let i=0;i<3;i++){const e=new Date(d);e.setDate(e.getDate()+i);if(new Date(e).setHours(...x.split(':').map(Number))>=last)return midnight(e.getTime())}return dayFor(x)}
 function setStart(x){const u=U();sooner=false;if(!x){clearAt(u);render();return}u.lead=leadOf(u);const d=dayAt(u,x);u.start=x;u.day=d;delete u.auto;if(!baking2(u))delete u.fix;S.start=x;render();lists()}
-function setMode(m){const u=U(),p=planNow(u);if(!p||p.mode===m)return;sooner=false;if(m==='end'){let t=p.ok?p.end:null;if(!t){const C=combos(p.lead,p.free);t=soonest(C,p.free)||p.end}t=Math.ceil(t/9e5)*9e5;const s=p.s,on=begun(u);u.end=1;setAt(u,t);if(on)u.fix={s}}else{delete u.end;if(p.ok&&(p.s>Date.now()+9e5||begun(u)))setAt(u,p.s);else clearAt(u)}render()}
+function setMode(m){const u=U(),p=planNow(u);if(!p||p.mode===m)return;sooner=false;if(m==='end'){let t=p.ok?p.end:null;if(!t){const C=choices(u,p.lead,p.free,'end');t=soonest(C,p.free)||p.end}t=Math.ceil(t/9e5)*9e5;const s=p.s,on=begun(u);u.end=1;setAt(u,t);if(on)u.fix={s}}else{delete u.end;if(p.ok&&(p.s>Date.now()+9e5||begun(u)))setAt(u,p.s);else clearAt(u)}render()}
 const MOON='<svg class="moon" viewBox="0 0 24 24" role="img" aria-label="at night"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>',GOES='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg>';
 let foldsOpen=false;
 function planDraw(){const u=U();if(u.was&&dough.cur&&!dirty(dough))delete u.was;const p=planNow(u),end=!!u.end&&chosen(u);
@@ -497,15 +517,15 @@ function planDraw(){const u=U();if(u.was&&dough.cur&&!dirty(dough))delete u.was;
  $('nightsw').setAttribute('aria-checked',!u.off);$('nightsw').querySelector('small').textContent=`No steps from ${nightly[0]} to ${nightly[1]}`;$('start').setAttribute('aria-label',end?'Ready at':'Start at');
  const t=timeOf(u),n=daysTo(t),lo=Math.min(0,n),hi=Math.max(8,n);put2($('day'),Array.from({length:hi-lo+1},(_,i)=>{const d=new Date(midnight());d.setDate(d.getDate()+lo+i);const x=lo+i;return`<option value="${x}">${x===0?'Today':x===1?'Tomorrow':x===-1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</option>`}).join(''));$('day').value=n;if(document.activeElement?.id!=='start')$('start').value=S.start;
  $('plan2').hidden=!p?.ok;$('unplan').hidden=!chosen(u)||baking2(u);ways=[];if(!p){put2($('line'),'<p>Add dough steps to see when each one comes.</p>');barDraw([]);return}
- const opts=()=>{ways=p.ways??=waysFor(u,p);return ways.length?`<div class="opts">${ways.map((x,i)=>`<button class="opt" data-way="${i}"><b>${esc(x.name)}</b><span>${esc(x.note)}</span>${GOES}</button>`).join('')}</div>`:''},was=u.was,using=was?`<div class="with"><span>${was.leaven?`With ${pc(S.yeast*yf())} ${yname()}, no starter`:`With ${pc(S.yeast*yf())} ${yname()}${was.yeast!==S.yeast?` instead of ${pc(was.yeast*yf())}`:''}${was.pre&&was.pre!=='none'?`, no ${was.pre}`:''}`}</span><button data-unquick>Undo</button></div>`:'';
+ const opts=()=>{ways=p.ways??=waysFor(u,p);return ways.length?`<div class="opts">${ways.map((x,i)=>`<button class="opt" data-way="${i}"><b>${esc(x.name)}</b><span>${esc(x.note)}</span>${GOES}</button>`).join('')}</div>`:''},was=u.was,using=was?`<div class="with"><span>${was.leaven?`With ${pc(S.yeast*yf())} ${yname()}, no starter`:`With ${pc(S.yeast*yf())} ${yname()}${was.yeast!==S.yeast?` instead of ${pc(was.yeast*yf())}`:''}${was.pre&&was.pre!=='none'?`, no ${was.pre}`:''}`}</span><button data-unquick>Undo</button></div>`:p.chill?'<div class="with"><span>With a night in the fridge this time</span></div>':p.warm?`<div class="with"><span>Without the fridge this time</span>${u.warm?'<button data-cold>Undo</button>':''}</div>`:'';
  let h='';if(!p.ok){const w=p.work.map(o=>p.s+o*MIN).find(x=>isNight(ofDay(x)));h=p.late?`<p>Not enough time</p><h2 class="ans">This needs about ${dur(Math.round(p.to/30)*30)}</h2>`:`<p>Not possible with the night free</p><h2 class="ans">${w&&(w!==p.s||p.mode==='end')?`This needs a step at ${hm(w)}`:`It would be ready at ${hm(p.end)}`}</h2>`;put2($('line'),h+using+opts());barDraw([]);return}
  const first=p.rows[0],go=Math.round((p.s-Date.now())/MIN),inn=go<10?'':go<60?`Starts in ${Math.round(go/5)*5} min`:go<1440?`Starts in ${Math.round(go/60)} h`:'';
  h=end?`<p>${esc(first.n)}</p><h2 class="ans">${when(p.s)}</h2>${inn?`<p>${inn}</p>`:''}`:`<p>${p.v.done}</p><h2 class="ans">${when(p.end)}</h2><p>${dur(Math.round(p.to/5)*5)} in all</p>`;h+=using;
  let d=null;const li=(t,x)=>{const n=daysTo(t);let o='';if(n!==d){o=`${d===null?'':'</ul>'}<h3>${dayName(t)}</h3><ul class="tl">`;d=n}return o+x};
- for(const x of p.rows){const t=p.s+x.o*MIN,ni=!x.rest&&p.to>=180&&(x.kids||[x.o]).some(o=>isNight(ofDay(p.s+o*MIN))),name=esc(x.n),label=ni?name.replace(/\S+$/,w=>`<i>${w}${MOON}</i>`):name,tag=x.kids?`every ${dur(x.every)}`:x.lead||!x.m?'':dur(Math.round(x.m)),body=`<b>${hm(t)}</b><span>${label}</span><small>${tag}</small>${x.tip?`<em>${esc(x.tip)}</em>`:''}`;
-  h+=li(t,x.kids?`<li class="folds${foldsOpen?' open':''}"><button data-folds aria-expanded="${foldsOpen}">${body}</button></li>`+(foldsOpen?x.kids.map((o,i)=>`<li class="kid${i===x.kids.length-1?' last':''}"><b>${hm(p.s+o*MIN)}</b><span>${esc(x.one)} ${i+1}</span></li>`).join(''):''):`<li>${body}${x.ld&&S.leaven==='starter'&&!x.ld.cur?`<button class="setlev" data-peak="${x.m/60}">Use this on the Levain page</button>`:''}</li>`)}
+ for(const x of p.rows){const t=p.s+x.o*MIN,ni=!x.rest&&p.to>=180&&(x.kids||[x.o]).some(o=>isNight(ofDay(p.s+o*MIN))),name=esc(x.n),label=ni?name.replace(/\S+$/,w=>`<i>${w}${MOON}</i>`):name,tag=x.kids?`every ${dur(x.every)}`:x.lead||!x.m?'':dur(Math.round(x.m)),body=`<b>${hm(t)}</b><span>${label}</span><small>${tag}</small>${x.tip||x.ld?.pk?`<em>${esc(x.ld?.pk?feedNote(x,p.s):x.tip)}</em>`:''}`;
+  h+=li(t,x.kids?`<li class="folds${foldsOpen?' open':''}"><button data-folds aria-expanded="${foldsOpen}">${body}</button></li>`+(foldsOpen?x.kids.map((o,i)=>`<li class="kid${i===x.kids.length-1?' last':''}"><b>${hm(p.s+o*MIN)}</b><span>${esc(x.one)} ${i+1}</span></li>`).join(''):''):`<li>${body}${x.ld&&S.leaven==='starter'&&!x.ld.cur?`<button class="setlev" data-peak="${x.ld.pk/60}">Use this on the Levain page</button>`:''}</li>`)}
  h+=li(p.end,`<li class="end"><b>${hm(p.end)}</b><span>${p.v.done}</span><small></small></li>`)+'</ul>';
- if(!end&&!begun(u)&&!u.was&&(p.lead&&S.leaven==='starter'||canQuick(u))){const o=sooner?opts():'';h+=sooner?`<div class="why"><p>${o?'To have it sooner:':'This is the quickest way with the night free.'}</p>${o}</div>`:'<button class="more2" data-sooner>Need it sooner?</button>'}
+ if(!end&&!begun(u)&&!u.was&&(p.lead&&S.leaven==='starter'||canQuick(u)||canWarm()&&!u.warm)){const o=sooner?opts():'';h+=sooner?`<div class="why"><p>${o?'To have it sooner:':'This is the quickest way with the night free.'}</p>${o}</div>`:'<button class="more2" data-sooner>Need it sooner?</button>'}
  put2($('line'),h);if(S.view==='schedule'){const nx=moments(p).filter(x=>x.t>Date.now()),a=nx.length?nx.slice(0,2):[];barDraw([...a,...(a.at(-1)?.end?[]:[{n:p.v.done,t:p.end}])].map(x=>({n:x.n===p.v.mix?'Mix':x.n,s:hm(x.t)})))}}
 function lineDraw(){const R=times(),temp=byTemp();$('tmoderow').hidden=!!chem(S);$('tbox').hidden=!temp;$('addusual').hidden=S.steps.length>0;
  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.tmode));
@@ -828,7 +848,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-s],[data-
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.p){b.blur();document.activeElement?.blur();setMode(d.p);return}
  if(d.way){const w=ways[+d.way];document.activeElement?.blur();sooner=false;w?.go();render();return}
- if('sooner'in d){sooner=true;planDraw();return}if('folds'in d){foldsOpen=!foldsOpen;planDraw();return}if('unquick'in d){unquick(U());render();return}
+ if('sooner'in d){sooner=true;planDraw();return}if('folds'in d){foldsOpen=!foldsOpen;planDraw();return}if('cold'in d){const u=U();delete u.warm;if(!begun(u))delete u.fix;render();return}if('unquick'in d){unquick(U());render();return}
  if(d.peak){S.fmode='ratio';S.want=+d.peak;b.blur();goView('levain');return}
  if(b.id==='nightsw'){const u=U();u.off?delete u.off:u.off=1;if(!begun(u))delete u.fix;render();return}
  if(b.id==='unplan'){const u=U(),was=Object.fromEntries(PLAN.map(k=>[k,u[k]])),id=dough.cur;clearAt(u);sooner=false;render();note('Plan cleared.',()=>{for(const k of PLAN)if(k!=='was')was[k]===undefined?delete u[k]:u[k]=was[k];if(dough.cur===id){S.start=u.start??nowT();render()}lists()});return}
