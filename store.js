@@ -1,4 +1,5 @@
-// Keeps each person's recipes on their own device, in the browser's storage. Nothing is sent anywhere.
+// Keeps each person's recipes on their own device, in the browser's storage. Nothing is sent anywhere
+// unless the person signs in; see account.js.
 {
 const KEY = 'dough-db', subs = [];
 let mem = null;
@@ -8,12 +9,17 @@ const doc = (id, data) => ({ id, exists: data !== undefined, data: () => data, m
 const list = col => { const c = (read() || {})[col] || {}; return { docs: Object.keys(c).map(id => doc(id, c[id])), metadata: { fromCache: false } } };
 const one = (col, id) => doc(id, ((read() || {})[col] || {})[id]);
 const tell = () => setTimeout(() => subs.forEach(f => f()));
-const change = async (col, id, fn) => {
+const MARKS = 'dough-marks';
+const marks = () => { try { return JSON.parse(localStorage.getItem(MARKS)) || {} } catch { return {} } };
+const setMarks = m => { try { localStorage.setItem(MARKS, JSON.stringify(m)) } catch {} };
+// apply: a change that came from the account, so it is not sent back
+const change = async (col, id, fn, apply) => {
   const all = structuredClone(read() || {});
   all[col] ||= {};
   const v = fn(all[col][id]);
   if (v === undefined) delete all[col][id]; else all[col][id] = v;
   save(all);
+  if (!apply && col === 'defaults') { setMarks({ ...marks(), [id]: Date.now() }); window.doughStore.onMark?.() }
 };
 const ref = (col, id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)) => ({
   id,
@@ -33,6 +39,10 @@ addEventListener('storage', e => { if (e.key === KEY) tell() });
 // Ask the browser not to clear the recipes when space runs low
 navigator.storage?.persist?.().catch(() => {});
 window.doughStore = {
+  all: () => (read() || {}).defaults || {},
+  apply: (id, v) => change('defaults', id, () => v ?? undefined, true),
+  marks, setMarks,
+  unmark: (id, at) => { const m = marks(); if (m[id] === at) { delete m[id]; setMarks(m) } },
   doc: path => ref(...path.split('/')),
   collection: col => ({ doc: id => ref(col, id), onSnapshot: next => { const f = () => next(list(col)); subs.push(f); setTimeout(f) } }),
 };

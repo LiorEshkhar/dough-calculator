@@ -7,6 +7,7 @@ A dough calculator for bread, pizza and pancakes. It runs in the browser, can be
 - `index.html`: the app
 - `recipes.js`: the recipes new visitors start with
 - `store.js`: saves recipes on the device
+- `account.js`: the optional account that syncs recipes between devices, with `firebase-config.js` (which project), `firestore.rules` (who may read what) and `vendor/firebase.js` (Google's library, only loaded for people who sign in)
 - `sw.js`: makes the app work offline and picks up updates
 - `manifest.webmanifest`, `icons/`: name and icon when installed
 - `fonts/`: Figtree, under the SIL Open Font License

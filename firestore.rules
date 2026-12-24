@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everyone reaches only their own recipes
+    match /users/{uid}/recipes/{id} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && id.size() <= 60
+        && request.resource.data.keys().hasOnly(['v', 'del', 'u', 's'])
+        && request.resource.data.v is string && request.resource.data.v.size() <= 30000
+        && request.resource.data.del is bool
+        && request.resource.data.u is number
+        && request.resource.data.s == request.time;
+    }
+  }
+}
