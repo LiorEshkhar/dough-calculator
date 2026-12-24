@@ -227,7 +227,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.3.0';
+const VERSION='0.3.1';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[];
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
@@ -894,12 +894,19 @@ const ARROW='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 
 /* Search looks through this person's recipes and the library (library.js). Own recipes have no kind, so it is told from the name and the sugar */
 const LIB=(window.DOUGH_LIBRARY||[]).map(x=>({kind:x.kind,v:pack(dough,clean(x))}));let kind='';
 const kindOf=v=>/pizza|focaccia|pita|naan|flat|tortilla|wrap|pinsa/i.test(v.name)?'Flat':v.sugar+v.honey>=8||/cake|brioche|bun|cookie|muffin|waffle|scone|croissant/i.test(v.name)?'Sweet':'Bread';
-const words=v=>[v.name,v.leaven==='starter'?'sourdough starter':K[v.leaven].name,...v.mix.map(x=>x.n),...v.inc.map(x=>x.n)].join(' ').toLowerCase();
+// Everything a recipe can be found by, in lower case and without accents: only what is really in it, so nothing at 0 %.
+// An own recipe without flours of its own is made with the default flour; a library recipe leaves the flour open
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss');
+const words=(v,own)=>fold([v.name,v.leaven==='starter'?'sourdough starter sauerteig':K[v.leaven].name,...(own?mixOf({mix:v.mix,plain:S.plain}):v.mix).filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),
+ ...EX(v).filter(([k])=>v[k]>0).map(x=>x[1]),v.leaven!=='starter'&&!K[v.leaven].chem&&v.pre!=='none'?v.pre:'',{Bread:'bread brot',Flat:'flatbread',Sweet:'sweet'}[kindOf(v)]].join(' '));
+// Another name for the same thing: the words that pick the icons group them, so braid also finds Zopf. A plain loaf is too general for that
+const group=t=>{const i=ICONS.find(i=>i.words?.test(t));return i&&i.id!=='loaf'?i.id:''};
+function finds(v,t,own){const all=words(v,own),name=fold(v.name),g=group(name),alike=w=>w.length>2&&!!g&&group(w)===g;return!t.every(w=>all.includes(w)||alike(w))?0:t.every(w=>name.includes(w)||alike(w))?2:1}
 const PLUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',CHECK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 const owned=v=>{const j=JSON.stringify(v);return dough.D.some(d=>JSON.stringify(d.v)===j)};
 async function libAdd(i){const v=LIB[i].v,id=await create(v,'');if(id){hits();note(`Added ${v.name} to My recipes.`,()=>go('rec',{id}),'Open')}}
-function hits(){const t=$('q').value.trim().toLowerCase().split(/\s+/),ok=(v,k)=>(!kind||k===kind)&&t.every(w=>words(v).includes(w)),any=t[0]||kind;for(const b of $('kinds').children)b.setAttribute('aria-pressed',b.dataset.kind===kind);
- const a=any||!LIB.length?recent().filter(d=>ok(d.v,kindOf(d.v))).map(d=>item(d)).join(''):'',l=LIB.map((x,i)=>ok(x.v,x.kind||kindOf(x.v))?`<li><button data-lib="${i}">${drawIcon(iconOf(x.v))}<span><b>${esc(x.v.name)}</b><small>${size(x.v)}, ${+x.v.hyd.toFixed(1)}% hydration</small></span></button>${owned(x.v)?`<button class="plus1" disabled aria-label="${esc(x.v.name)} is in your recipes">${CHECK}</button>`:`<button class="plus1" data-libadd="${i}" aria-label="Add ${esc(x.v.name)} to my recipes">${PLUS}</button>`}</li>`:'').join('');
+function hits(){const t=fold($('q').value.trim()).split(/\s+/),ok=(v,k,own)=>!kind||k===kind?finds(v,t,own):0,any=t[0]||kind;for(const b of $('kinds').children)b.setAttribute('aria-pressed',b.dataset.kind===kind);
+ const a=any||!LIB.length?recent().map(d=>[d,ok(mineNow(d),kindOf(d.v),true)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>item(x[0])).join(''):'',l=LIB.map((x,i)=>[x,i,ok(x.v,x.kind||kindOf(x.v))]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).map(([x,i])=>`<li><button data-lib="${i}">${drawIcon(iconOf(x.v))}<span><b>${esc(x.v.name)}</b><small>${size(x.v)}, ${+x.v.hyd.toFixed(1)}% hydration</small></span></button>${owned(x.v)?`<button class="plus1" disabled aria-label="${esc(x.v.name)} is in your recipes">${CHECK}</button>`:`<button class="plus1" data-libadd="${i}" aria-label="Add ${esc(x.v.name)} to my recipes">${PLUS}</button>`}</li>`).join('');
  put2($('hits'),(a?`<h2>My recipes</h2><ul class="list">${a}</ul>`:'')+(l?`<h2>Library</h2><ul class="list">${l}</ul>`:!LIB.length&&!any?'<h2>Library</h2><div class="soon"><b>Coming soon</b><small>Recipes to try and add to your own.</small></div>':'')||'<p class="empty">Nothing found. Try another word.</p>')}
 $('q').addEventListener('input',hits);
 // The settings say which version is running, and whether a newer one is out. An installed app can stay open for days without loading it
