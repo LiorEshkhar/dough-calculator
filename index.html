@@ -17,7 +17,7 @@
 :root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-html{overscroll-behavior-x:none}#p-calc{touch-action:pan-y pinch-zoom}
+html{overscroll-behavior-x:none}#p-calc{touch-action:pan-y pinch-zoom;min-height:calc(100dvh - 40px)}#page{display:flow-root}
 h1,h2,p{margin:0}h2{font-size:17px;font-weight:600}[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;margin:0}
 html{-webkit-tap-highlight-color:transparent}::selection{background:light-dark(#646f58,#c9d5a8);color:light-dark(#fff,#191c1a)}button{cursor:pointer;padding:0 14px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
@@ -25,7 +25,7 @@ html{-webkit-tap-highlight-color:transparent}::selection{background:light-dark(#
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>try{const t=localStorage.getItem('dough-theme');if(t==='light'||t==='dark')document.documentElement.dataset.pick=t}catch{}</script></head><body><main>
 <style>
-.view{background:var(--surf);display:grid;grid-template-columns:repeat(var(--c,4),1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:4px 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}.view button{border-radius:9px;color:var(--soft);position:relative}
+.view{background:var(--surf);display:grid;grid-template-columns:repeat(var(--c,4),1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:4px 0 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}.view button{border-radius:9px;color:var(--soft);position:relative}
 
 @media(max-width:679px){html{scroll-padding-bottom:90px}}
 /* Motion: short, quiet, and off under reduced motion (rule at the top) */
@@ -615,7 +615,9 @@ for(const[box,list,key,pre]of[['inc',INC,'inc',''],['mix',KNOWN,'mix','mix:']])$
  if(vv){document.addEventListener('focusin',()=>{low=tall();wide=innerWidth});
   vv.addEventListener('resize',()=>{const a=typing(),h=tall();if(!a||!coarse.matches)return;if(innerWidth!==wide){wide=innerWidth;low=h;return}if(h>low+120)a.blur();else low=Math.min(low,h)})}}
 function bump(d){if(d.f){const f=S.feed+ +d.f,w=S.fwater+ +d.f;if(f>=.5&&f<=50&&w>=.2){S.feed=f;set('fwater',w)}}else{const[k,x]=d.s.split(',');set(k,S[k]+ +x)}}
-const goView=v=>{S.view=v;render();scrollTo(0,0)};
+// A new view starts at its top. Where the title was already scrolled away it stays away, so nothing jumps
+const viewTop=()=>Math.min(scrollY,$('page').offsetTop-$('topbar').offsetHeight);
+const goView=v=>{const y=viewTop();S.view=v;render();scrollTo(0,y);lastY=y};
 // On touchscreens a slider moves only after its circle was held for 0.1 s, so scrolling cannot change it
 let held=null;const coarse=matchMedia('(pointer:coarse)');
 // The slider under a touch: anywhere along its track, with onKnob telling whether the circle itself was hit
@@ -635,7 +637,7 @@ function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[typ
 // and on release they glide the rest of the way; only then does the page itself change
 {let g=null;const page=$('page'),pill=x=>$('pill').style.setProperty('--i',x);
  // A still picture of another view, as it looks at the top of the page
- const peek=v=>{const keep=S.view,top=page.getBoundingClientRect(),q={left:top.left,width:top.width,y:top.top+scrollY};S.view=v;render();const c=page.cloneNode(true),a=page.querySelectorAll('input,select'),b=c.querySelectorAll('input,select');
+ const peek=v=>{const keep=S.view,top=page.getBoundingClientRect(),q={left:top.left,width:top.width,y:top.top+scrollY-viewTop()};S.view=v;render();const c=page.cloneNode(true),a=page.querySelectorAll('input,select'),b=c.querySelectorAll('input,select');
   a.forEach((x,i)=>{if(x.type!=='file'){b[i].value=x.value;b[i].checked=x.checked}});S.view=keep;render();c.style.transform='';for(const e of c.querySelectorAll('.in'))e.classList.remove('in');
   const st=document.createElement('div');st.className='stage';st.inert=true;st.append(c);c.style.cssText=`position:absolute;left:${q.left}px;width:${q.width}px;top:${q.y}px`;return st};
  const place=(dx,ms)=>{const W=innerWidth,t=ms?`transform ${ms}ms cubic-bezier(.25,.7,.3,1)`:'none';page.style.transition=t;page.style.transform=dx?`translate3d(${dx}px,0,0)`:ms?'translate3d(0,0,0)':'';
