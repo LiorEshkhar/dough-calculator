@@ -21,12 +21,13 @@ function join(all) {
   const here = store.all(), marks = {}, now = Date.now(), old = get(META, null);
   const synced = old && old.uid !== user.uid ? old.known || {} : {}, waiting = store.marks();
   const there = new Map(all.map(r => [r.id, r])), values = all.map(parse).filter(Boolean);
-  const untouched = v => (window.STARTER_RECIPES || []).some(s => Object.keys(s).every(k => JSON.stringify(sorted(s[k])) === JSON.stringify(sorted(v[k]))));
+  // A recipe the app itself put on this device and nobody changed; earlier versions started with more of them
+  const untouched = (id, v) => id.startsWith('start-') && [...window.STARTER_RECIPES || [], ...window.DOUGH_LIBRARY || []].map(({ kind, ...r }) => r).some(s => Object.keys(s).every(k => JSON.stringify(sorted(s[k])) === JSON.stringify(sorted(v[k]))));
   for (const [id, v] of Object.entries(here)) {
     const r = there.get(id), w = r && parse(r);
     // Recipes of the account that was signed in before stay in that account
     if (synced[id] && !waiting[id]) { store.apply(id, null); continue }
-    if (values.some(x => same(x, v)) || all.length && untouched(v)) { if (!w) store.apply(id, null); continue }
+    if (values.some(x => same(x, v)) || all.length && untouched(id, v)) { if (!w) store.apply(id, null); continue }
     if (r) { const copy = newId(); store.apply(copy, { ...v, name: w && w.name === v.name ? `${v.name} (this device)`.slice(0, 60) : v.name }); store.apply(id, null); marks[copy] = now }
     else marks[id] = now;
   }
