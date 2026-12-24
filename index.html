@@ -160,7 +160,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 .stp{border-bottom:1px solid var(--line);padding:6px 0}.stp>div{display:flex;align-items:center;gap:8px}.stp input{padding:0}.stp button{padding:0;flex:0 0 40px;color:var(--soft)}.stp .nm{flex:1;font-weight:600}.stp select{flex:1;font-weight:600;padding:0}
 .stp .sub{color:var(--soft);gap:18px;flex-wrap:wrap}.sub label{display:inline-flex;align-items:center;gap:8px}.sub input{min-height:38px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);border-radius:0;text-align:center;width:48px}.sub input[data-st]{width:84px}.sub input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--acc);border:0}
 .adds{display:flex;gap:22px;flex-wrap:wrap}.adds button{padding:0;color:var(--soft)}.mode{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:8px}.mode .seg{margin:0}
-.own{display:flex;gap:8px;padding:8px 0}.own input{flex:1;border-bottom:1px solid var(--line);border-radius:0}.own button{border:1px solid var(--line)}.f.ask{grid-template-columns:minmax(0,1fr) 116px 18px;column-gap:4px;padding:10px 0}.f.ask input{border:1.5px solid var(--soft);border-radius:10px;padding:0 10px}.f.ask input::placeholder{color:var(--soft);font-weight:400;font-size:15px;opacity:1}.one .rm{display:none}#plainnote{padding:8px 0 14px;color:var(--soft);font-size:15px}#mixnote{padding:10px 0 14px;color:var(--soft);font-size:15px}
+.own{display:flex;gap:8px;padding:8px 0}.own input{flex:1;border-bottom:1px solid var(--line);border-radius:0}.own button{border:1px solid var(--line)}.f.ask{grid-template-columns:minmax(0,1fr) 116px 18px;column-gap:4px;padding:10px 0}.f.ask input{border:1.5px solid var(--soft);border-radius:10px;padding:0 10px}.f.ask input::placeholder{color:var(--soft);font-weight:400;font-size:15px;opacity:1}.fl{field-sizing:content;width:auto;max-width:100%;min-height:36px;margin-left:-4px;padding:0;text-overflow:ellipsis}.f .rm{flex:none}#mix .f>div{display:flex;align-items:center}#plainnote{padding:8px 0 14px;color:var(--soft);font-size:15px}#mixnote{padding:10px 0 14px;color:var(--soft);font-size:15px}
 .f .rm{min-height:36px;padding:0 10px;margin-left:4px;color:var(--soft)}.f label{overflow-wrap:anywhere}
 summary b{margin-left:auto;margin-right:14px;font-weight:600}
 .un{display:inline-flex;align-items:center;margin-left:8px}.un button{min-height:36px;min-width:36px;padding:0;color:var(--soft)}.un button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}.un span{margin-left:8px;color:var(--soft)}
@@ -170,8 +170,8 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
  <div class="pick" id="prebox"><label for="pre">Preferment</label><select id="pre"><option value="none">None</option><option value="poolish">Poolish</option><option value="biga">Biga</option></select></div>
  <div id="fields"></div>
  <details><summary>Flour composition<b id="sum-mix"></b></summary><div id="mix"></div>
-  <div class="pick"><label for="mixpick">Add a flour</label><select id="mixpick"></select></div>
-  <form id="mixadd" class="own"><input type="text" id="mixname" aria-label="Name of another flour" placeholder="Or type another one" maxlength="40" autocomplete="off"><button>Add</button></form><p id="mixnote"></p></details>
+  <div class="pick"><label for="mixpick">Add another flour</label><select id="mixpick"></select></div>
+  <form id="mixadd" class="own" hidden><input type="text" id="mixname" enterkeyhint="done" aria-label="Name of the flour" placeholder="Name of the flour" maxlength="40" autocomplete="off"><button>Done</button></form><p id="mixnote"></p></details>
  <details><summary>Additional leavening<b id="sum-add"></b></summary><div class="pick"><label for="leaven2">Type</label><select id="leaven2"><option value="instant">Instant yeast</option><option value="active">Active dry yeast</option><option value="fresh">Fresh yeast</option><option value="powder">Baking powder</option><option value="soda">Baking soda</option></select></div><div id="add2"></div></details>
  <details><summary>Enrichments<b id="sum-enr"></b></summary><div id="enr"></div></details>
  <details><summary>Inclusions<b id="sum-inc"></b></summary><div id="inc"></div>
@@ -233,8 +233,13 @@ const H=[['dtemp','Dough temperature',15,32,1]];
 // Inclusions offered in every recipe, savoury to sweet; a recipe can hold others of its own
 // Every recipe says which flours it uses; together they are 100% of the flour weighed for the dough.
 // A recipe without flours of its own uses this person's default flour, and follows when they change it
-const FLOURS=[['Whole grain',['Whole wheat flour','Whole spelt flour','Rye flour']],['German types',['Wheat flour 405','Wheat flour 550','Wheat flour 1050','Spelt flour 630','Spelt flour 1050']],['Swiss types',['Halbweissmehl','Ruchmehl']],['Other',['White flour','Type 00 flour','Semolina']]],
- PLAIN='Whole wheat flour',WHITE='White flour',KNOWN=FLOURS.flatMap(x=>x[1]);
+const FLOURS=[['Wheat',['Strong bread flour','Very strong bread flour','All-purpose flour','Type 00 flour','Whole wheat flour']],
+ ['Spelt and rye',['White spelt flour','Whole spelt flour','Light rye flour','Rye flour','Whole rye flour']],
+ ['Other grains',['Durum flour','Semolina','Einkorn flour','Emmer flour','Khorasan flour','Buckwheat flour','Oat flour']],
+ ['German types',['Wheat flour 405','Wheat flour 550','Wheat flour 812','Wheat flour 1050','Spelt flour 630','Spelt flour 812','Spelt flour 1050','Rye flour 997','Rye flour 1150']],
+ ['Swiss types',['Weissmehl','Halbweissmehl','Ruchmehl','Zopfmehl']]],
+ // What a new visitor starts with; everyone can pick their own in the settings
+ PLAIN='Strong bread flour',WHITE='White flour',KNOWN=FLOURS.flatMap(x=>x[1]);
 const INC=['Olives','Dried tomatoes','Seeds','Walnuts','Dates','Chocolate'];
 const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000],bowl:[0,20000]};[...F,...M,...E,...L,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
 const OK={sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
@@ -419,16 +424,27 @@ function baking(act){const sig=S.bake.map(x=>x.k).join();if(sig!==ovens||!$('bak
  $('copy3').hidden=!S.bake.length;$('addpre').hidden=S.bake.some(x=>x.k==='pre')}
 const setBake=(i,o)=>{S.bake=S.bake.map((x,j)=>j===i?{...x,...o}:x);render()};
 const setStep=(i,o)=>{S.steps=S.steps.map((x,j)=>j===i?{...x,...o}:x);render()};
-const drawn={};let picks='',plains='';
+const drawn={};let plains='';
 // Presets and the recipe's own entries, for inclusions and for flours (whose names carry "mix:" in the page)
 function kinds(box,list,have,pre,max,step,act){const own=have.filter(x=>!list.includes(x.n)).map(x=>x.n),all=[...list,...own],sig=JSON.stringify(all);
  if(sig!==drawn[box]){drawn[box]=sig;$(box).innerHTML=all.map((n,i)=>`<div class="f"><div><label for="${box}-${i}">${esc(n)}</label>${i<list.length?'':`<button class="rm" data-x="${esc(pre+n)}" aria-label="Remove ${esc(n)}">Remove</button>`}</div><input type="number" enterkeyhint="done" step="any" id="${box}-${i}" data-inc="${esc(pre+n)}"><span class="soft">%</span><input type="range" min="0" max="${max}" step="${step}" id="${box}r-${i}" data-inc="${esc(pre+n)}" aria-label="${esc(n)} slider"></div>`).join('')}
  all.forEach((n,i)=>{const p=have.find(x=>x.n===n)?.p??0;$(box+'r-'+i).value=p;if(act!==box+'-'+i)$(box+'-'+i).value=Math.round(p*10)/10})}
-function incl(act){kinds('inc',INC,S.inc,'',60,1,act);const mix=mixOf(S);kinds('mix',[],mix,'mix:',100,5,act);const on=mix.filter(x=>x.p>0),one=mix.length<2;
- $('sum-mix').textContent=on.length===1?on[0].n:on.length+' flours';$('mix').classList.toggle('one',one);
- const left=FLOURS.map(([g,l])=>[g,l.filter(n=>!mix.some(x=>x.n===n))]).filter(x=>x[1].length),h='<option value="">Choose</option>'+left.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('');if(h!==picks){picks=h;$('mixpick').innerHTML=h}
- const mine=[...new Set([S.plain,...mix.map(x=>x.n)])].filter(n=>!KNOWN.includes(n)),q=FLOURS.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')+(mine.length?`<optgroup label="Your own">${mine.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`:'');if(q!==plains){plains=q;$('plain').innerHTML=q}$('plain').value=S.plain;
- $('mixnote').textContent=(one?'Add another flour to change the mix.':'Changing one flour adjusts the largest of the others, so they always add up to 100 %.')+(S.leaven==='starter'?' The flour in the starter is not counted here.':S.pre!=='none'&&!chem(S)?' The flour in the preferment is not counted here.':'')}
+function incl(act){kinds('inc',INC,S.inc,'',60,1,act);const mix=mixOf(S);mixDraw(mix,act);const on=mix.filter(x=>x.p>0);
+ $('sum-mix').textContent=on.length===1?on[0].n:on.length+' flours';const mine=[...new Set([S.plain,...mix.map(x=>x.n)])].filter(n=>!KNOWN.includes(n)),q=FLOURS.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')+(mine.length?`<optgroup label="Your own">${mine.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`:'');if(q!==plains){plains=q;$('plain').innerHTML=q}$('plain').value=S.plain;
+ $('mixnote').textContent=(mix.length>1?'Changing one flour adjusts the largest of the others, so they always add up to 100 %.':S.mix.length?'':'This is your default flour. You can change the default in the settings.')+(S.leaven==='starter'?' The flour in the starter is not counted here.':S.pre!=='none'&&!chem(S)?' The flour in the preferment is not counted here.':'')}
+/* The flours of a recipe. A single flour is just a choice; from two on each has its share. Every name is a menu, so one
+   flour can be swapped for another without touching the shares */
+const flourMenu=(names,now)=>FLOURS.map(([g,l])=>[g,l.filter(n=>n===now||!names.includes(n))]).filter(x=>x[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')+(now&&!KNOWN.includes(now)?`<optgroup label="Your own"><option>${esc(now)}</option></optgroup>`:'')+'<option value="+">Other…</option>';
+function mixDraw(mix,act){const names=mix.map(x=>x.n),sig=JSON.stringify(names);
+ if(sig!==drawn.mix){drawn.mix=sig;$('mix').innerHTML=names.length<2?`<div class="pick"><label for="fl-0">Flour</label><select id="fl-0" data-fl="${esc(names[0])}">${flourMenu(names,names[0])}</select></div>`
+  :names.map((n,i)=>`<div class="f"><div><select class="fl" id="fl-${i}" data-fl="${esc(n)}" aria-label="Flour ${i+1}">${flourMenu(names,n)}</select><button class="rm" data-x="${esc('mix:'+n)}" aria-label="Remove ${esc(n)}">Remove</button></div><input type="number" enterkeyhint="done" step="any" id="mix-${i}" data-inc="${esc('mix:'+n)}" aria-label="Share of ${esc(n)}"><span class="soft">%</span><input type="range" min="0" max="100" step="5" id="mixr-${i}" data-inc="${esc('mix:'+n)}" aria-label="${esc(n)} slider"></div>`).join('');
+  $('mixpick').innerHTML='<option value="">Choose</option>'+flourMenu(names)}
+ mix.forEach((x,i)=>{if($('fl-'+i).value!==x.n)$('fl-'+i).value=x.n;if(names.length>1){$('mixr-'+i).value=x.p;if(act!=='mix-'+i)$('mix-'+i).value=Math.round(x.p*10)/10}})}
+// The recipe that uses just the default flour goes on following it
+const settle=m=>m.length===1&&m[0].n===S.plain?[]:m;
+function swapFlour(from,to){const m=mixOf(S);if(!to||m.some(x=>x.n!==from&&same(x.n,to)))return;bal=null;S.mix=settle(m.map(x=>x.n===from?{...x,n:to}:x));render()}
+// A flour that is not in the list: its name is typed, either for a new share or in place of one that is there
+let typed=null;function askFlour(from){typed={from};$('mixadd').hidden=false;$('mixname').value='';$('mixname').focus()}
 // Slim bar for phones: the first amounts, shown while their panel is out of sight
 function barDraw(x){const b=$('barin');x=x.slice(0,4);while(b.children.length>x.length)b.lastChild.remove();while(b.children.length<x.length){const e=document.createElement('span');e.append(document.createElement('i'),document.createElement('b'));e.firstChild.style.fontStyle='normal';b.append(e)}
  x.forEach((v,i)=>{const e=b.children[i];e.firstChild.textContent=v.n;const t=e.lastChild;if(v.s==null)roll(t,v.g);else{rolling.delete(t);t._now=t._to=null;t.textContent=v.s}});say2((S.view==='levain'?$('ans').textContent+'. ':'')+x.map(v=>v.n+' '+(v.s??wt(v.g))).join(', '))}
@@ -458,7 +474,7 @@ function setMix(n,p){if(bal?.n!==n||bal.out!==S.mix)bal={n,from:mixOf(S).some(x=
  const m=bal.from.map(x=>({...x})),me=m.find(x=>x.n===n),rest=m.filter(x=>x!==me).sort((a,b)=>b.p-a.p);if(!rest.length){render();return}
  {let d=p-me.p;me.p=p;if(d<0)rest[0].p-=d;else for(const x of rest){const t=Math.min(x.p,d);x.p-=t;d-=t}}
  bal.out=S.mix=m;render()}
-function dropMix(n){if(S.mix.length<2)return;const m=S.mix.map(x=>({...x})),gone=m.find(x=>x.n===n),rest=m.filter(x=>x!==gone);rest.reduce((a,x)=>x.p>a.p?x:a).p+=gone.p;S.mix=rest;render()}
+function dropMix(n){if(S.mix.length<2)return;const m=S.mix.map(x=>({...x})),gone=m.find(x=>x.n===n),rest=m.filter(x=>x!==gone);rest.reduce((a,x)=>x.p>a.p?x:a).p+=gone.p;S.mix=settle(rest);render()}
 function setInc(n,p){if(!Number.isFinite(p))return;p=Math.min(100,Math.max(0,p));
  if(n.startsWith('mix:')){setMix(n.slice(4),p);return}
  S.inc=tidy(S.inc.some(x=>x.n===n)?S.inc.map(x=>x.n===n?{n,p}:x):[...S.inc,{n,p}]);render()}
@@ -595,10 +611,11 @@ document.addEventListener('change',e=>{const id=e.target.id,x=e.target.value,q=e
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v<R[k][0]||v>R[k][1])set(k,v);$(id).value=val(id)}});
 document.addEventListener('focusout',e=>{if(R[e.target.id]||e.target.dataset.inc||e.target.dataset.b||e.target.dataset.sx)setTimeout(render)});
 $('plain').addEventListener('change',e=>{S.plain=e.target.value;render();lists()});
-$('mixpick').addEventListener('change',e=>{const n=e.target.value;e.target.value='';if(n)setInc('mix:'+n,10)});
-for(const[box,list,key,pre]of[['inc',INC,'inc',''],['mix',KNOWN,'mix','mix:']])$(box+'add').addEventListener('submit',e=>{e.preventDefault();let n=$(box+'name').value.trim();if(!n)return;if(pre)n=flourName(n);
- if(pre?!mixOf(S).some(x=>same(x.n,n)):![...list,...S.inc.map(x=>x.n)].some(x=>same(x,n)))setInc(pre+n,10);$(box+'name').value='';
- const el=[...document.querySelectorAll(`#${box} input[type=number]`)].find(x=>same(x.dataset.inc,pre+n));el?.focus();el?.select()});
+$('mixpick').addEventListener('change',e=>{const n=e.target.value;e.target.value='';if(n==='+')askFlour();else if(n){$('mixadd').hidden=true;setInc('mix:'+n,10)}});
+$('mix').addEventListener('change',e=>{const from=e.target.dataset.fl,to=e.target.value;if(from==null)return;if(to==='+'){e.target.value=from;askFlour(from)}else{$('mixadd').hidden=true;swapFlour(from,to)}});
+$('mixadd').addEventListener('submit',e=>{e.preventDefault();const n=flourName($('mixname').value),from=typed?.from;$('mixadd').hidden=true;$('mixname').blur();if(!n)return;if(from)swapFlour(from,n);else if(!mixOf(S).some(x=>same(x.n,n)))setInc('mix:'+n,10)});
+$('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname').value.trim();if(!n)return;if(![...INC,...S.inc.map(x=>x.n)].some(x=>same(x,n)))setInc(n,10);$('incname').value='';
+ const el=[...document.querySelectorAll('#inc input[type=number]')].find(x=>same(x.dataset.inc,n));el?.focus();el?.select()});
 /* Typing in a field: tapping it marks the old value, so typing replaces it. Enter, a tap anywhere else
    and closing the phone's keyboard all leave it again */
 {const typing=()=>{const a=document.activeElement;return a?.matches?.('input:not([type=range],[type=checkbox],[type=file])')?a:null};
@@ -761,14 +778,22 @@ const use=id=>uses[id]||={},baking2=u=>!!u?.c&&u.c[0]+u.c[2]>0,views=()=>free?['
 const midnight=(t=Date.now())=>new Date(t).setHours(0,0,0,0);
 function remember(){const cnt=id=>{const r=[...$(id).querySelectorAll('.rw')];return[r.filter(x=>x.getAttribute('aria-pressed')==='true').length,r.length]};
  if(free)frees[free]={v:pack(dough,S),done:[...done]};
- else if(dough.cur){const u=use(dough.cur);u.c=[...cnt('out'),...cnt('feedout')];u.done=[...done];u.view=S.view;if(dirty(dough))u.draft=pack(dough,S);else delete u.draft;if(baking2(u))u.began??=Date.now();else delete u.began}
+ else if(dough.cur){const u=use(dough.cur);u.c=[...cnt('out'),...cnt('feedout')];u.done=[...done];u.view=S.view;if(dirty(dough))u.draft=pack(dough,S);else delete u.draft;if(baking2(u))u.began??=Date.now();else delete u.began;
+  if(u.c[0]&&u.start===undefined)pin(u,S.start);else if(!u.c[0]&&u.auto){delete u.start;delete u.day;delete u.auto}}
  store.set('dough-uses',uses);store.set('dough-free',frees)}
 // A recipe opens with its ticks, its start time and any unsaved changes
-function load(X,d){if(saved)unsave();free=guest=null;const u=use(d.id);X.cur=d.id;X.orig=pack(X,d.v);done=new Map(u.done||[]);S={...S,...X.orig,...(u.draft?pack(X,clean(u.draft,{...base,...X.orig})):{}),start:u.start??base.start,view:baking2(u)&&u.view||'recipe'};u.at=Date.now();render()}
+function load(X,d){if(saved)unsave();free=guest=null;const u=use(d.id);X.cur=d.id;X.orig=pack(X,d.v);done=new Map(u.done||[]);if(u.c?.[0]&&u.start===undefined&&u.began)pin(u,nowT(u.began),u.began);S={...S,...X.orig,...(u.draft?pack(X,clean(u.draft,{...base,...X.orig})):{}),start:u.start??nowT(),view:baking2(u)&&u.view||'recipe'};u.at=Date.now();render()}
 function loadFree(k){if(saved)unsave();guest=null;const again=free===k;free=k;dough.cur=dough.orig=null;const f=frees[k];done=new Map(f?.done||[]);S={...S,...(f?pack(dough,clean(f.v,{...base,...FREE})):FREE),name:FREE.name,view:again&&S.view==='levain'?'levain':'recipe'};render()}
 // A recipe that is not this person's own yet, from a link or from the library
-function loadGuest(v,label){if(saved)unsave();free=null;guest={from:v,label};dough.cur=dough.orig=null;done=new Map();S={...S,...v,start:base.start,view:'recipe'};render()}
-function setStart(x){S.start=x;if(dough.cur){const u=use(dough.cur);u.start=x;u.day=midnight()}render()}
+function loadGuest(v,label){if(saved)unsave();free=null;guest={from:v,label};dough.cur=dough.orig=null;done=new Map();S={...S,...v,start:nowT(),view:'recipe'};render()}
+/* The start time is the current time, to the quarter of an hour, until one is chosen or the first ingredient is ticked off:
+   from then on it belongs to this bake, and the schedule stays put */
+const nowT=(t=Date.now())=>{const d=new Date(Math.round(t/9e5)*9e5);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+// The day a time belongs to is the one that brings it closest to now: 07:00 set in the evening is tomorrow morning
+const dayFor=(x,t=Date.now())=>{const[h,m]=x.split(':'),at=k=>{const d=new Date(t);d.setDate(d.getDate()+k);d.setHours(+h,+m,0,0);return d.getTime()},k=[0,1,-1].reduce((a,b)=>Math.abs(at(b)-t)<Math.abs(at(a)-t)?b:a);return midnight(at(k))};
+const pin=(u,x,t)=>{u.start=x;u.day=x?dayFor(x,t):undefined;u.auto=1};
+function setStart(x){S.start=x;if(dough.cur){const u=use(dough.cur);pin(u,x);delete u.auto}render()}
+function follow(){if(free||here.p!=='rec'&&here.p!=='guest'||document.activeElement?.id==='start'||dough.cur&&uses[dough.cur]?.start!==undefined)return;const n=nowT();if(n!==S.start){S.start=n;render()}}
 /* Pages. Every page is a step in the browser's history, so the phone's back button works: from a recipe to where it was
    opened, from any tab to Home, and from Home out of the app. */
 const IN={rec:'calc',calc:'calc',scratch:'calc',guest:'calc'},PAGES=['home','search','mine','new','set','calc'],TABS=['home','search','mine'],home=()=>location.pathname+location.search;
@@ -785,8 +810,8 @@ let leaving=false;const leave=()=>{if(leaving)return;if(here.i>0){leaving=true;h
 function visit(p){if(p===here.p){scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});return}if(p==='home')leave();else go(p,{},TABS.includes(p)&&here.p!=='home'?'stay':undefined)}
 addEventListener('popstate',e=>{const s=e.state;if(!s?.p)return;if(skipNew&&s.p==='new'){skipNew=leaving=false;here=s;leave();return}show(s,ys[s.i]||0)});
 const stamp=()=>store.set('dough-page',{p:here.p,id:here.id,t:Date.now()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stamp();gone=Date.now()}else{if(Date.now()-gone>18e5)greet();lists()}});let gone=Date.now();
-setInterval(()=>{if(!document.hidden&&here.p==='home')lists()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stamp();gone=Date.now()}else{if(Date.now()-gone>18e5)greet();lists();follow()}});let gone=Date.now();
+setInterval(()=>{if(document.hidden)return;if(here.p==='home')lists();else follow()},30000);
 // The app opens on Home. Only when it was closed a moment ago, as when a phone clears its memory during a bake, it goes back to where it was
 function boot(){const m=/^#r=[\w-]+/.test(location.hash),st=history.state,was=store.get('dough-page'),soon=was&&Date.now()-was.t<18e5;greet();
  if(st?.p&&!m){here=st;if(soon)show(st);else go('home',{},'stay');return}
@@ -834,8 +859,8 @@ function hits(){const t=$('q').value.trim().toLowerCase().split(/\s+/),ok=(v,k)=
  put2($('hits'),(a?`<h2>My recipes</h2><ul class="list">${a}</ul>`:'')+(l?`<h2>Library</h2><ul class="list">${l}</ul>`:!LIB.length&&!any?'<h2>Library</h2><div class="soon"><b>Coming soon</b><small>Recipes to try and add to your own.</small></div>':'')||'<p class="empty">Nothing found. Try another word.</p>')}
 $('q').addEventListener('input',hits);
 /* Ending a bake clears the ticks and the start time, never the recipe's own values. Both ways can be undone */
-function finish(id,how){const u=use(id),d=dough.D.find(d=>d.id===id),mine=()=>dough.cur===id,was={done:u.done,start:u.start,day:u.day,began:u.began,c:u.c};if(!d)return;
- const put=o=>{for(const k in was)o[k]===undefined?delete u[k]:u[k]=o[k];if(mine()){done=new Map(u.done||[]);S.start=u.start??base.start;render()}else store.set('dough-uses',uses);lists()};
+function finish(id,how){const u=use(id),d=dough.D.find(d=>d.id===id),mine=()=>dough.cur===id,was={done:u.done,start:u.start,day:u.day,auto:u.auto,began:u.began,c:u.c};if(!d)return;
+ const put=o=>{for(const k in was)o[k]===undefined?delete u[k]:u[k]=o[k];if(mine()){done=new Map(u.done||[]);S.start=u.start??nowT();render()}else store.set('dough-uses',uses);lists()};
  u.at=Date.now();put({});if(how==='again')here.p==='rec'?scrollTo(0,0):go('rec',{id});else if(here.p==='rec')leave();
  note(how==='again'?'Everything unticked.':`${d.v.name} finished.`,()=>put(was))}
 async function create(v,msg){const X=dough,r=X.ready&&db.collection(X.col).doc(),at=Date.now();if(!r||!await write(X,()=>r.set({...v,at}),msg))return null;if(!X.D.some(d=>d.id===r.id))X.D.push({id:r.id,at,v});return r.id}
@@ -848,7 +873,7 @@ let picked=null;async function listTwin(d){const name=(d.v.name.trim()||'New dou
 function fresh(){const was={v:pack(dough,S),done};S={...S,...FREE};done=new Map();render();const k=free;note('Back to the starting values.',()=>{if(free===k){S={...S,...was.v};done=was.done;render()}})}
 
 const restore=o=>{if(!o?.S)return;
-S=clean(o.S);dough.cur=typeof o.cur==='string'?o.cur:null;dough.orig=dough.cur&&o.orig?pack(dough,clean(o.orig)):null;
+S=clean(o.S);if(typeof o.S.plain!=='string')S.plain='Whole wheat flour';dough.cur=typeof o.cur==='string'?o.cur:null;dough.orig=dough.cur&&o.orig?pack(dough,clean(o.orig)):null;
  // Coming from the version without a home page: its open recipe keeps its ticks and unsaved changes
  if(dough.cur&&!uses[dough.cur])uses[dough.cur]={at:Date.now(),done:Date.now()-o.doneAt<288e5?o.done:[]};done=new Map(uses[dough.cur]?.done||[])};
 restore(store.get('dough-now2'));render();
