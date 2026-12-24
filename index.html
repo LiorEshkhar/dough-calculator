@@ -10,20 +10,23 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
+@font-face{font-family:"Source Serif";font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif";font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{--sans:Figtree,system-ui,sans-serif;--serif:"Source Serif",Georgia,serif;--font:var(--sans)}:root[data-font=serif]{--font:var(--serif)}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 /* Palette: lime cream dde392, dry sage afbe8f, dusty olive 7d8570 and 646f58, dark khaki 504b3a */
 :root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#191c1a);--surf:light-dark(#fafbf2,#252a26);--ink:light-dark(#37342a,#e8e8df);--soft:light-dark(#5b6450,#b0b3a8);--line:light-dark(#7d857065,#414841);--acc:light-dark(#646f58,#c9d5a8);--panel:light-dark(#c9d5a8,#58614e);--pline:light-dark(#646f5870,#4a544a);--psoft:light-dark(#474e3c,#b0b3a8);--pnum:light-dark(#37342a,#e8e8df);--btn:light-dark(#504b3a,#58614e);--bti:light-dark(#fff,#e8e8df);--knob:light-dark(#fff,#e8e8df)}
 :root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
 html{overscroll-behavior-x:none}#p-calc{touch-action:pan-y pinch-zoom;min-height:calc(100dvh - 40px)}#page{display:flow-root}
 h1,h2,p{margin:0}h2{font-size:17px;font-weight:600}[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;margin:0}
 html{-webkit-tap-highlight-color:transparent}::selection{background:light-dark(#646f58,#c9d5a8);color:light-dark(#fff,#191c1a)}button{cursor:pointer;padding:0 14px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><script>try{const t=localStorage.getItem('dough-theme');if(t==='light'||t==='dark')document.documentElement.dataset.pick=t}catch{}</script></head><body><main>
+</style><script>try{const t=localStorage.getItem('dough-theme');if(t==='light'||t==='dark')document.documentElement.dataset.pick=t;if(localStorage.getItem('dough-font')==='serif')document.documentElement.dataset.font='serif'}catch{}</script></head><body><main>
 <style>
 .view{background:var(--surf);display:grid;grid-template-columns:repeat(var(--c,4),1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:4px 0 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}.view button{border-radius:9px;color:var(--soft);position:relative}
 
@@ -71,10 +74,10 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 .pg,#p-calc{animation:page .3s var(--ease)}@keyframes page{from{opacity:0;transform:translateX(var(--from,0))}}.deep{--from:24px}
 .pg h1{margin:0;font-size:34px;line-height:1.1;font-weight:650;letter-spacing:-.02em;text-wrap:balance}.pg h2{font-size:15px;font-weight:500;color:var(--soft)}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#brand{position:relative;display:flex;align-items:center;gap:10px;min-height:65px;border-image:linear-gradient(var(--surf) calc(100% - 1px),var(--line) 0) 0 fill/0/0 100vmax;font-weight:650;font-size:18px;letter-spacing:-.01em;white-space:nowrap}#brand img{width:36px;height:36px;margin-left:-5px}
+#brand{position:relative;display:flex;align-items:center;gap:10px;min-height:65px;border-image:linear-gradient(var(--surf) 0 0) 0 fill/0/0 100vmax;font-weight:650;font-size:18px;letter-spacing:-.01em;white-space:nowrap}#brand img{width:36px;height:36px;margin-left:-5px}
 #brand div{display:flex;margin-left:auto;margin-right:-11px}#signin{padding:0 10px;font-size:16px;font-weight:600;letter-spacing:0;color:var(--acc)}#gear{width:44px;padding:0;display:grid;place-items:center;color:var(--soft)}#gear svg{width:25px;height:25px}
 .hbar{display:flex;align-items:center;gap:6px;margin-left:-12px}.hbar>button{flex:none;width:44px;padding:0;display:grid;place-items:center}.pg .hbar h1,.hbar h1{margin:0;font-size:26px;line-height:1.2;font-weight:650;letter-spacing:-.02em}
-#nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;background:var(--surf);border-top:1px solid var(--line)}#nav button{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;font-size:12.5px;line-height:1.3;white-space:nowrap;color:var(--soft)}#nav svg{width:24px;height:24px;fill-opacity:.22}#nav [aria-current]{background:var(--panel);color:var(--ink);font-weight:600}#nav [aria-current] svg{fill:currentColor}
+#nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;background:var(--surf)}#nav button{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;font-size:12.5px;line-height:1.3;white-space:nowrap;color:var(--soft)}#nav svg{width:24px;height:24px;fill-opacity:.22}#nav [aria-current]{background:var(--panel);color:var(--ink);font-weight:600}#nav [aria-current] svg{fill:currentColor}
 @media(max-width:350px){#nav button{font-size:11px}}
 @media(min-width:680px){#nav{inset:auto auto 14px 50%;translate:-50%;width:460px;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px #0003}}
 #toast{position:fixed;z-index:9;left:50%;bottom:88px;translate:-50% 0;display:flex;align-items:center;max-width:min(88vw,460px);width:max-content;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4;box-shadow:0 6px 24px #0004}#toast:empty{display:none}#toast{pointer-events:none}#toast button{pointer-events:auto;flex:none;min-height:24px;padding:0 0 0 14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
@@ -122,6 +125,7 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 <div id="acct" hidden><div id="accin"><p>Sign in to have the same recipes on all your devices. The ones on this device are added to your account.</p><button id="accgo" class="main">Sign in with Google</button><p class="fine">Your name, profile picture, email address and recipes are then stored with Firebase, a service by Google. Other people using the app cannot see them. Without an account, everything stays on this device.</p></div>
 <div id="accon" hidden><span class="ava" id="accava" aria-hidden="true"></span><p><b id="accname"></b><span id="accmail"></span><span id="accstate" role="status"></span></p></div><p id="accmsg" role="status"></p></div>
 <h2>App</h2><div class="row" style="padding:7px 0">Theme<div class="three" role="group" aria-label="Theme"><button data-tp="">System</button><button data-tp="light">Light</button><button data-tp="dark">Dark</button></div></div>
+<div class="row" style="padding:7px 0">Font<div class="three" id="fonts" role="group" aria-label="Font"><button data-font="sans" style="font-family:var(--sans)">Sans serif</button><button data-font="serif" style="font-family:var(--serif)">Serif</button></div></div>
 <div class="row" style="padding:7px 0">Icons<div class="three pics" id="packs" role="group" aria-label="Icon style"><button data-ip="soft" aria-label="Soft shapes"></button><button data-ip="line" aria-label="Lines"></button><button data-ip="tile" aria-label="Lines on a tile"></button></div></div>
 <div class="row"><label for="plain">Flour for new recipes</label><select id="plain"></select></div>
 <div class="row">Night hours<span id="nights"><input type="time" id="nightA" aria-label="Night begins"><span>–</span><input type="time" id="nightB" aria-label="Night ends"></span></div>
@@ -235,7 +239,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.5.1';
+const VERSION='0.5.2';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[];
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
@@ -980,6 +984,8 @@ function hi(){const n=(store.get('dough-me')?.name||'').trim().split(/\s+/)[0],[
 function autoIcon(v){const n=v.name.toLowerCase().normalize('NFD').replace(/\p{M}/gu,''),hit=ICONS.find(i=>i.words?.test(n));if(hit)return hit.id;
  const rye=v.mix.reduce((t,x)=>t+(/\brye|roggen/i.test(x.n)?x.p:0),0),each=v.mode==='flour'?v.fe*1.7:v.w;
  return K[v.leaven]?.chem?v.hyd>=90?'pancakes':'cake':rye>=40?'rye':v.butter>=10&&v.sugar+v.honey>=5?'brioche':v.n>=4&&each<=150?'roll':each>=400?'loaf':'bowl'}
+function setFont(f){if(f)document.documentElement.dataset.font=f==='serif'?f:'';const now=document.documentElement.dataset.font==='serif'?'serif':'sans';if(f)try{f==='serif'?localStorage.setItem('dough-font',f):localStorage.removeItem('dough-font')}catch{}for(const b of $('fonts').children)b.setAttribute('aria-pressed',b.dataset.font===now)}
+$('fonts').addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.font;if(f)setFont(f)});setFont();
 let pack3=store.get('dough-icons');if(!['soft','line','tile'].includes(pack3))pack3='soft';document.documentElement.dataset.icons=pack3;
 const drawIcon=(id,how=pack3)=>{const i=ICONS.find(i=>i.id===id)||ICONS.at(-1);return i?`<i class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"${how==='soft'?'':' class="pen"'}>${how==='soft'?i.soft:i.line}</svg></i>`:''},iconOf=v=>v.icon||autoIcon(v);
 function setPack(p){pack3=p;store.set('dough-icons',p);document.documentElement.dataset.icons=p;packs();render()}
