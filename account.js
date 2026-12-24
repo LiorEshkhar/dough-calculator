@@ -5,7 +5,7 @@
 const config = window.DOUGH_FIREBASE, store = window.doughStore, $ = id => document.getElementById(id);
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
-const META = 'dough-sync', same = (a, b) => JSON.stringify(sorted({ ...a, at: 0 })) === JSON.stringify(sorted({ ...b, at: 0 }));
+const META = 'dough-sync', same = (a, b) => JSON.stringify(sorted({ icon: '', ...a, at: 0 })) === JSON.stringify(sorted({ icon: '', ...b, at: 0 }));
 const sorted = x => Array.isArray(x) ? x.map(sorted) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sorted(x[k])])) : x;
 const newId = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 // Name and address are kept on the device, so the greeting does not have to wait for the sign-in
