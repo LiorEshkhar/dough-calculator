@@ -8,9 +8,12 @@ const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch
 const META = 'dough-sync', same = (a, b) => JSON.stringify(sorted({ ...a, at: 0 })) === JSON.stringify(sorted({ ...b, at: 0 }));
 const sorted = x => Array.isArray(x) ? x.map(sorted) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sorted(x[k])])) : x;
 const newId = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+// Name and address are kept on the device, so the greeting does not have to wait for the sign-in
+const ME = 'dough-me', me = () => get(ME, null);
+const know = p => { p ? set(ME, p) : localStorage.removeItem(ME); dispatchEvent(new Event('dough-me')) };
 let cloud = null, user, running = null, again = false, timer, state = '';
 
-const load = async () => cloud ||= await import('./vendor/firebase.js').then(m => { const c = m.connect(config); c.onUser(u => { user = u; draw(); if (u) sync() }); return c });
+const load = async () => cloud ||= await import('./vendor/firebase.js').then(m => { const c = m.connect(config); c.onUser(u => { user = u; know(u && { name: u.name || '', email: u.email }); draw(); if (u) sync() }); return c });
 const parse = r => { if (r.del) return null; try { const v = JSON.parse(r.v); return v && typeof v === 'object' ? v : null } catch { return null } };
 
 // The first time an account meets this device: nothing is lost on either side, and nothing appears twice
@@ -58,25 +61,27 @@ function sync() {
 const soon = () => { clearTimeout(timer); timer = setTimeout(sync, 1200) };
 
 function draw() {
-  const on = !!user;
-  $('account').textContent = on ? 'Account' : 'Sign in to sync';
-  $('accin').hidden = on; $('accon').hidden = !on; $('accwipe').hidden = true; $('accgo').disabled = !cloud;
-  if (!on) return;
-  $('accmail').textContent = user.email;
-  $('accstate').textContent = state === 'busy' ? 'Syncing…' : state.startsWith('ok') ? `Everything is synced. Last checked at ${state.slice(3)}.` : state === 'offline' ? 'You are offline. Changes are kept on this device and sent later.' : state === 'denied' ? 'The account does not have access right now. Your recipes are safe on this device.' : state ? 'Syncing did not work. Your recipes are safe on this device; it will try again.' : '';
+  // Until the sign-in has loaded, the page shows who was signed in last time
+  const p = user === undefined ? me() : user && (me() || user), on = !!p;
+  $('signin').hidden = on; $('accin').hidden = on; $('accon').hidden = $('accend').hidden = !on;
+  $('accgo').disabled = $('accout').disabled = $('accdel').disabled = !cloud;
+  if (!on) { $('accwipe').hidden = true; return }
+  $('accname').textContent = p.name || 'Signed in'; $('accmail').textContent = p.email;
+  $('accava').textContent = (p.name || p.email || '?').trim()[0].toUpperCase();
+  $('accstate').textContent = state === 'busy' ? 'Syncing…' : state.startsWith('ok') ? `Synced at ${state.slice(3)}` : state === 'offline' ? 'You are offline. Changes are kept on this device and sent later.' : state === 'denied' ? 'The account does not have access right now. Your recipes are safe on this device.' : state ? 'Syncing did not work. Your recipes are safe on this device; it will try again.' : 'Connecting…';
 }
 const say = t => $('accmsg').textContent = t;
 const why = e => /popup-closed|cancelled/.test(e?.code) ? '' : /popup-blocked/.test(e?.code) ? 'The browser blocked the sign-in window. Allow pop-ups for this page and try again.' : /unauthorized-domain/.test(e?.code) ? 'Sign-in is not switched on for this address yet.' : /network/.test(e?.code) ? 'No connection. Try again when you are online.' : 'That did not work. Please try again.';
 
 if (config?.apiKey && store) {
-  const box = $('acc');
-  $('account').hidden = false;
-  $('account').onclick = () => { say(''); draw(); box.showModal(); load().then(draw, () => say('The sign-in could not be loaded. Check your connection.')) };
-  box.addEventListener('click', e => { const q = box.getBoundingClientRect(); if (e.target.closest('[data-close]') || e.target === box && (e.clientX || e.clientY) && (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom)) box.close() });
+  const open = () => { say(''); $('accwipe').hidden = true; draw(); load().then(draw, () => say('The sign-in could not be loaded. Check your connection.')) };
+  $('acct').hidden = false; draw();
+  addEventListener('dough-page', e => { if (e.detail === 'set') open() });
+  if (!$('p-set').hidden) open();
   $('accgo').onclick = () => { say(''); cloud.signIn().catch(e => say(why(e))) };
-  $('accout').onclick = async () => { say(''); await running; await cloud.signOut(); state = ''; box.close() };
+  $('accout').onclick = async () => { say(''); await running; await cloud.signOut(); state = '' };
   $('accdel').onclick = () => { $('accwipe').hidden = !$('accwipe').hidden };
-  $('accyes').onclick = async () => { say(''); const uid = user.uid; await running; try { user = null; await cloud.erase(uid); localStorage.removeItem(META); state = ''; draw(); say('Your account and its recipes online are deleted. The recipes on this device are still here.') } catch (e) { user = { uid, email: $('accmail').textContent }; draw(); say(why(e)) } };
+  $('accyes').onclick = async () => { say(''); const was = user, uid = was.uid; await running; try { user = null; await cloud.erase(uid); localStorage.removeItem(META); state = ''; know(null); draw(); say('Your account and its recipes online are deleted. The recipes on this device are still here.') } catch (e) { user = was; draw(); say(why(e)) } };
   store.onMark = () => { if (user) soon() };
   addEventListener('online', () => sync());
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Object.keys(store.marks()).length) sync() } else sync() });
