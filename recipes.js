@@ -32,6 +32,7 @@ window.STARTER_RECIPES = [
     sg: 100,
     shyd: 100,
     prep: 30,
+    mix: [{ n: "Strong bread flour", p: 100 }],
     name: "Sourdough loaf",
   },
 ];

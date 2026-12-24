@@ -22,7 +22,7 @@ function join(all) {
   const synced = old && old.uid !== user.uid ? old.known || {} : {}, waiting = store.marks();
   const there = new Map(all.map(r => [r.id, r])), values = all.map(parse).filter(Boolean);
   // A recipe the app itself put on this device and nobody changed; earlier versions started with more of them
-  const untouched = (id, v) => id.startsWith('start-') && [...window.STARTER_RECIPES || [], ...window.DOUGH_LIBRARY || []].map(({ kind, ...r }) => r).some(s => Object.keys(s).every(k => JSON.stringify(sorted(s[k])) === JSON.stringify(sorted(v[k]))));
+  const untouched = (id, v) => id.startsWith('start-') && [...window.STARTER_RECIPES || [], ...window.DOUGH_LIBRARY || []].map(({ kind, ...r }) => r).some(s => Object.keys(s).every(k => k === 'mix' && !v.mix?.length || JSON.stringify(sorted(s[k])) === JSON.stringify(sorted(v[k]))));
   for (const [id, v] of Object.entries(here)) {
     const r = there.get(id), w = r && parse(r);
     // Recipes of the account that was signed in before stay in that account
@@ -55,7 +55,7 @@ function sync() {
   state = 'busy'; draw();
   const who = user.uid;
   return running = (navigator.locks ? navigator.locks.request('dough-sync', () => user?.uid === who && round()) : round())
-    .then(() => { state = 'ok ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })
+    .then(() => { state = 'ok ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); dispatchEvent(new Event('dough-synced')) })
     .catch(e => { console.warn('Sync', e); state = navigator.onLine === false || /network|unavailable|fetch/i.test(e?.code + e?.message) ? 'offline' : /permission/i.test(e?.code) ? 'denied' : 'error' })
     .finally(() => { running = null; draw(); if (again) { again = false; sync() } });
 }
