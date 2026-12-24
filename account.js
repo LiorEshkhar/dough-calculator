@@ -22,7 +22,7 @@ function join(all) {
   const synced = old && old.uid !== user.uid ? old.known || {} : {}, waiting = store.marks();
   const there = new Map(all.map(r => [r.id, r])), values = all.map(parse).filter(Boolean);
   // A recipe the app itself put on this device and nobody changed; earlier versions started with more of them
-  const untouched = (id, v) => id.startsWith('start-') && [...window.STARTER_RECIPES || [], ...window.DOUGH_LIBRARY || []].map(({ kind, ...r }) => r).some(s => Object.keys(s).every(k => k === 'mix' && !v.mix?.length || JSON.stringify(sorted(s[k])) === JSON.stringify(sorted(v[k]))));
+  const untouched = (id, v) => id.startsWith('start-') && [...window.STARTER_RECIPES || [], ...window.DOUGH_LIBRARY || []].map(({ kind, ...r }) => r).some(s => Object.keys(s).every(k => k === 'mix' && !v.mix?.length || k === 'name' && v.name === 'Sourdough loaf' && s.name === 'Sourdough bread' || k === 'sunit' && v.sunit === 'g' && v.sg === 100 || JSON.stringify(sorted(s[k])) === JSON.stringify(sorted(v[k]))));
   for (const [id, v] of Object.entries(here)) {
     const r = there.get(id), w = r && parse(r);
     // Recipes of the account that was signed in before stay in that account

@@ -227,7 +227,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.4.0';
+const VERSION='0.4.1';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[];
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
@@ -850,7 +850,7 @@ const HELLO={morning:['Good morning, {n}.|Fresh bread by tonight?','Good morning
 afternoon:['Good afternoon, {n}.|What are we baking today?','Hi {n}.|Still time for pizza tonight.'],
 evening:['Good evening, {n}.|Something for tomorrow morning?','Good evening, {n}.|The fridge can do the night shift.'],
 night:['Still up, {n}?|So is your starter.','Hello, night owl.|Bakers call this early.'],
-any:['Hi {n}.|What do you want to bake today?','Welcome back, {n}.|Flour’s ready when you are.','Let’s get this bread.|What will it be?','You’re on a roll, {n}.|Or would you rather a loaf?','No pressure, {n}.|That’s for the oven spring.','Time to make some dough.|The other kind.','Knead anything, {n}?|We have a few ideas below.','Trust the process, {n}.|And the scale.']};
+any:['Hi {n}.|What do you want to bake today?','Welcome back, {n}.|Flour’s ready when you are.','Let’s get this bread.|What will it be?','You’re on a roll, {n}.|What’s next?','No pressure, {n}.|That’s for the oven spring.','Time to make some dough.|The other kind.','Knead anything, {n}?|We have a few ideas below.','Trust the process, {n}.|And the scale.']};
 let hello='';
 function greet(){const h=new Date().getHours(),L=[...HELLO[h<5||h>=22?'night':h<11?'morning':h<17?'afternoon':'evening'],...HELLO.any].filter(x=>x!==hello);hello=L[Math.floor(Math.random()*L.length)];hi();const b=$('hi');b.classList.remove('fresh');void b.offsetWidth;b.classList.add('fresh')}
 function hi(){const n=(store.get('dough-me')?.name||'').trim().split(/\s+/)[0],[a,b]=(n?hello.replaceAll('{n}',()=>n):hello.replace('Hi {n}','Hi there').replace(/,? \{n\}/g,'')).split('|');$('hi').innerHTML=`${esc(a)}<span>${esc(b)}</span>`}
@@ -863,7 +863,9 @@ let pack3=store.get('dough-icons');if(!['soft','line','tile'].includes(pack3))pa
 const drawIcon=(id,how=pack3)=>{const i=ICONS.find(i=>i.id===id)||ICONS.at(-1);return i?`<i class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"${how==='soft'?'':' class="pen"'}>${how==='soft'?i.soft:i.line}</svg></i>`:''},iconOf=v=>v.icon||autoIcon(v);
 function setPack(p){pack3=p;store.set('dough-icons',p);document.documentElement.dataset.icons=p;packs();render()}
 function packs(){for(const b of $('packs').children){b.innerHTML||=drawIcon('loaf',b.dataset.ip);b.setAttribute('aria-pressed',b.dataset.ip===pack3)}}packs();
-function openPick(){const v=S.icon,a=autoIcon(S);$('pickgrid').innerHTML=ICONS.map(i=>`<button data-pick="${i.id}" aria-pressed="${(v||a)===i.id}">${drawIcon(i.id)}${esc(i.name)}</button>`).join('');$('pick').querySelector('[data-pick=""]').disabled=!v;$('pick').showModal();$('pick').scrollTop=0}
+// The order in the picker; anything not named here comes at the end
+const SHELF='loaf rye tin baguette ciabatta braid roll burli burger raisin bagel pretzel pizza pizzaround pizzacut pizzapan focaccia flat pita naan tortilla croissant cinnamon brioche doughnut pancakes waffle scone cake cookie bowl'.split(' '),shelf=i=>(SHELF.indexOf(i.id)+1)||99;
+function openPick(){const v=S.icon,a=autoIcon(S);$('pickgrid').innerHTML=[...ICONS].sort((a,b)=>shelf(a)-shelf(b)).map(i=>`<button data-pick="${i.id}" aria-pressed="${(v||a)===i.id}">${drawIcon(i.id)}${esc(i.name)}</button>`).join('');$('pick').querySelector('[data-pick=""]').disabled=!v;$('pick').showModal();$('pick').scrollTop=0}
 // An icon is saved at once, without the other changes that may be waiting
 async function setIcon(id){$('pick').close();if(S.icon===id)return;S.icon=id;const X=dough,d=X.cur&&X.D.find(x=>x.id===X.cur);if(d&&X.orig){X.orig={...X.orig,icon:id};d.v={...d.v,icon:id};render();await write(X,()=>ref(X,d.id).update({icon:id}),'')}else render()}
 const mineNow=d=>uses[d.id]?.draft?{...d.v,...uses[d.id].draft,name:d.v.name}:d.v;
@@ -895,9 +897,9 @@ const kindOf=v=>/pizza|focaccia|pita|naan|flat|tortilla|wrap|pinsa/i.test(v.name
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss');
 const words=v=>fold([v.name,v.leaven==='starter'?'sourdough starter sauerteig':K[v.leaven].name,...named(v).mix.filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),
  ...EX(v).filter(([k])=>v[k]>0).map(x=>x[1]),v.leaven!=='starter'&&!K[v.leaven].chem&&v.pre!=='none'?v.pre:'',v.liq==='milk'?'milk':'',{Bread:'bread brot',Flat:'flatbread',Sweet:'sweet'}[kindOf(v)]].join(' '));
-// Another name for the same thing: the words that pick the icons group them, so braid also finds Zopf. A plain loaf is too general for that
-const group=t=>{const i=ICONS.find(i=>i.words?.test(t));return i&&i.id!=='loaf'?i.id:''};
-function finds(v,t){const all=words(v),name=fold(v.name),g=group(name),alike=w=>w.length>2&&!!g&&group(w)===g;return!t.every(w=>all.includes(w)||alike(w))?0:t.every(w=>name.includes(w)||alike(w))?2:1}
+// Another name for the same thing: the words that pick the icons group them, so braid also finds Zopf. Plain bread is too general for that
+const group=t=>{const i=ICONS.find(i=>i.words?.test(t));return i&&i.id!=='loaf'?[i.id,i.like]:[]};
+function finds(v,t){const all=words(v),name=fold(v.name),g=group(name),alike=w=>w.length>2&&g.includes(group(w)[0]||0);return!t.every(w=>all.includes(w)||alike(w))?0:t.every(w=>name.includes(w)||alike(w))?2:1}
 const mainFlour=v=>{const m=[...named(v).mix].sort((a,b)=>b.p-a.p);return m[0].p>=100?m[0].n:`${Math.round(m[0].p)}% ${m[0].n}`};
 const PLUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',CHECK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 const owned=v=>{const j=JSON.stringify(v);return dough.D.some(d=>JSON.stringify(d.v)===j)};

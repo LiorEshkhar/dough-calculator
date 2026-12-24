@@ -13,9 +13,9 @@ const hearth = [heat(250, 45), bake(230, 20, true), bake(210, 25)];
 
 window.DOUGH_LIBRARY = [
   // Sourdough breads
-  { kind: 'Bread', name: 'Sourdough loaf', mode: 'pieces', n: 1, w: 860, fe: 250, hyd: 70, salt: 2, leaven: 'starter', starter: 20, sunit: 'g', sg: 100, shyd: 100, tmode: 'temp', mix: mix({ [strong]: 100 }),
+  { kind: 'Bread', name: 'Sourdough bread', ...sour, n: 1, w: 860, hyd: 70, salt: 2, starter: 20, mix: mix({ [strong]: 100 }),
     steps: [fold(4), bulk('2–4 h'), s('Shape, then fridge', '12–16 h')], bake: hearth },
-  { kind: 'Bread', name: 'Country loaf', ...sour, n: 1, w: 900, hyd: 75, salt: 2, starter: 20, mix: mix({ [strong]: 80, [whole]: 10, 'Whole rye flour': 10 }),
+  { kind: 'Bread', name: 'Country bread', ...sour, n: 1, w: 900, hyd: 75, salt: 2, starter: 20, mix: mix({ [strong]: 80, [whole]: 10, 'Whole rye flour': 10 }),
     steps: [fold(4), bulk('3 h'), s('Shape, then fridge', '12–16 h')], bake: hearth },
   { kind: 'Bread', name: 'Whole wheat sourdough', ...sour, n: 1, w: 900, hyd: 80, salt: 2, starter: 20, mix: mix({ [whole]: 100 }),
     steps: [fold(3), bulk('2 h 30'), s('Shape, then fridge', '8–12 h')], bake: hearth },
@@ -29,9 +29,9 @@ window.DOUGH_LIBRARY = [
     steps: [fold(2), bulk('3 h'), s('Shape, then fridge', '8–12 h')], bake: hearth },
   { kind: 'Bread', name: 'Durum sourdough', ...sour, n: 1, w: 900, hyd: 70, salt: 2, starter: 25, mix: mix({ 'Durum flour': 100 }),
     steps: [fold(3), bulk('3 h'), s('Shape', '15 min'), proof('2 h')], bake: [heat(250, 45), bake(230, 15, true), bake(210, 30)] },
-  { kind: 'Bread', name: 'Rye and wheat loaf', ...sour, n: 1, w: 1000, hyd: 74, salt: 2, starter: 35, mix: mix({ 'Rye flour 1150': 60, 'Wheat flour 1050': 40 }),
+  { kind: 'Bread', name: 'Rye and wheat bread', ...sour, n: 1, w: 1000, hyd: 74, salt: 2, starter: 35, mix: mix({ 'Rye flour 1150': 60, 'Wheat flour 1050': 40 }),
     steps: [bulk('1 h', 'Rest'), s('Shape', '10 min'), proof('1 h 30', 'Proof in a basket')], bake: [heat(250, 45), bake(250, 10, true), bake(200, 45)] },
-  { kind: 'Bread', name: 'Whole rye tin loaf', ...sour, n: 1, w: 1000, hyd: 85, salt: 2, starter: 40, mix: mix({ 'Whole rye flour': 100 }),
+  { kind: 'Bread', name: 'Whole rye bread', ...sour, n: 1, w: 1000, hyd: 85, salt: 2, starter: 40, mix: mix({ 'Whole rye flour': 100 }),
     steps: [bulk('1 h', 'Rest'), s('Spoon into a tin', '10 min'), proof('2 h', 'Proof in the tin')], bake: [heat(240, 30), bake(240, 15, true), bake(190, 50)] },
   { kind: 'Bread', name: 'Sourdough baguette', ...sour, n: 4, w: 250, hyd: 65, salt: 2, starter: 20, mix: mix({ [strong]: 100 }),
     steps: [fold(3), bulk('3 h'), s('Preshape, rest and shape', '30 min'), proof('1–2 h')], bake: [heat(250, 45), bake(240, 12, true), bake(240, 12)] },
@@ -44,7 +44,7 @@ window.DOUGH_LIBRARY = [
     steps: [fold(3), bulk('1 h'), s('Cut into pieces, without shaping', '10 min'), proof('45 min')], bake: [heat(250, 45), bake(240, 10, true), bake(230, 13)] },
   { kind: 'Bread', name: 'No-knead bread', ...yeast, n: 1, w: 850, hyd: 75, salt: 2, yeast: .25, mix: mix({ [strong]: 100 }),
     steps: [bulk('12–18 h', 'Rise at room temperature'), s('Shape', '15 min'), proof('1–2 h')], bake: [heat(240, 40, 'Preheat with a pot inside'), bake(240, 30, false, 'Bake with the lid on'), bake(230, 15, false, 'Bake with the lid off')] },
-  { kind: 'Bread', name: 'Sandwich loaf', ...yeast, n: 1, w: 800, hyd: 62, salt: 2, butter: 4, sugar: 3, yeast: 1, mix: mix({ [strong]: 100 }),
+  { kind: 'Bread', name: 'Sandwich bread', ...yeast, n: 1, w: 800, hyd: 62, salt: 2, butter: 4, sugar: 3, yeast: 1, mix: mix({ [strong]: 100 }),
     steps: [bulk('1 h 30'), s('Shape, into a tin', '15 min'), proof('1 h')], bake: [heat(200, 20), bake(190, 35)] },
   { kind: 'Bread', name: 'Milk bread', ...yeast, n: 1, w: 900, liq: 'milk', hyd: 62, salt: 1.6, butter: 8, sugar: 10, yeast: 1.1, inc: [{ n: 'Eggs', p: 8 }], mix: mix({ [strong]: 100 }),
     steps: [bulk('1 h 30'), s('Shape, into a tin', '20 min'), proof('1 h')], bake: [heat(190, 20), bake(180, 32)] },
@@ -98,7 +98,7 @@ window.DOUGH_LIBRARY = [
     steps: [bulk('1 h 30'), s('Overnight in the fridge', '8–12 h'), s('Shape', '20 min'), proof('2 h'), s('Brush with egg', '5 min')], bake: [heat(190, 20), bake(180, 35)] },
   { kind: 'Sweet', name: 'Croissants', ...yeast, n: 10, w: 85, liq: 'milk', hyd: 50, salt: 2, butter: 50, sugar: 10, yeast: 1.2, mix: mix({ [strong]: 100 }),
     steps: [s('Mix with only a tenth of the butter', '15 min'), s('Overnight in the fridge', '10 h'), s('Fold in the rest of the butter, 3 turns, chilling in between', '3 h'), s('Cut and shape', '30 min'), proof('2 h'), s('Brush with egg', '5 min')], bake: [heat(210, 25), bake(200, 18)] },
-  { kind: 'Sweet', name: 'Doughnuts', icon: 'bagel', ...yeast, n: 12, w: 55, liq: 'milk', hyd: 42, salt: 1.5, butter: 10, sugar: 10, yeast: 1.2, inc: [{ n: 'Eggs', p: 15 }], mix: mix({ [strong]: 100 }),
+  { kind: 'Sweet', name: 'Doughnuts', ...yeast, n: 12, w: 55, liq: 'milk', hyd: 42, salt: 1.5, butter: 10, sugar: 10, yeast: 1.2, inc: [{ n: 'Eggs', p: 15 }], mix: mix({ [strong]: 100 }),
     steps: [bulk('1 h 30'), s('Shape', '20 min'), proof('45 min'), s('Fry at 175 °C, 2 min on each side', '25 min')] },
 ];
 }
