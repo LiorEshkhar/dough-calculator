@@ -28,17 +28,21 @@ const ref = (col, id = 'r' + Date.now().toString(36) + Math.random().toString(36
   delete: () => change(col, id, () => undefined),
   onSnapshot: next => { const f = () => next(one(col, id)); subs.push(f); setTimeout(f) },
 });
+// Recipes that are there but cannot be read are kept aside, never overwritten
+let broken = false, volatile = false;
+try { const raw = localStorage.getItem(KEY); if (raw && !read()) { broken = true; localStorage.setItem(KEY + '-broken', raw) } } catch {}
 // First visit: start with the recipes in recipes.js
 if (!read()) {
   const defaults = {};
   window.STARTER_RECIPES.forEach((r, i) => { defaults['start-' + i] = { ...r, at: i + 1 } });
   mem = { defaults };
-  try { localStorage.setItem(KEY, JSON.stringify(mem)) } catch {}
+  try { localStorage.setItem(KEY, JSON.stringify(mem)) } catch { volatile = true }
 }
 addEventListener('storage', e => { if (e.key === KEY) tell() });
 // Ask the browser not to clear the recipes when space runs low
 navigator.storage?.persist?.().catch(() => {});
 window.doughStore = {
+  broken, volatile,
   all: () => (read() || {}).defaults || {},
   apply: (id, v) => change('defaults', id, () => v ?? undefined, true),
   marks, setMarks,

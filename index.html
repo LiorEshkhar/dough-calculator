@@ -3,9 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dough calculator</title>
 <meta name="description" content="A dough calculator for bread, pizza and pancakes: ingredient weights, levain feeding, schedule and baking steps.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dough calculator">
+<meta property="og:title" content="Dough calculator">
+<meta property="og:description" content="Weights, sourdough feeding and a schedule for bread, pizza and more. Free, no account needed.">
+<meta property="og:url" content="https://lioreshkhar.github.io/dough-calculator/">
+<meta property="og:image" content="https://lioreshkhar.github.io/dough-calculator/icons/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A jar of sourdough starter next to the words Dough calculator">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1f4e2">
 <meta name="apple-mobile-web-app-title" content="Dough calculator">
 <meta name="application-name" content="Dough calculator">
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -16,19 +27,19 @@
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 /* Palette: lime cream dde392, dry sage afbe8f, dusty olive 7d8570 and 646f58, dark khaki 504b3a */
-:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#191c1a);--surf:light-dark(#fafbf2,#252a26);--ink:light-dark(#37342a,#e8e8df);--soft:light-dark(#5b6450,#b0b3a8);--line:light-dark(#7d857065,#414841);--acc:light-dark(#646f58,#c9d5a8);--panel:light-dark(#c9d5a8,#58614e);--pline:light-dark(#646f5870,#4a544a);--psoft:light-dark(#474e3c,#b0b3a8);--pnum:light-dark(#37342a,#e8e8df);--btn:light-dark(#504b3a,#58614e);--bti:light-dark(#fff,#e8e8df);--knob:light-dark(#fff,#e8e8df)}
+:root{color-scheme:light dark;--bg:light-dark(#f1f4e2,#191c1a);--surf:light-dark(#fafbf2,#252a26);--ink:light-dark(#37342a,#e8e8df);--soft:light-dark(#5b6450,#b0b3a8);--line:light-dark(#7d857065,#414841);--acc:light-dark(#646f58,#c9d5a8);--panel:light-dark(#c9d5a8,#58614e);--pline:light-dark(#646f5870,#4a544a);--psoft:light-dark(#474e3c,#dfe1d6);--pnum:light-dark(#37342a,#e8e8df);--btn:light-dark(#504b3a,#58614e);--bti:light-dark(#fff,#e8e8df);--knob:light-dark(#fff,#e8e8df)}
 :root[data-pick=light]{color-scheme:light}:root[data-pick=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
 html{overscroll-behavior-x:none}#p-calc{touch-action:pan-y pinch-zoom;min-height:calc(100dvh - 40px)}#page{display:flow-root}
-h1,h2,p{margin:0}h2{font-size:17px;font-weight:600}[hidden]{display:none!important}
+h1,h2,p{margin:0}h1:focus{outline:0}h2{font-size:17px;font-weight:600}[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;margin:0}
 html{-webkit-tap-highlight-color:transparent}::selection{background:light-dark(#646f58,#c9d5a8);color:light-dark(#fff,#191c1a)}button{cursor:pointer;padding:0 14px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>try{const t=localStorage.getItem('dough-theme');if(t==='light'||t==='dark')document.documentElement.dataset.pick=t;if(localStorage.getItem('dough-font')==='serif')document.documentElement.dataset.font='serif'}catch{}</script></head><body><main>
 <style>
-.view{background:var(--surf);display:grid;grid-template-columns:repeat(var(--c,4),1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:4px 0 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}.view button{border-radius:9px;color:var(--soft);position:relative}
+.view{background:var(--surf);display:grid;grid-template-columns:repeat(var(--c,4),1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.view[style*="--c: 5"],.view[style*="--c:5"]{--fs:14px}.view[style*="--c: 5"] button,.view[style*="--c:5"] button,.view[style*="--c: 5"] .pill>span,.view[style*="--c:5"] .pill>span{font-size:14px}@media(max-width:350px){.view[style*="--c: 5"] button,.view[style*="--c:5"] button,.view[style*="--c: 5"] .pill>span,.view[style*="--c:5"] .pill>span{font-size:12.5px}}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:4px 0 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);border-bottom:1px solid transparent;transition:transform .32s var(--ease),border-color .3s}.topbar.away:not(:focus-within){transform:translateY(-105%)}.topbar.float{border-color:var(--line)}.view button{border-radius:9px;color:var(--soft);position:relative}
 
 @media(max-width:679px){html{scroll-padding-bottom:90px}}
 /* Motion: short, quiet, and off under reduced motion (rule at the top) */
@@ -65,7 +76,7 @@ details::details-content{block-size:0;overflow:clip;transition:block-size .36s v
 #rev{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:24px 20px 0;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006;overscroll-behavior:contain}#rev::backdrop{background:#0008}#rev[open]{animation:ask .24s var(--ease)}#rev h2{font-size:21px;font-weight:650;outline:0}#rev>p{margin:6px 0 10px;color:var(--soft)}
 .rv{display:grid;grid-template-columns:minmax(0,1fr) 92px 18px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.rv>input:not([type=text]){width:100%;text-align:right;font-weight:600;font-size:18px;padding:0 6px;font-variant-numeric:tabular-nums}.rv>input[type=text]{width:100%;padding:0}.rv>input::placeholder{color:var(--soft);opacity:.75;font-weight:400}.rv>select{justify-self:start;max-width:100%;padding-left:0;text-align:left}.rv.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.rv.wide>input{text-align:right}.rv.wide>select{justify-self:end}
 .rvadd{padding:0 14px 0 0;color:var(--soft);font-size:15px}.rvadd::before{content:"+ "}
-#revres{margin-top:18px;padding:12px 16px;background:var(--panel);border-radius:16px}#revres:empty{display:none}#revres div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--pline)}#revres div:last-of-type{border:0}#revres b{font-size:21px;font-weight:600;color:var(--pnum);white-space:nowrap;font-variant-numeric:tabular-nums}#revres p{margin:4px 0;font-size:15px;color:light-dark(var(--psoft),#d5d8cb)}
+#revres{margin-top:18px;padding:12px 16px;background:var(--panel);border-radius:16px}#revres:empty{display:none}#revres div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--pline)}#revres div:last-of-type{border:0}#revres b{font-size:21px;font-weight:600;color:var(--pnum);white-space:nowrap;font-variant-numeric:tabular-nums}#revres p{margin:4px 0;font-size:15px;color:var(--psoft)}
 #rev .two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:sticky;bottom:0;margin:0 -20px;padding:16px 20px;background:var(--surf)}#rev .two button{border:1px solid var(--line);padding:0 8px}#revyes{background:var(--btn);color:var(--bti);font-weight:600}
 #ask{width:min(360px,calc(100vw - 36px));margin:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006}#ask::backdrop{background:#0008}#ask[open]{animation:ask .24s var(--ease)}#ask[open]::backdrop{animation:askb .24s}@keyframes ask{from{opacity:0;transform:translateY(12px)}}@keyframes askb{from{opacity:0}}
 #ask h2{font-size:21px;font-weight:650;overflow-wrap:anywhere}#ask p{margin:8px 0 22px;color:var(--soft)}#ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ask button{border:1px solid var(--line)}#askyes{background:light-dark(#a33b2a,#a84a3a);color:#fff;font-weight:600;border-color:transparent!important}
@@ -90,8 +101,8 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 #hi{display:block;width:100%;min-height:0;padding:0;margin:14px 0 34px;text-align:left;font:inherit;letter-spacing:inherit}#hi:active{transform:none}#hi span{display:block;margin-top:8px;font-size:19px;font-weight:400;line-height:1.4;letter-spacing:0;color:var(--soft)}#hi.fresh>*{animation:up .45s var(--ease) backwards}#hi.fresh span{animation-delay:.08s}@keyframes up{from{opacity:0;transform:translateY(8px)}}
 #card{background:var(--panel);border-radius:20px;margin-bottom:34px}#go{display:block;width:100%;padding:18px 20px 20px;border-radius:20px;text-align:left}#go:active{transform:none}#go small{font-size:15px;color:var(--psoft)}#go strong{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 14px;font-size:23px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
 #go dl{display:flex;justify-content:space-between;gap:16px;margin:0;font-size:15px}#go dt{color:var(--psoft)}#go dd{margin:0;font-size:17px;font-weight:600;overflow-wrap:anywhere}#go p{color:var(--psoft)}
-#end{display:flex;gap:8px;padding:0 20px 20px}#end button{flex:1;padding:0;font-size:16px;font-weight:600;background:light-dark(#fafbf280,#ffffff14)}
-#end2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#end2 button{padding:0;font-weight:600;background:light-dark(#fafbf280,#ffffff14)}
+#end{display:flex;gap:8px;padding:0 20px 20px}#end button{flex:1;padding:0;font-size:16px;font-weight:600;background:light-dark(#fafbf280,#ffffff14);color:light-dark(var(--ink),#f7f7f1)}
+#end2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#end2 button{padding:0;font-weight:600;background:light-dark(#fafbf280,#ffffff14);color:light-dark(var(--ink),#f7f7f1)}
 .list{list-style:none;margin:4px 0 0;padding:0}.list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 0;text-align:left;border-radius:0;border-bottom:1px solid var(--line)}.list button:active{transform:none}.list b{display:block;font-size:19px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}.list small{font-size:15px;color:var(--soft)}.list button>small{flex:none}
 #mine li{display:flex;align-items:center;border-bottom:1px solid var(--line)}#mine li button,#hits li button{border:0}#mine li,#hits li{gap:14px}#bases{margin-top:22px}#bases>:not(:first-child):is(h2){margin-top:28px}#hits li{display:flex;align-items:center;border-bottom:1px solid var(--line)}#mine li>button:first-child,#hits li>button:first-child{flex:1;width:auto}#hits li>.plus1{flex:none;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;background:var(--panel)}#hits li>.plus1:disabled{background:none;opacity:1;color:var(--soft)}#mine li>.dots{flex:none;width:44px;height:48px;padding:0;display:grid;align-items:center;justify-content:end;color:var(--soft)}.dots svg{fill:currentColor;stroke:none}
 #menu{width:min(360px,calc(100vw - 36px));margin:auto;padding:22px 20px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006}#menu::backdrop{background:#0008}#menu[open]{animation:ask .24s var(--ease)}#menu h2{margin-bottom:8px;font-size:21px;font-weight:650;outline:0;overflow-wrap:anywhere}#menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0;text-align:left;border-top:1px solid var(--line);border-radius:0}#menu .ic{color:var(--soft)}#menu .bad,#menu .bad .ic{color:light-dark(#a33b2a,#e08b7a)}
@@ -125,17 +136,19 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 <div id="acct" hidden><div id="accin"><p>Sign in to have the same recipes on all your devices. The ones on this device are added to your account.</p><button id="accgo" class="main">Sign in with Google</button><p class="fine">Your name, profile picture, email address and recipes are then stored with Firebase, a service by Google. Other people using the app cannot see them. Without an account, everything stays on this device.</p></div>
 <div id="accon" hidden><span class="ava" id="accava" aria-hidden="true"></span><p><b id="accname"></b><span id="accmail"></span><span id="accstate" role="status"></span></p></div><p id="accmsg" role="status"></p></div>
 <h2>App</h2><div class="row" style="padding:7px 0">Theme<div class="three" role="group" aria-label="Theme"><button data-tp="">System</button><button data-tp="light">Light</button><button data-tp="dark">Dark</button></div></div>
+<div class="row" style="padding:7px 0">Language<div class="three" id="langs" role="group" aria-label="Language"><button data-lg="">System</button><button data-lg="en" lang="en">English</button><button data-lg="de" lang="de">Deutsch</button></div></div>
 <div class="row" style="padding:7px 0">Font<div class="three" id="fonts" role="group" aria-label="Font"><button data-font="sans" style="font-family:var(--sans)">Sans serif</button><button data-font="serif" style="font-family:var(--serif)">Serif</button></div></div>
 <div class="row" style="padding:7px 0">Icons<div class="three pics" id="packs" role="group" aria-label="Icon style"><button data-ip="soft" aria-label="Soft shapes"></button><button data-ip="line" aria-label="Lines"></button><button data-ip="tile" aria-label="Lines on a tile"></button></div></div>
 <div class="row"><label for="plain">Flour for new recipes</label><select id="plain"></select></div>
 <div class="row">Night hours<span id="nights"><input type="time" id="nightA" aria-label="Night begins"><span>–</span><input type="time" id="nightB" aria-label="Night ends"></span></div>
+<button class="row sw" id="awaysw" role="switch" aria-checked="false"><span>Away on weekdays<small class="under">Keeps these hours free as well</small></span><i></i></button><div class="row" id="awayrow" hidden>Away<span id="aways"><input type="time" id="awayA" aria-label="Leaving home"><span>–</span><input type="time" id="awayB" aria-label="Back home"></span></div>
 <div class="row" style="padding:7px 0"><span>Planning<small id="styleis" class="under"></small></span><div class="three" id="styles" role="group" aria-label="Planning"><button data-style="free">Flexible</button><button data-style="routine">Routine</button></div></div>
 <button class="row sw" id="round2" role="switch" aria-checked="false">Round amounts<i></i></button><button class="row" id="install" hidden>Install app</button>
 <h2>Recipes</h2><button class="row" id="backup">Back up</button><button class="row" id="restore">Add from backup</button><input type="file" id="file" accept=".json,application/json" hidden>
 <div id="accend" hidden><h2>Your account</h2><button class="row" id="accout">Sign out</button><button class="row" id="accdel">Delete account</button><div id="accwipe" hidden><p>This deletes your account and the recipes stored online. Recipes on your devices stay there. Google asks you to confirm.</p><button id="accyes">Delete account and online recipes</button></div></div>
 <div id="ver"><span></span><button id="fresher" hidden>Load it now</button></div></section>
-<section id="p-calc" class="deep" hidden><div class="hbar"><button data-back aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="icon" aria-label="Change the icon"></button><input id="name" enterkeyhint="done" aria-label="Name of this recipe" maxlength="50" autocomplete="off" spellcheck="false"><h1 id="freet" hidden></h1></div>
-<div class="topbar" id="topbar"><div class="view" role="group" aria-label="View"><span class="pill" id="pill" aria-hidden="true"><span><i>Levain</i><i>Recipe</i><i>Schedule</i><i>Baking</i></span></span><button data-v="levain">Levain</button><button data-v="recipe">Recipe</button><button data-v="schedule">Schedule</button><button data-v="baking">Baking</button></div></div>
+<section id="p-calc" class="deep" hidden><div class="hbar"><button data-back aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="icon" aria-label="Change the icon"></button><input id="name" enterkeyhint="done" aria-label="Name of this recipe" maxlength="50" autocomplete="off" spellcheck="false"><h1 id="freet" class="sr"></h1></div>
+<div class="topbar" id="topbar"><div class="view" role="group" aria-label="View"><span class="pill" id="pill" aria-hidden="true"><span><i>About</i><i>Levain</i><i>Recipe</i><i>Schedule</i><i>Baking</i></span></span><button data-v="about">About</button><button data-v="levain">Levain</button><button data-v="recipe">Recipe</button><button data-v="schedule">Schedule</button><button data-v="baking">Baking</button></div></div>
 <div id="page"><div id="act" hidden><button id="save">Save changes</button><button id="undo">Undo changes</button><button id="fresh" hidden>Reset</button></div><div id="shared" hidden><span id="from"></span><button id="keep">Add to my recipes</button></div>
 
 <style>
@@ -152,10 +165,21 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 .rw{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-radius:6px}.rw span{flex:1;overflow-wrap:anywhere}.rw span,.rw b{transition:opacity .3s}.rw[aria-pressed=true] span,.rw[aria-pressed=true] b{opacity:.42}
 .ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid light-dark(var(--pline),var(--psoft));display:grid;place-items:center;transition:background-color .25s,border-color .25s}.ck svg{width:12px;height:12px;stroke:var(--panel);stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s var(--ease)}[aria-pressed=true] .ck{background:var(--psoft);border-color:var(--psoft)}[aria-pressed=true] .ck svg{stroke-dashoffset:0}
 .rw b[data-e]{cursor:text;align-self:stretch;display:flex;align-items:center;padding-left:14px;white-space:pre;}.amt li.r{position:relative}.edit{position:absolute;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:flex-end;gap:.25em;background:var(--panel);font-size:28px;font-weight:600;color:var(--pnum);letter-spacing:-.01em}.edit input{width:4.6em;min-height:46px;padding:0 6px;font:inherit;color:inherit;text-align:right;letter-spacing:inherit;font-variant-numeric:tabular-nums;border-radius:10px}
-.amt .in{animation:arrive .42s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(-8px)}}#round{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;margin:-8px 0 4px;color:light-dark(var(--psoft),#d5d8cb)}#round i{position:relative;width:44px;height:26px;border-radius:13px;border:1.5px solid var(--psoft);transition:background-color .25s,border-color .25s}#round i::after{content:"";position:absolute;left:3.5px;top:3.5px;width:16px;height:16px;border-radius:50%;background:var(--psoft);transition:transform .3s var(--ease),background-color .25s}#round[aria-checked=true]{color:var(--ink)}#round[aria-checked=true] i{background:var(--acc);border-color:var(--acc)}#round[aria-checked=true] i::after{transform:translateX(18px);background:light-dark(#fff,#191c1a)}
-.rw .t{display:block;opacity:1!important}.rw small{display:block;font-size:14px;line-height:1.3;color:light-dark(var(--psoft),#d5d8cb)}.rw small:empty{display:none}.untick{color:var(--psoft);padding:0;text-decoration:underline;text-underline-offset:3px}
+.amt .in{animation:arrive .42s var(--ease)}@keyframes arrive{from{opacity:0;transform:translateY(-8px)}}#round{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;margin:-8px 0 4px;color:var(--psoft)}#round i{position:relative;width:44px;height:26px;border-radius:13px;border:1.5px solid var(--psoft);transition:background-color .25s,border-color .25s}#round i::after{content:"";position:absolute;left:3.5px;top:3.5px;width:16px;height:16px;border-radius:50%;background:var(--psoft);transition:transform .3s var(--ease),background-color .25s}#round[aria-checked=true]{color:var(--ink)}#round[aria-checked=true] i{background:var(--acc);border-color:var(--acc)}#round[aria-checked=true] i::after{transform:translateX(18px);background:light-dark(#fff,#191c1a)}
+.rw .t{display:block;opacity:1!important}.rw small{display:block;font-size:14px;line-height:1.3;color:var(--psoft)}.rw small:empty{display:none}.untick{color:var(--psoft);padding:0;text-decoration:underline;text-underline-offset:3px}
 #oven li span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}#oven li b{flex:none}#share{margin-top:10px}.cp{border:1px solid light-dark(var(--ink),var(--soft));margin-top:18px;width:100%}
 </style>
+<style>
+#v-about{max-width:620px;margin-top:18px}#shot{position:relative;border-radius:20px;overflow:hidden;background:var(--panel);aspect-ratio:3/2;display:grid;place-items:center}#shot.no{aspect-ratio:auto;padding:22px 0;min-height:150px}#shot img{width:100%;height:100%;object-fit:cover;display:block}#shot .ico{width:104px;height:104px;padding:0;background:none;color:light-dark(#474e3c,#e8e8df)}
+#shotbar{display:flex;gap:22px;min-height:44px}#shotbar button,#howhead button{padding:0;font-size:15px;font-weight:600;color:var(--acc)}
+#v-about textarea{display:block;width:100%;padding:0;border-radius:0;resize:none;field-sizing:content;overflow:hidden;line-height:1.5}#note{margin-top:14px;font-size:18px;min-height:32px}#v-about textarea::placeholder{color:var(--soft);opacity:1}#v-about textarea:focus{outline:0;box-shadow:0 1.5px 0 var(--acc)}#howin{min-height:160px;margin-top:6px;font-size:16px;line-height:1.6!important}
+#facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:18px 0 0;padding:14px 0;border-block:1px solid var(--line)}#facts dt{font-size:14px;color:var(--soft)}#facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#howhead{display:flex;justify-content:space-between;align-items:center;margin-top:22px;min-height:44px}#howlist{list-style:none;counter-reset:n;margin:0;padding:0}#howlist li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 0;line-height:1.5;overflow-wrap:anywhere}#howlist li::before{content:counter(n);font-weight:650;color:var(--acc);font-variant-numeric:tabular-nums}
+.ico.photo{padding:0!important;border-radius:12px;overflow:hidden;background:var(--panel)}.ico.photo img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+<div id="v-about"><div id="shot"></div><div id="shotbar"><button id="shotadd">Add a picture</button><button id="shotoff" hidden>Remove picture</button><input type="file" id="shotfile" accept="image/*" hidden></div>
+<textarea id="note" rows="1" maxlength="600" aria-label="Description" placeholder="Add a description"></textarea><dl id="facts"></dl>
+<div id="howhead"><h2>Instructions</h2><button id="howedit">Edit</button></div><ol id="howlist" data-own></ol><div id="howbox" hidden><textarea id="howin" rows="6" maxlength="3000" aria-label="Instructions, one step per line" placeholder="One step per line"></textarea></div></div>
 <div class="grid" id="v-recipe">
 <section>
  <div class="seg" role="group" aria-label="Start from"><button id="by-pieces">By piece weight</button><button id="by-flour">By flour</button></div>
@@ -169,12 +193,12 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.pick select{width:100%;font-weight:600;text-align:right;text-align-last:right}button:disabled{opacity:.35;cursor:default}option{color:#2e1d15;background:#fff}
 details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc);transition:transform .36s var(--ease)}details[open] summary::after{transform:rotate(135deg)}details>:last-child{border:0}
 .ratio{display:flex;align-items:end;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.ratio>span,.ratio label{flex:1;text-align:center}.ratio button{flex:0 0 44px;padding:0;font-size:24px;line-height:1;color:var(--acc);border:1px solid var(--line)}.ratio i{display:block;font-style:normal;color:var(--soft)}.ratio b,.ratio input{display:block;width:100%;font-size:26px;font-weight:600;text-align:center;line-height:44px;padding:0}.ratio em{font-style:normal;font-size:24px;line-height:44px;color:var(--soft)}
-#match{margin:-6px 0 14px}@media(min-width:680px){#prebx{grid-column:1}}#prewhen{margin-top:4px;color:light-dark(var(--psoft),#d5d8cb)}#preout{margin-top:10px!important}.ans{font-size:26px;font-weight:650;line-height:1.2}#feedout{list-style:none;margin:12px 0 0;padding:0}
+#match{margin:-6px 0 14px}@media(min-width:680px){#prebx{grid-column:1}}#prewhen{margin-top:4px;color:var(--psoft)}#preout{margin-top:10px!important}.ans{font-size:26px;font-weight:650;line-height:1.2}#feedout{list-style:none;margin:12px 0 0;padding:0}
 .tip{font-size:15px;padding:8px 0 14px}.tip button{min-height:32px;padding:0 4px;text-decoration:underline}
 .stp{border-bottom:1px solid var(--line);padding:6px 0}.stp>div{display:flex;align-items:center;gap:8px}.stp input{padding:0}.stp button{padding:0;flex:0 0 40px;color:var(--soft)}.stp .nm{flex:1;font-weight:600}.stp select{flex:1;font-weight:600;padding:0}
 .stp .sub{color:var(--soft);gap:18px;flex-wrap:wrap}.sub label{display:inline-flex;align-items:center;gap:8px}.sub input{min-height:38px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);border-radius:0;text-align:center;width:48px}.sub input[data-st]{width:84px}.sub input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--acc);border:0}
 .adds{display:flex;gap:22px;flex-wrap:wrap}.adds button{padding:0;color:var(--soft)}.mode{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:8px}.mode .seg{margin:0}
-.own{display:flex;gap:8px;padding:8px 0}.own input{flex:1;border-bottom:1px solid var(--line);border-radius:0}.own button{border:1px solid var(--line)}.f.ask{grid-template-columns:minmax(0,1fr) 116px 18px;column-gap:4px;padding:10px 0}.f.ask input{border:1.5px solid var(--soft);border-radius:10px;padding:0 10px}.f.ask input::placeholder{color:var(--soft);font-weight:400;font-size:15px;opacity:1}.fl{field-sizing:content;width:auto;max-width:100%;min-height:36px;margin-left:-4px;padding:0;text-overflow:ellipsis}.f .rm{flex:none}#mix .f>div{display:flex;align-items:center}#plainnote{padding:8px 0 14px;color:var(--soft);font-size:15px}#mixnote{padding:10px 0 14px;color:var(--soft);font-size:15px}
+.was::placeholder{color:var(--soft);opacity:.55}.own{display:flex;gap:8px;padding:8px 0}.own input{flex:1;border-bottom:1px solid var(--line);border-radius:0}.own button{border:1px solid var(--line)}.f.ask{grid-template-columns:minmax(0,1fr) 116px 18px;column-gap:4px;padding:10px 0}.f.ask input{border:1.5px solid var(--soft);border-radius:10px;padding:0 10px}.f.ask input::placeholder{color:var(--soft);font-weight:400;font-size:15px;opacity:1}.fl{field-sizing:content;width:auto;max-width:100%;min-height:36px;margin-left:-4px;padding:0;text-overflow:ellipsis}.f .rm{flex:none}#mix .f>div{display:flex;align-items:center}#plainnote{padding:8px 0 14px;color:var(--soft);font-size:15px}#mixnote{padding:10px 0 14px;color:var(--soft);font-size:15px}
 .f .rm{min-height:36px;padding:0 10px;margin-left:4px;color:var(--soft)}.f label{overflow-wrap:anywhere}
 summary b{margin-left:auto;margin-right:14px;font-weight:600}
 .un{display:inline-flex;align-items:center;margin-left:8px}.un button{min-height:36px;min-width:36px;padding:0;color:var(--soft)}.un button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}.un span{margin-left:8px;color:var(--soft)}
@@ -189,7 +213,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
  <details><summary>Additional leavening<b id="sum-add"></b></summary><div class="pick"><label for="leaven2">Type</label><select id="leaven2"><option value="instant">Instant yeast</option><option value="active">Active dry yeast</option><option value="fresh">Fresh yeast</option><option value="powder">Baking powder</option><option value="soda">Baking soda</option></select></div><div id="add2"></div></details>
  <details><summary>Enrichments<b id="sum-enr"></b></summary><div class="pick"><label for="liq">Liquid</label><select id="liq"><option value="water">Water</option><option value="milk">Milk</option></select></div><div id="enr"></div></details>
  <details><summary>Inclusions<b id="sum-inc"></b></summary><div id="inc"></div>
-  <form id="incadd" class="own"><input type="text" id="incname" aria-label="New inclusion for this recipe" placeholder="Add another, for this recipe" maxlength="40" autocomplete="off"><button>Add</button></form></details>
+  <form id="incadd" class="own"><input type="text" id="incname" enterkeyhint="done" aria-label="New inclusion for this recipe" placeholder="Add another, for this recipe" maxlength="40" autocomplete="off"><button>Add</button></form></details>
  <details><summary>Extra weight<b id="sum-more"></b></summary><div id="more"></div></details>
 </section>
 <section class="res" aria-label="Ingredients"><button id="round" role="switch" aria-checked="false"><span>Round amounts</span><i></i></button><ul id="out" class="amt"></ul><button class="untick" data-clear="o" hidden>Untick all</button><div id="end2" hidden><button data-end="done">Finished</button><button data-end="again">Start over</button></div><button id="take" hidden>Save as a recipe</button><button id="copy" class="cp">Copy recipe</button><button id="share" class="cp">Share recipe</button></section></div>
@@ -200,7 +224,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 .adj{grid-column:2/4;display:flex;gap:8px;margin-top:6px}.adj button{width:44px;min-height:36px;padding:0;font-size:20px;line-height:1;border:1px solid var(--pline)}
 .opts{display:grid;gap:8px;margin-top:14px}.opt{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:0 10px;padding:11px 12px 11px 16px;border-radius:14px;text-align:left;line-height:1.35;background:light-dark(#dfe7c8,#697360);color:light-dark(var(--ink),#f7f7f1)}.res .opt b{font-size:16px;font-weight:600;white-space:normal;text-align:left}.opt span{font-size:15px;grid-column:1}.opt svg{width:20px;height:20px;grid-area:1/2/3/3;opacity:.6}.why{margin-top:14px}.why p{color:var(--psoft)}.why .opts{margin-top:8px}
 .with{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:4px;border-top:1px solid var(--pline);font-size:15px}.with button{flex:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}.more2{width:100%;padding:0;margin-top:6px;font-size:15px;color:var(--psoft)}
-#styles{flex:none}.under{display:block;font-size:14px;line-height:1.35;color:var(--soft)}#nights{display:flex;align-items:center;gap:4px}#nights input{width:auto;font-weight:600;padding:0;text-align:center}#nights input::-webkit-calendar-picker-indicator{display:none}#nights span{color:var(--soft)}
+#styles{flex:none}.under{display:block;font-size:14px;line-height:1.35;color:var(--soft)}#nights,#aways{display:flex;align-items:center;gap:4px}#nights input,#aways input{width:auto;font-weight:600;padding:0;text-align:center}#nights input::-webkit-calendar-picker-indicator,#aways input::-webkit-calendar-picker-indicator{display:none}#nights span,#aways span{color:var(--soft)}
 .sub select{min-height:38px;color:var(--ink);font-weight:600;flex:none}.sub input[readonly]{border-color:transparent;color:var(--acc)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.tri label{color:var(--soft);display:flex;flex-direction:column;justify-content:space-between}.gr{position:relative;display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.gr input{font-variant-numeric:tabular-nums}.gr i{position:absolute;left:calc(var(--n,2)*1ch + .28em);top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft);pointer-events:none}.tri input{width:100%;font-size:24px;font-weight:600;padding:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink)}
 .big{font-size:21px;font-weight:650;display:flex;justify-content:space-between;margin-bottom:8px}.big b{font-size:16px;font-weight:600;color:var(--soft)}.res .line li{display:grid;grid-template-columns:92px minmax(0,1fr) auto}.res .line b{font-size:19px}.res .line small{font-size:15px;color:var(--psoft)}.line span{overflow-wrap:anywhere}
@@ -217,7 +241,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <section class="res" id="levres" aria-label="Feeding"><div class="peak"><div><p class="ans" id="ans" aria-live="polite"></p><p class="soft" id="ans2"></p></div><button id="jar" aria-label="Poke the starter"><svg viewBox="0 0 80 100" aria-hidden="true"></svg></button></div><ul id="feedout" class="amt"></ul><button class="untick" data-clear="f" hidden>Untick all</button><p class="warn" id="fwarn"></p></section></div>
 <div class="grid" id="v-schedule">
 <section><div id="startbox"><div class="seg" role="group" aria-label="Plan from"><button data-p="start">Start at</button><button data-p="end">Ready at</button></div><div class="when"><select id="day" aria-label="Day"></select><input type="time" id="start" step="900"></div><div class="row" id="incrow">Include<div class="chips" role="group" aria-label="Include in the plan"><button id="inclead" data-inc2="lead"></button><button id="incbake" data-inc2="bake">Baking</button></div></div><button class="row sw" id="nightsw" role="switch" aria-checked="true"><span>Keep the night free<small></small></span><i></i></button><div id="tbox"><div id="tplan"></div></div></div></section>
-<section class="res" aria-label="Dough schedule"><div id="line" aria-live="polite"></div><div id="plan2"><button id="copy2" class="cp">Copy schedule</button></div><button id="unplan" class="more2" hidden>Clear this plan</button></section>
+<section class="res" aria-label="Dough schedule"><div id="line"></div><div id="plan2"><button id="copy2" class="cp">Copy schedule</button></div><button id="unplan" class="more2" hidden>Clear this plan</button></section>
 <section>
  <div class="mode" id="tmoderow"><div class="seg" role="group" aria-label="Step times"><button data-w="temp">From temperature</button><button data-w="own">My times</button></div></div>
  <p class="soft tip" id="tnote"></p>
@@ -229,11 +253,18 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <section><h2 class="big">Oven steps</h2><div id="bake"></div><div class="adds"><button id="addpre">+ Add preheat</button><button id="addbake">+ Add baking step</button></div></section>
 </div>
 <div id="recend"><button id="twin">Make a copy</button><button id="del">Delete recipe</button></div></div></section></main>
-<nav id="nav" aria-label="Main" hidden><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Home</button><button data-go="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>Search</button><button class="plus" data-go="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>New recipe</button><button data-go="calc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7.500h7M8.700 12h.01M12 12h.01M15.300 12h.01M8.700 16.500h.01M12 16.500h.01M15.300 16.500h.01"/></svg>Calculator</button><button data-go="mine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg>My recipes</button></nav><p id="toast" role="status"></p>
+<nav id="nav" aria-label="Main" hidden><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Home</button><button data-go="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>Search</button><button class="plus" data-go="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg><span data-de="Neu">New recipe</span></button><button data-go="calc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7.500h7M8.700 12h.01M12 12h.01M15.300 12h.01M8.700 16.500h.01M12 16.500h.01M15.300 16.500h.01"/></svg>Calculator</button><button data-go="mine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><span data-de="Rezepte">My recipes</span></button></nav><p id="toast" role="status"></p>
 <button id="bar" tabindex="-1"><span class="sr">Go to the result</span><div id="barin"></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><button id="up" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.500l6-6 6 6"/></svg>Back to top</button><dialog id="rev" aria-labelledby="revt"><h2 id="revt" tabindex="-1" autofocus>From amounts</h2><p>Enter the weights of a recipe to get its percentages.</p><div id="revin"></div><div id="revres" role="status"></div><div class="two"><button id="revno">Close</button><button id="revyes">Add as recipe</button></div></dialog><dialog id="menu" aria-labelledby="menut"><h2 id="menut" tabindex="-1" autofocus></h2><button data-do="copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg>Make a copy</button><button class="bad" data-do="del"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Delete</button><button data-do="">Cancel</button></dialog><dialog id="pick" aria-labelledby="pickt"><h2 id="pickt" tabindex="-1" autofocus>Icon</h2><div id="pickgrid"></div><div class="two2"><button data-pick="">Automatic</button><button id="pickno">Close</button></div></dialog><dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd">This removes the recipe with its ingredients, schedule and baking steps.</p><div><button id="askno" autofocus>Cancel</button><button id="askyes">Delete</button></div></dialog><p id="say" class="sr" role="status"></p>
 
+<script>
+// If the app cannot start, say so instead of showing an empty page
+{let told=false;const tell=()=>{if(told||window.doughReady)return;told=true;const p=document.createElement('p');p.style.cssText='max-width:34em;margin:30vh auto;padding:0 24px;font-size:17px';p.append('The app did not load completely. Check your connection, then ');const b=document.createElement('button');b.textContent='load it again';b.style.cssText='padding:0;min-height:0;font-weight:650;text-decoration:underline';b.onclick=()=>location.reload();p.append(b,'. Your recipes are safe.');document.querySelector('main').prepend(p)};addEventListener('load',()=>setTimeout(tell,2500))}
+</script><noscript><p style="max-width:34em;margin:30vh auto;padding:0 24px">The dough calculator needs JavaScript. Please switch it on for this page.</p></noscript>
+<script src="de.js"></script>
+<script src="language.js"></script>
 <script src="recipes.js"></script>
 <script src="library.js"></script>
+<script src="texts.js"></script>
 <script src="icons.js"></script>
 <script src="store.js"></script>
 <script src="firebase-config.js"></script>
@@ -241,9 +272,9 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.6.0';
+const VERSION='0.9.1';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ICONS=window.DOUGH_ICONS||[];
+const ICONS=window.DOUGH_ICONS||[],{tr,word,plain,other:inOther,locale:LOC}=window.doughLang;
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
 // Baking powder and soda work without time: no starter, preferment or rise to estimate
 // A dough on baker's yeast can start with a preferment mixed the day before; its name, or nothing
@@ -271,8 +302,8 @@ const FLOURS=[['Wheat',['Strong bread flour','Very strong bread flour','All-purp
  PLAIN='Strong bread flour',WHITE='White flour',KNOWN=FLOURS.flatMap(x=>x[1]);
 const INC=['Olives','Dried tomatoes','Seeds','Walnuts','Raisins','Dates','Chocolate','Eggs'];
 const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000],bowl:[0,20000]};[...F,...M,...E,...L,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
-const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
-const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,dtemp:24,start:'09:00',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
+const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['about','levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
+const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
 // Only recipes are saved as defaults. The levain values, temperatures and start time stay on this device
 const LEV=['have','use','match','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round','bowl','plain'].includes(k));
 const lim=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d;
@@ -282,18 +313,19 @@ const tidyBake=a=>(Array.isArray(a)?a.slice(0,30):[]).filter(x=>x&&['pre','bake'
 // Inclusions are a list of {n: name, p: percent of flour}: the standard ones in use, then the recipe's own
 const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
 function tidy(a,list=INC){const own=[],std={};for(const x of Array.isArray(a)?a.slice(0,60):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;
-  const n=x.n.trim().slice(0,40),p=Math.min(100,Math.max(0,x.p)),k=list.find(i=>same(i,n));if(k)std[k]=p;else if(n&&!own.some(o=>same(o.n,n)))own.push({n,p})}
+  const n=plain(x.n.trim().slice(0,40)),p=Math.min(100,Math.max(0,x.p)),k=list.find(i=>same(i,n));if(k)std[k]=p;else if(n&&!own.some(o=>same(o.n,n)))own.push({n,p})}
  return[...list.filter(k=>std[k]>0).map(n=>({n,p:std[n]})),...own]}
 const mixOf=s=>s.mix.length?s.mix:[{n:s.plain,p:100}],named=v=>({...v,mix:mixOf({plain:S.plain,...v})});
 // Flours keep their order and always come to 100%. What an older recipe left open was white flour
-const flourName=n=>{n=n.trim().slice(0,40);return KNOWN.find(k=>same(k,n)||same(k,n+' flour'))||n};
+const flourName=n=>{n=plain(n.trim().slice(0,40));return KNOWN.find(k=>same(k,n)||same(k,n+' flour'))||n};
 function tidyMix(a){const m=[];let left=100;for(const x of Array.isArray(a)?a.slice(0,30):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;const n=flourName(x.n);if(!n||m.some(y=>same(y.n,n)))continue;const p=Math.min(Math.max(0,x.p),left);left-=p;m.push({n,p})}
  if(!m.some(x=>x.p>0))return base.mix;if(left>.01){const w=m.find(x=>x.n===WHITE);if(w)w.p+=left;else m.push({n:WHITE,p:left})}return m}
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let lost=false;const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));lost=false}catch(e){if(!lost){lost=true;setTimeout(()=>note(noRoom(e)?'This device is out of storage, so ticks and plans are not kept. Free up some space.':NOKEEP,null,'',9000))}}}};
+const noRoom=e=>e?.name==='QuotaExceededError'||e?.code===22,NOKEEP='Your browser does not let this page store anything, as in some private windows. What you enter is gone once you close it.';
 function clean(o,from=base){const s={...from};if(!o)return s;
  for(const k in R)if(Number.isFinite(o[k]))s[k]=Math.min(R[k][1],Math.max(R[k][0],o[k]));
  for(const k in OK)if(OK[k].includes(o[k]))s[k]=o[k];
- if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if(typeof o.icon==='string')s.icon=ICONS.some(i=>i.id===o.icon)?o.icon:'';if('inc'in o)s.inc=tidy(o.inc);if('mix'in o)s.mix=tidyMix(o.mix);if(typeof o.plain==='string')s.plain=flourName(o.plain)||PLAIN;if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);if(s.leaven2===s.leaven)s.lev2=0;if(!s.lev2)s.leaven2=other(s.leaven);
+ if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if(typeof o.icon==='string')s.icon=ICONS.some(i=>i.id===o.icon)?o.icon:'';for(const[k,n]of[['note',600],['how',3000],['src',60]])if(typeof o[k]==='string')s[k]=o[k].slice(0,n);if('pic'in o)s.pic=typeof o.pic==='string'&&o.pic.length<=24000&&/^data:image\/(webp|jpeg);base64,[\w+/=]+$/.test(o.pic)?o.pic:'';if('inc'in o)s.inc=tidy(o.inc);if('mix'in o)s.mix=tidyMix(o.mix);if(typeof o.plain==='string')s.plain=flourName(o.plain)||PLAIN;if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);if(s.leaven2===s.leaven)s.lev2=0;if(!s.lev2)s.leaven2=other(s.leaven);
  // Test versions kept the rounding as a number
  if(typeof o.round==='number')s.round=o.round>0;
  // Recipes saved earlier hold the flour for all pieces together
@@ -407,77 +439,82 @@ const tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short=q.f&&s>S.have+.05,row=(n,g,
 /* Rise times from the recipe. Sourdough uses the levain curve above: bulk ends at about 62% of the
    time the same inoculation would need to peak (20% starter: 5.7 h at 24 °C, 7.5 h at 21 °C, 4.4 h at
    27 °C, in the middle of published charts). Baker's yeast: 2.1 h in all at 25 °C with 1% instant
-   yeast, longer with less. Hydration, salt and sugar are modest corrections. */
-function rises(){const r=calc(S),sour=S.leaven==='starter',adj=2**((70-S.hyd)/60)*(1+.12*(S.salt-2))*(1+.03*Math.max(0,S.sugar+S.honey-5)),k=slow(S.dtemp)*adj;
+   yeast, longer with less. Hydration, salt and sugar are modest corrections; rye ripens in about half the time wheat needs. */
+function rises(){const r=calc(S),sour=S.leaven==='starter',adj=(1-.45*Math.min(1,ryeShare()/100))*2**((70-S.hyd)/60)*(1+.12*(S.salt-2))*(1+.03*Math.max(0,S.sugar+S.honey-5)),k=slow(S.dtemp)*adj;
  // Added yeast works alongside: two yeasts add up, starter and yeast add their speeds
  const y=(sour?0:S.yeast)+(K[S.leaven2].chem?0:S.lev2/K[S.leaven2].f),t=y<.01?0:2.1*k*y**-.7*60,Y=t?{b:t*.65,p:t*.35}:null;if(!sour)return Y;
  const b=.62*k*(LAG+DBL*Math.log2(r.fl/r.pf))*60,p=b*.35;return Y?{b:1/(1/b+1/Y.b),p:1/(1/p+1/Y.p)}:{b,p}}
-const role=x=>x.x>1?'fix':x.r||(cold(x)?'fix':/proof|prove|final rise/i.test(x.n)?'proof':/bulk|rise|rest|ferment/i.test(x.n)?'bulk':'fix');
+const role=x=>x.x>1?'fix':x.r||(cold(x)?'fix':/proof|prove|final rise|stückgare|endgare/i.test(x.n)?'proof':/bulk|rise|rest|ferment|stockgare|gehen|ruhe|gare\b/i.test(x.n)?'bulk':'fix');
 const q15=m=>Math.round(m/15)*15,dur=m=>{const h=Math.floor(m/60),x=m%60;return!h?x+' min':h+' h'+(x?' '+x:'')};
-const cold=x=>/fridge|cold|retard/i.test(x.n);
+const cold=x=>/fridge|cold|retard|kühl(?! bis)|kalte gare/i.test(x.n);
 // Minutes for every step. Folds and other fixed steps before the end of bulk count towards the bulk rise
 function times(){const own=S.steps.map(x=>{const v=mins(x.t);return{m:v?(v[0]+v[1])/2:0,t:x.t}}),R=byTemp()?rises():null;let over=false;
  if(R){const ro=S.steps.map(role),last=ro.lastIndexOf('bulk'),n=ro.filter(x=>x==='bulk').length;let fixed=0;ro.forEach((x,i)=>{if(i<last&&x==='fix')fixed+=own[i].m*S.steps[i].x});
-  over=n>0&&fixed>R.b+7;ro.forEach((x,i)=>{if(x!=='fix'){const m=q15(x==='bulk'?Math.max(0,R.b-fixed)/n:R.p);own[i]={m,t:dur(m),auto:1}}})}
+  over=n>0&&fixed>R.b+7;ro.forEach((x,i)=>{if(x!=='fix'){const m=q15(Math.max(x==='bulk'&&fixed?15:x==='bulk'?30:0,x==='bulk'?(R.b-fixed)/n:R.p));own[i]={m,t:dur(m),auto:1}}})}
  return{own,R,over}}
 /* The plan of a bake: every step with its time, counted forwards from a start or backwards from when it should be ready.
    The levain's wait, the fridge or another step with a range ("6–8 h") are flexible, and are used to keep the night free. */
 const MIN=6e4,slot=()=>Math.round(Date.now()/9e5)*9e5,ofDay=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()},five=t=>Math.round(t/3e5)*3e5,hm=t=>{const d=new Date(five(t));return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const daysTo=t=>Math.round((midnight(five(t))-midnight())/864e5),dayName=t=>{const n=daysTo(t);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':new Date(five(t)).toLocaleDateString('en-GB',Math.abs(n)<7?{weekday:'long'}:{weekday:'short',day:'numeric',month:'short'})},small=s=>/^(Today|Tomorrow|Yesterday)/.test(s)?s[0].toLowerCase()+s.slice(1):s,when=t=>`${dayName(t)}, ${hm(t)}`;
+const daysTo=t=>Math.round((midnight(five(t))-midnight())/864e5),dayName=t=>{const n=daysTo(t);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':new Date(five(t)).toLocaleDateString(LOC,Math.abs(n)<7?{weekday:'long'}:{weekday:'short',day:'numeric',month:'short'})},small=s=>/^(Today|Tomorrow|Yesterday)/.test(s)?s[0].toLowerCase()+s.slice(1):s,when=t=>`${dayName(t)}, ${hm(t)}`;
 let nightly=store.get('dough-night');if(!Array.isArray(nightly)||nightly.length!==2||!nightly.every(x=>/^\d\d:\d\d$/.test(x)))nightly=['23:00','07:00'];
 const mod=x=>{const[h,m]=x.split(':');return+h*60+ +m},isNight=m=>{const[a,b]=nightly.map(mod);m=(m%1440+1440)%1440;return a>b?m>=a||m<b:m>=a&&m<b};
 // What is chosen for this bake is kept with the recipe on this device; a recipe that is not one's own yet uses gu
-let gu={},sooner=false,ways=[];const U=()=>dough.cur?use(dough.cur):gu,PLAN=['start','day','end','lead','dx','fix','off','was','auto','warm','cold','bake'];
+let gu={},ways=[];const U=()=>dough.cur?use(dough.cur):gu,PLAN=['start','day','end','lead','dx','fix','off','was','wasw','auto','way','near','cold','bake'];
 const chosen=u=>!!u.start&&!!u.day&&!u.auto,begun=u=>!!u.auto||baking2(u),timeOf=u=>u.start&&u.day?new Date(u.day).setHours(...u.start.split(':').map(Number)):slot();
 const leads=()=>S.leaven==='starter'||!!ahead(),leadOf=u=>leads()&&(u.lead??store.get('dough-lead')!==false);
 // Without the baking, a plan ends when the dough is ready to bake
 const bakeOf=u=>S.bake.length>0&&(u.bake??store.get('dough-bake')!==false),scoped=(u,f)=>bakeOf(u)||!S.bake.length?f():under({bake:[]},f);
-const doneName=()=>S.bake.length||/cook|fry|bake/i.test(S.steps.at(-1)?.n)?'Ready':chem(S)?'Ready to cook':'Ready to bake';
+const doneName=()=>S.bake.length||/cook|fry|bake|kochen|frittier|backen/i.test(S.steps.at(-1)?.n)?'Ready':chem(S)?'Ready to cook':'Ready to bake';
 // The steps of the recipe in S, with the shortest and longest time each may take
 const WHOLE=()=>mixOf(S).filter(x=>/whole|vollkorn|spelt|dinkel|rye|roggen|emmer|einkorn/i.test(x.n)).reduce((t,x)=>t+x.p,0)>=50;
 function parts(){const T=times().own,items=[];S.steps.forEach((x,i)=>{if(!x.n.trim()&&!x.t.trim()&&!T[i].auto)return;const v=T[i].auto?[T[i].m,T[i].m]:mins(x.t)||[0,0],mid=(v[0]+v[1])/2,r=role(x);
   // Once a sourdough has risen, the fridge only holds it: 4 hours do, and so do two days, or one where whole grain breaks down sooner
   const sour=S.leaven==='starter'&&x.x<2&&cold(x)&&v[1]>=240,ice=!sour&&x.x<2&&cold(x)&&v[1]<1440&&v[1]>=240,one=x.x>1;
-  items.push({n:x.n.trim()||'Step',x:x.x,mid,sour,lo:one?mid:sour?240:v[0],hi:one?mid:sour?WHOLE()?1440:2880:ice?Math.min(1440,v[1]*1.5):v[1],uh:sour?2880:v[1],t:sour?`Anything from 4 to ${WHOLE()?24:48} h`:x.t.trim(),est:!!T[i].auto,rest:x.x<2&&(r==='bulk'||r==='proof'||/^rest\b/i.test(x.n.trim()))})});
+  items.push({n:x.n.trim()||'Step',x:x.x,mid,sour,lo:one?mid:sour?240:v[0],hi:one?mid:sour?WHOLE()?1440:2880:ice?Math.min(1440,v[1]*1.5):v[1],uh:sour?2880:v[1],t:sour?`Anything from 4 to ${WHOLE()?24:48} h`:x.t.trim(),est:!!T[i].auto,rest:x.x<2&&!cold(x)&&(r==='bulk'||r==='proof'||/^(rest|ruhe)/i.test(x.n.trim()))})});
  const i=S.bake.findIndex(x=>x.k!=='pre'),pre=i<0?S.bake:S.bake.slice(0,i),bake=[];for(const x of i<0?[]:S.bake.slice(i)){const l=bake.at(-1),n=bn(x);if(l&&l.n===n){l.m+=x.m;if(l.c.at(-1)!==x.c)l.c.push(x.c)}else bake.push({n,m:x.m,c:[x.c]})}
  const heat=pre.reduce((t,x)=>t+x.m,0),can=items.map((x,i)=>i).filter(i=>items[i].hi>items[i].lo&&items[i].lo>=heat),w=can.find(i=>items[i].sour)??can.sort((a,b)=>items[b].hi-items[b].lo-items[a].hi+items[a].lo)[0]??-1;
- return{items,pre,bake,w,r:items.findLastIndex(x=>x.rest&&x.est&&x.lo>=90),mix:chem(S)?'Mix':'Mix the dough',done:doneName()}}
+ return{items,pre,bake,w,r:(i=>i>=0?i:items.reduce((b,x,i)=>x.rest&&x.lo>=60&&x.lo===x.hi&&(b<0||x.lo>items[b].lo)?i:b,-1))(items.findLastIndex(x=>x.rest&&x.est&&x.lo>=90)),mix:chem(S)?'Mix':'Mix the dough',done:doneName()}}
 // All rows with their minutes from the first one. flex: how long the flexible step takes; dB: how much longer the rise is than estimated
 function lay(v,flex,ld,dB=0){const a=[];let o=0;if(ld){a.push({n:ld.n,o,m:ld.m,ld,lead:1,tip:ld.tip});o+=ld.m}const mix=o;a.push({n:v.mix,o,m:0,mix:1,id:'m'});
  for(const[i,x]of v.items.entries()){const at=i===v.w,m=at?flex:i===v.r?x.lo+dB:x.hi>x.lo?q15(x.mid):x.lo;if(x.x>1){a.push({n:`${x.n} ${x.x} times`,one:x.n,o:o+m,m:0,every:m,id:'s'+i,kids:Array.from({length:x.x},(_,i)=>o+m*(i+1))});o+=m*x.x}else{a.push({n:x.n,o,m,id:'s'+i,rise:i===v.r,flex:at&&cold(x),rest:x.rest,tip:x.sour?`${x.t} is fine`:x.hi<=x.lo||x.uh===x.lo&&m===x.lo?'':m>x.uh?`Usually ${x.t}, a few hours more are fine`:`${x.t} is fine`});o+=m}}
  // The oven heats up while the dough still rests
- const heat=v.pre.reduce((t,x)=>t+x.m,0);o=Math.max(o,heat);let h=o-heat,h0=0;for(const x of v.pre){const i=a.findLastIndex(y=>y.o<=h)+1;a.splice(i,0,{n:bn(x),id:'h'+h0++,oven:1,o:h,m:x.m,tip:`${x.c} °C`});h+=x.m}
+ const heat=v.pre.reduce((t,x)=>t+x.m,0),gap=v.pre.length&&o<heat&&!ld?heat-o:0;if(gap){for(const x of a){x.o+=gap;if(x.kids)x.kids=x.kids.map(k=>k+gap)}o+=gap}o=Math.max(o,heat);let h=o-heat,h0=0;for(const x of v.pre){const i=gap&&!h?0:a.findLastIndex(y=>y.o<=h)+1;a.splice(i,0,{n:bn(x),id:'h'+h0++,oven:1,o:h,m:x.m,tip:`${x.c} °C`});h+=x.m}
  for(const[i,x]of v.bake.entries()){a.push({n:x.n,id:'b'+i,oven:1,o,m:x.m,tip:x.c.map(c=>`${c} °C`).join(', then ')});o+=x.m}
- return{rows:a,to:o,mix,work:a.flatMap(x=>x.rest?[]:x.kids||[x.o]),ids:a.flatMap(x=>x.rest||x.lead?[]:(x.kids||[x.o]).map((o,i)=>[x.id+'/'+i,o]))}}
+ return{rows:a,to:o,mix:mix+gap,work:a.flatMap(x=>x.rest?[]:x.kids||[x.o]),ids:a.flatMap(x=>x.rest||x.lead?[]:(x.kids||[x.o]).map((o,i)=>[x.id+'/'+i,o]))}}
 /* The levain is best fed with all the starter there is: a bigger feed peaks later, but means discarding some. It can be used from an hour
    before its peak until some hours later. For every waiting time this keeps the cheapest feed. fed: it is already fed, as on the Levain page */
 const WAIT=8,RATIOS=[1,1.5,2,2.5,3,4,5,6,8,10];
-function leadList(fed){if(!leads())return[null];if(ahead()){const n=`Mix the ${ahead().toLowerCase()}`;return Array.from({length:17},(_,i)=>720+i*15).map(m=>({n,m,c:Math.abs(m-840)/60*3,tip:'12–16 h is fine'}))}
- const p=plan(),h=p.h||1,need=S.use+S.rest,all=S.have>0&&need>S.have+.5?(need/S.have-1)/(1+h):0,gone=f=>Math.max(0,S.have-need/(1+f*(1+h))),F=[];
+// The ratio that a plan put on the Levain page. It is not a wish of the person's own, so the next plan is free to change it
+let lent=store.get('dough-feed');
+const enough=()=>S.leaven==='starter'&&(S.have>=S.use+S.rest-.5||S.have>=S.use&&S.have*1.5>S.use+S.rest);
+function leadList(fed){if(!leads())return[null];if(ahead()){const n=`Mix the ${ahead().toLowerCase()}`;return Array.from({length:33},(_,i)=>600+i*15).map(m=>({n,m,c:Math.abs(m-840)/60*3+(m<720||m>960?10:0),tip:'12–16 h is best, an hour or two either way is fine'}))}
+ const p=plan(),h=p.h||1,need=S.use+S.rest;if(enough())return[null];const all=S.have>0&&need>S.have+.5?(need/S.have-1)/(1+h):0,gone=f=>Math.max(0,S.have-need/(1+f*(1+h))),F=[];
  const add=f=>{const t=peak(f,h,S.ftemp);if(t>=1.5&&t<=24&&!F.some(x=>Math.abs(x.f-f)<.05))F.push({f,w:f*h,pk:q15(t*60),disc:gone(f),all:f===all,cur:!!p.f&&Math.abs(p.f-f)<.05})};
- if(fed&&p.f)add(p.f);else{if(all)add(all);if(p.f&&p.f>all-.05)add(p.f);for(const f of RATIOS)if(f>all+.05)add(f)}if(!F.length)add(1.5);
- const best=new Map();for(const x of F)for(let w=-1;w<=WAIT+(fed?6:0);w+=.25){const m=x.pk+w*60,c=x.disc*4+(w<0?-w*15:Math.min(w,4)*4+Math.max(0,w-4)*8);if(m>0&&!(best.get(m)?.c<=c))best.set(m,{...x,m,c,n:'Feed the starter'})}
+ const own=S.fmode!=='all'&&!!p.f&&!(Math.abs(p.f-lent)<.05);if(fed&&p.f)add(p.f);else{if(all)add(all);if(p.f&&p.f>all-.05)add(p.f);for(const f of RATIOS)if(f>all+.05)add(f)}if(!F.length){const f=[10,8,6,5,4,3,2,1.5].find(f=>peak(f,h,S.ftemp)<=16)??1.5;F.push({f,w:f*h,pk:q15(peak(f,h,S.ftemp)*60),disc:0,few:Math.ceil(need/(1+f*(1+h)))})}
+ const best=new Map();for(const x of F)for(let w=-1;w<=WAIT+(fed?6:0);w+=.25){const m=x.pk+w*60,c=(own&&!fed?x.cur?0:40+x.disc*4:x.disc*4)+(w<0?-w*15:Math.min(w,4)*4+Math.max(0,w-4)*8);if(m>0&&!(best.get(m)?.c<=c))best.set(m,{...x,m,c,n:'Feed the starter'})}
  return[...best.values()]}
 // What to say about the feed, in clock times once it has to wait
-const feedNote=(x,t)=>{const l=x.ld,r=`1 : ${dec(l.f)} : ${dec(l.w)}${l.disc>=1?`, discarding ${Math.round(l.disc)} g`:''}`;return l.m<l.pk?`${r}, good to use a little before its peak`:l.m-l.pk<30?`${r}, peaks in about ${hh(l.pk/60)}`:`${r}, peaks around ${hm(Math.round((t+l.pk*MIN)/18e5)*18e5)} and is still good at ${hm(t+l.m*MIN)}`};
+const feedNote=(x,t)=>{const l=x.ld;if(l.few)return S.have>0?`${wt(S.have)} of starter is too little for one feed. Build it up to ${l.few} g first`:`Needs about ${l.few} g of ripe starter`;const r=`1 : ${dec(l.f)} : ${dec(l.w)}${l.disc>=1?`, discarding ${Math.round(l.disc)} g`:''}`;return l.m<l.pk?`${r}, good to use a little before its peak`:l.m-l.pk<30?`${r}, peaks in about ${hh(l.pk/60)}`:`${r}, peaks around ${hm(Math.round((t+l.pk*MIN)/18e5)*18e5)} and is still good at ${hm(t+l.m*MIN)}`};
 // The same dough without its time in the fridge: it proofs at room temperature instead, for as long as the estimate says
 const canWarm=()=>!chem(S)&&S.butter<30&&S.steps.some(cold),WARM='Proof at room temperature',warmed=()=>({steps:thaw(false).map(x=>x.n==='Proof'?{...x,n:WARM}:x)});
-// The other way round: a sourdough that proofs at room temperature may spend that time in the fridge overnight. Not for mostly rye
-const canChill=()=>S.leaven==='starter'&&!S.steps.some(cold)&&S.steps.some(x=>role(x)==='proof')&&ryeShare()<50,chilled=()=>({steps:S.steps.map(x=>role(x)==='proof'?{n:'Proof in the fridge',t:'8–16 h',x:1,r:'fix'}:x)});
-/* The ways to make the dough in S. Each has its feeds, the times its one flexible step may take, and three lengths of the rise, which is
-   only an estimate: 15 minutes less or more give rounder times. Times are minutes from mixing; 'post' moves with the flexible step */
-function combos(lead,free,o={}){const{c=0,y,fed,on,warm,chill}=o;if(chill)return canChill()?under(chilled(),()=>combos(lead,free,{...o,chill:false,c:c+60}).map(x=>({...x,chill:1}))):[];
- if(warm)return canWarm()?under(warmed(),()=>combos(lead,free,{...o,warm:false,c:c+60}).map(x=>({...x,warm:1}))):[];
- const v=parts(),f=v.items[v.w],P=(v.r<0?[0]:[0,-15,15]).map(dB=>{const lo=f?f.lo:0,A=lay(v,lo,null,dB),B=f?new Map(lay(v,lo+60,null,dB).ids):null,pre=[],post=[];for(const[id,t]of A.ids)B&&B.get(id)!==t?post.push(t-lo):pre.push(t);
+// The other way round: a dough that proofs at room temperature may spend that time in the fridge overnight. Not for mostly rye, nor
+// for so little yeast that the cold would stop it. With baker's yeast it warms up again before it is baked
+const canChill=()=>!chem(S)&&!S.steps.some(cold)&&S.steps.some(x=>role(x)==='proof')&&(S.leaven==='starter'?ryeShare()<50:S.yeast>=.25&&!ahead()),chilled=()=>{const sour=S.leaven==='starter';return{tmode:S.tmode,steps:S.steps.flatMap(x=>role(x)!=='proof'?[x]:sour?[{n:'Proof in the fridge',t:'8–16 h',x:1,r:'fix'}]:[{n:'Proof in the fridge',t:'8–14 h',x:1,r:'fix'},{n:'Warm up at room temperature',t:S.mode==='flour'||S.w>150?'45 min':'30 min',x:1,r:'fix'}])}};
+/* The ways to make the dough in S. Each has its feeds, the times its one flexible step may take, and a few lengths of the rise, which is
+   only an estimate: some minutes less or more put the steps on round times. Times are minutes from mixing; 'post' moves with the flexible step */
+function combos(lead,free,o={}){const{c=0,y,fed,on,warm,chill,end}=o;if(chill)return canChill()?under(chilled(),()=>combos(lead,free,{...o,chill:false,c:c+(S.leaven==='starter'?60:45)}).map(x=>({...x,chill:1}))):[];
+ if(warm)return canWarm()?under(warmed(),()=>combos(lead,free,{...o,warm:false,c:c+(S.leaven==='starter'?60:400)}).map(x=>({...x,warm:1}))):[];
+ const v=parts(),f=v.items[v.w],D=stretch(v,f,end),P=D.map(dB=>{const lo=f?f.lo:0,A=lay(v,lo,null,dB),B=f?new Map(lay(v,lo+60,null,dB).ids):null,pre=[],post=[];for(const[id,t]of A.ids)B&&B.get(id)!==t?post.push(t-lo):pre.push(t);
   const base=A.to-lo,i=A.rows.findIndex(x=>x.rise),s=A.rows.slice(i+1).find(x=>!x.rest&&!x.mix&&!x.oven),off=(15-base%15)%15,xs=[];if(!f)xs.push([0,0]);else for(let x=lo;x<=f.hi;x+=f.hi-lo>2880&&!f.sour?30:15){const m=x+off;xs.push([m,f.sour?Math.max(0,480-m)/60*4+Math.max(0,m-2160)/60*1.5:Math.abs(m-(f.lo+f.uh)/2)/(f.uh-f.lo||120)*20+Math.max(0,m-f.uh)/60*10])}
-  return{dB,c:dB?1:0,base,pre,post,sh:s?s.o:null,xs}});
+  return{dB,c:Math.abs(dB)<=7?0:Math.abs(dB)<=15?1:4,base,pre,post,sh:s?s.o:null,xs}});
  return[{v,P,L:lead?leadList(fed):[null],c,y,home:lead&&style==='routine'&&!fed&&!on}]}
-// All ways to make it. Leaving out the fridge, or using it, comes after what the recipe says itself
-const choices=(u,lead,free)=>{const o={fed:u.auto===2||!!u.c?.[2],on:begun(u)},only=C=>u.cold?C.map(V=>({...V,P:V.P.map(p=>({...p,xs:p.xs.filter(x=>x[0]>=u.cold&&x[0]<u.cold+15)}))})).filter(V=>V.P[0].xs.length):C;return u.warm?combos(lead,free,{...o,warm:1}):[...only(combos(lead,free,o)),...(!u.cold?[...combos(lead,free,{...o,warm:1}),...combos(lead,free,{...o,chill:1})]:[])]};
+// How much the longest rise may differ from its estimate, so that the next step (or, counted back, the beginning) falls on a quarter of an
+// hour: at most half an hour, a tenth of a short one
+function stretch(v,f,end){const i=v.r;if(i<0)return[0];const max=Math.min(30,Math.max(10,v.items[i].lo*.12)),R=lay(v,f?f.lo:0,null,0),at=R.rows.findIndex(x=>x.rise),n=R.rows.slice(at+1).find(x=>!x.rest&&!x.mix&&!x.oven),b=(end&&!f||!n?f?0:R.to:n.o)%15,a=[];for(let d=-b-30;d<=30;d+=15)if(Math.abs(d)<=max)a.push(d);return a.length?a:[0]}
 const under=(o,f)=>{const s=S;try{S={...s,...o};return f()}finally{S=s}};
 // The steps with everything cold taken out, and a rise or proof put in where one is missing. few: fewer folds, for a quick dough
-function thaw(few){const R=rises()||{b:120,p:60},iced=S.steps.some(cold),fold=x=>/fold/i.test(x.n),shape=x=>/shape|divide|cut|braid|ball|roll|stretch|spoon/i.test(x.n),st=[],bulk={n:'Bulk rise',t:dur(Math.max(30,q15(R.b))),x:1,r:'bulk'},proof={n:'Proof',t:dur(Math.max(45,q15(R.p))),x:1,r:'proof'},has=(r,a=S.steps)=>a.some(x=>role(x)===r);let seen=false;
- for(const x of S.steps){if(iced&&/warm up/i.test(x.n))continue;if(cold(x)){if(shape(x)){st.push({n:'Shape',t:'15 min',x:1,r:'fix'});seen=true}if(seen&&!has('proof')&&!has('proof',st))st.push(proof);else if(!seen&&!has('bulk')&&!has('bulk',st))st.push(bulk);continue}if(shape(x))seen=true;st.push(few&&fold(x)&&x.x>2?{...x,x:2}:x)}
+function thaw(few){const R=rises()||{b:120,p:60},iced=S.steps.some(cold),fold=x=>/fold|falten|dehnen/i.test(x.n),shape=x=>/shape|divide|cut|braid|ball|roll|stretch|spoon|formen|teilen|schneiden|flecht|kugel|ausziehen/i.test(x.n),st=[],bulk={n:'Bulk rise',t:dur(Math.max(30,q15(R.b))),x:1,r:'bulk'},proof={n:'Proof',t:dur(Math.max(45,q15(R.p))),x:1,r:'proof'},has=(r,a=S.steps)=>a.some(x=>role(x)===r);let seen=false;
+ for(const x of S.steps){if(iced&&/warm up|warm werden/i.test(x.n))continue;if(cold(x)){if(shape(x)){st.push({n:'Shape',t:'15 min',x:1,r:'fix'});seen=true}if(seen&&!has('proof')&&!has('proof',st))st.push(proof);else if(!seen&&!has('bulk')&&!has('bulk',st))st.push(bulk);continue}if(shape(x))seen=true;st.push(few&&fold(x)&&x.x>2?{...x,x:2}:x)}
  if(!has('bulk',st))st.splice(st.findLastIndex(fold)+1,0,bulk);if(!has('proof',st))st.push(proof);
  return st}
 /* The quicker version: baker's yeast in place of the starter, or more of it. Rises follow the estimate used everywhere here; where a
@@ -486,108 +523,182 @@ function quicker(y){const sour=S.leaven==='starter',iced=S.steps.some(cold);
  if(!sour&&!ahead()&&!iced){if(byTemp())return{yeast:y};const k=(S.yeast/y)**.7;return{yeast:y,steps:S.steps.map(x=>{const r=role(x),v=mins(x.t);if(r==='fix'||x.x>1||!v)return x;const m=(v[0]+v[1])/2;return{...x,t:dur(Math.min(q15(m),Math.max(r==='bulk'?30:45,q15(m*k))))}})}}
  return{leaven:sour?'instant':S.leaven,yeast:y,pre:'none',tmode:'temp',steps:thaw(true),...(sour?{lev2:0,leaven2:'powder'}:{})}}
 // Doughs that live from the sourdough's acid (mostly rye) or need the cold (rich and layered ones) have no quick version
-const ryeShare=()=>mixOf(S).filter(x=>/rye|roggen/i.test(x.n)).reduce((t,x)=>t+x.p,0),canQuick=u=>!u.was&&!chem(S)&&S.steps.length>0&&S.butter<30&&(S.leaven==='starter'?ryeShare()<50:S.yeast>0&&S.yeast<.6);
+const ryeShare=()=>mixOf(S).filter(x=>/rye|roggen/i.test(x.n)).reduce((t,x)=>t+x.p,0),canQuick=()=>!chem(S)&&S.steps.length>0&&S.butter<30&&(S.leaven==='starter'?ryeShare()<50:S.yeast>0&&S.yeast<.6);
 const YS=[.07,.1,.15,.2,.25,.3,.4,.5,.6,.8,1],pc=y=>+y.toFixed(2)+'\u00a0%';
-const quickSet=()=>{const sour=S.leaven==='starter',L=YS.filter(y=>sour?y>=.2:ahead()?y>=S.yeast:y>=S.yeast*1.3);return L.flatMap((y,i)=>{const o=quicker(y);return under(o,()=>combos(false,false,{c:i*15,y}))})};
-/* Every plan gets points, and the one with the fewest wins. Per step: 1000 at night, 6 in the first or last hour of the day. Per hour: 3 for
-   the whole time after a start, so that it is ready soon; the levain's wait and the fridge as above. Full hours are nicest: 2 points for a
-   half hour, 7 for anything else. In a routine the levain is only fed in the two hours after or before the night */
+const quickSet=(free,end)=>{const sour=S.leaven==='starter',L=YS.filter(y=>sour?y>=.2:ahead()?y>=S.yeast:y>=S.yeast*1.3);return L.flatMap((y,i)=>{const o=quicker(y);return under(o,()=>combos(false,free,{end,c:(sour?200:150)+i*15,y})).map(x=>({...x,set:o}))})};
+/* A night on the counter: so little starter or yeast that the dough rises while everybody sleeps. Not for doughs with milk or eggs,
+   which should not stand in the warm for so long, and not where the recipe's own way already takes that long */
+function slowSet(lead,free,o){if(chem(S)||!byTemp()&&S.leaven==='starter'||ryeShare()>=40||S.butter>=10||S.liq==='milk'||S.inc.some(x=>/egg|eier|yog/i.test(x.n)&&x.p)||!S.steps.length)return[];const sour=S.leaven==='starter',st=thaw(false).map(x=>/fold/i.test(x.n)&&x.x>2?{...x,x:2}:x).filter(x=>!/^warm up/i.test(x.n)),out=[];
+ // afterwards it proofs in the warm, or in the fridge until there is time to bake
+ for(const steps of[st,under({steps:st,yeast:Math.max(S.yeast,.25)},()=>canChill()?chilled().steps:null)])if(steps)for(const q of sour?[2,3,4,5,6,8,10]:[.03,.05,.07,.1,.15]){if(q>=(sour?calc(S).st/calc(S).fl*100*.7:S.yeast*.7))continue;const set={...(sour?{starter:q,sunit:'%'}:{yeast:q,pre:'none'}),tmode:'temp',steps};under(set,()=>{const R=rises();if(!R||R.b<450||R.b>810)return;if(sour&&S.match)set.use=Math.max(1,Math.ceil(calc(S).st));under(set,()=>{for(const x of combos(lead&&sour,free,{...o,c:steps===st?75:85,q}))out.push({...x,set,q})})})}
+ return out}
+/* Every plan gets points, and the one with the fewest wins. Never at night or while away. Per hour: 3 for the whole time after a start, so that
+   it is ready soon; 6 for a step in the first or last hour of the day; 2 each time somebody has to come back to the dough; 4 and 10 per hour
+   when it comes out of the oven after nine in the evening. The levain's wait and the fridge as above. Full hours are nicest: 2 points for a half hour, 6
+   for a quarter, 9 for anything else. In a routine the levain is only fed in the two hours after or before the night */
 let style=store.get('dough-style')==='routine'?'routine':'free';
-const wrap=m=>((m%1440)+1440)%1440|0,round60=m=>{const z=wrap(m)%60;return z===0?0:z===30?2:7},none=new Float64Array(1440);
-const pointsOf=free=>{const a=new Float64Array(1440),[n0,n1]=nightly.map(mod);for(let m=0;m<1440;m++)a[m]=isNight(m)?free?1e3:0:wrap(m-n1)<60||wrap(n0-m-1)<60?6:0;return a};
+// Hours on working days with nobody at home: off until somebody sets them
+let away=store.get('dough-away');if(!away||!/^\d\d:\d\d$/.test(away.a)||!/^\d\d:\d\d$/.test(away.b))away={on:false,a:'08:00',b:'18:00'};
+const isAway=(m,day)=>{if(!away.on||day===0||day===6)return false;const a=mod(away.a),b=mod(away.b);return a<b&&m>=a&&m<b},taken=(t,noAway)=>{const d=new Date(t);return isNight(ofDay(t))||!noAway&&isAway(ofDay(t),d.getDay())};
+const SHORT=60,wrap=m=>((m%1440)+1440)%1440|0,round60=m=>{const z=wrap(m)%60;return z===0?0:z===30?2:z%15===0?6:9};
+/* In the night the clocks change, an hour is missing or comes twice. at(t) turns minutes counted from the day of t into the time of day */
+const zone=t=>-new Date(t).getTimezoneOffset();
+function clock(t){const m0=ofDay(t),z=zone(t),D=864e5*9,far=[-1,1].map(k=>{if(zone(t+k*D)===z)return null;let a=t,b=t+k*D;while(Math.abs(b-a)>MIN){const c=(a+b)/2;zone(c)===z?a=c:b=c}return{m:(k>0?Math.max(a,b):Math.min(a,b))/MIN-t/MIN,d:zone(t+k*D)-z}});
+ return x=>{const r=x-m0;return wrap(x+(far[1]&&r>=far[1].m?far[1].d:far[0]&&r<far[0].m?far[0].d:0))}}
+// What a step costs at any time around t, in steps of five minutes: nine days back, nine days ahead
+const HALF=9*288;let grids=[];
+function grid(t,free,noAway){const key=[t,free,noAway,nightly,away.on,away.a,away.b].join(),hit=grids.find(x=>x[0]===key);if(hit)return hit[1];
+ const a=new Float64Array(HALF*2+1),part=new Int16Array(HALF*2+1),at=clock(t),m0=ofDay(t),d0=new Date(t).getDay(),[n0,n1]=nightly.map(mod),night=new Uint16Array(1440);if(free)for(let m=0;m<1440;m++)night[m]=isNight(m)?1e3:0;
+ for(let i=0;i<a.length;i++){const x=m0+(i-HALF)*5,m=at(x),day=((d0+Math.floor(x/1440))%7+7)%7;a[i]=night[m]||(free&&!noAway&&isAway(m,day)?1e3:0)||(wrap(m-n1)<60||wrap(n0-m-1)<60?6:0);part[i]=Math.floor(x/1440)*5+(m<300?0:m<690?1:m<930?2:m<1140?3:4)}
+ a.part=part;grids=[[key,a],...grids].slice(0,8);return a}
 const homeAt=m=>{const[n0,n1]=nightly.map(mod),a=wrap(m-n1),b=wrap(n0-m);return a<=120?Math.abs(a-60)/60*5:b>0&&b<=120?Math.abs(b-60)/60*5:-1};
-// s: a start that can no longer change
-function solve(C,mode,t,free,s){const end=mode==='end',now=Date.now(),N=pointsOf(free);let b=null;const keep=(c,V,p,ld,x,a)=>{if(!b||c<b.c)b={c,V,p,ld,x,a}};
- for(const V of C)for(const p of V.P){const T=p.base+p.xs.at(-1)[0]+(V.L[0]?.m||0)<180?none:N,tidy=T===N,c0=V.c+p.c;
-  if(end&&s==null){const e=ofDay(t);let q0=c0;for(const o of p.post)q0+=T[wrap(e-p.base+o)];
-   for(const[x,cx]of p.xs){const mix=e-p.base-x;let q=q0+cx+(tidy?round60(mix)+(p.sh==null?0:round60(mix+p.sh)):0);for(const o of p.pre)q+=T[wrap(mix+o)];if(b&&q>=b.c)continue;
-    for(const ld of V.L){const m=ld?ld.m:0,a=t-(p.base+x+m)*MIN;let c=q+(p.base+x+m)/600;if(ld){c+=ld.c+T[wrap(mix-m)]+(tidy?round60(mix-m):0);if(V.home){const r=homeAt(mix-m);c+=r<0?500:r}}if(a<now-9e5)c+=1e6+(now-a)/MIN;keep(c,V,p,ld,x,a)}}}
-  else{const from=s??t,starts=[];if(V.home&&s==null){for(let a=Math.ceil(from/18e5)*18e5,i=0;i<50;i++,a+=18e5){const r=homeAt(ofDay(a));if(r>=0)starts.push([a,r+(a-from)/36e5*3])}}else starts.push([from,0]);
-   for(const[a,ca]of starts)for(const ld of V.L){const m=ld?ld.m:0,mix=ofDay(a)+m;let q=c0+ca+(ld?ld.c:0)+m/20;for(const o of p.pre)if(o||ld)q+=T[wrap(mix+o)];if(tidy)q+=(ld?round60(mix):0)+(p.sh==null?0:round60(mix+p.sh));if(b&&q>=b.c)continue;
-    for(const[x,cx]of p.xs){const e=mix+p.base+x;let c=q+cx+(end?Math.abs(a+(m+p.base+x)*MIN-t)/MIN*5:(p.base+x)/20+T[wrap(e)]+(tidy?round60(e):0));for(const o of p.post)c+=T[wrap(mix+o+x)];keep(c,V,p,ld,x,a)}}}}
- const{V,p,ld,x,a}=b,r=lay(V.v,x,ld,p.dB),m0=ofDay(a);let bad=0;if(r.to>=180){for(const o of r.work)if((o||end)&&isNight(m0+o))bad++;if(!end&&isNight(m0+r.to))bad++}
- return{...r,c:b.c,V,v:V.v,ld,x,y:V.y,warm:V.warm,chill:V.chill,s:a,end:a+r.to*MIN,late:end&&s==null&&a<now-9e5,bad}}
-const fine=(b,free)=>!b.late&&(!free||!b.bad);
-// Whether there is a plan at all, without looking for the best one
-function works(C,mode,t,free){const N=pointsOf(true),now=Date.now()-9e5,e=ofDay(t),dark=m=>N[wrap(m)]>=1e3;
- for(const V of C)for(const p of V.P){const easy=!free||p.base+p.xs.at(-1)[0]+(V.L[0]?.m||0)<180;
+// How often somebody has to come to the kitchen: steps within three quarters of an hour are one visit
+const visits=o=>{const a=[...o].sort((x,y)=>x-y);let n=1;for(let i=1;i<a.length;i++)if(a[i]-a[i-1]>50)n++;return n};
+/* Looks at every combination and keeps the best one, or with 'group' the best one per group: which part of which day it is ready (or begins).
+   s: a start that can no longer change. from, to: the start may only lie in between */
+function scan(C,mode,t,free,o={}){const{s,group,starts:only}=o,end=mode==='end',now=Date.now(),t0=s??t,T=grid(t0,free,o.noAway),at=clock(t0),d0=ofDay(t0),G=new Map(),none=o.noAway===2;
+ const pt=x=>T[HALF+Math.floor((x-d0)/5)]||0,late=m=>{const w=at(m);return w>=1260?4+(w-1260)/60*10:0};
+ const keep=(c,V,p,ld,x,a,z)=>{if(group&&c>=1e3)return;const g=group?T.part[HALF+Math.floor((z-d0)/5)]:0,b=G.get(g);if(!b||c<b.c)G.set(g,{c,V,p,ld,x,a})},worst=group?1/0:null,over=q=>!group&&G.size&&q>=G.get(0).c;
+ for(const V of C)for(const p of V.P){const lng=V.L[0]?.m||0,tiny=p.base+p.xs.at(-1)[0]+lng<SHORT,tidy=!tiny,Q=tiny?()=>0:pt,c0=V.c+p.c+2*visits([...p.pre,...p.post.map(o=>o+p.xs[0][0])]);
+  if(end&&s==null){let q0=c0;for(const o of p.post)q0+=Q(d0-p.base+o);if(!group&&q0>=1e3&&G.size&&G.get(0).c<1e3)continue;
+   for(const[x,cx]of p.xs){const mix=d0-p.base-x;let q=q0+cx+(tidy?round60(mix)+(p.sh==null?0:round60(mix+p.sh)):0);for(const o of p.pre)q+=Q(mix+o);if(over(q))continue;
+    for(const ld of V.L){const m=ld?ld.m:0,a=t-(p.base+x+m)*MIN;let c=q+(p.base+x+m)/600;if(ld){c+=ld.c+Q(mix-m)+(tidy?round60(mix-m):0);if(V.home){const r=homeAt(at(mix-m));c+=r<0?500:r}}if(a<now-3e5)c+=1e6+(now-a)/MIN;keep(c,V,p,ld,x,a,mix-m)}}}
+  else{const from=s??t,starts=[];if(only)for(const a of only)starts.push([a,Math.abs(a-t)/36e5*4]);else if(V.home&&s==null){for(let a=Math.ceil(from/18e5)*18e5,i=0;i<50;i++,a+=18e5){const r=homeAt(ofDay(a));if(r>=0)starts.push([a,r+(a-from)/36e5*3])}}else starts.push([from,0]);
+   for(const[a,ca]of starts)for(const ld of V.L){const m=ld?ld.m:0,b=d0+Math.round((a-from)/MIN),mix=b+m;let q=c0+ca+(ld?ld.c:0)+m/20;if(only)q+=tidy?round60(b):0;for(const o of p.pre)if(o||ld)q+=Q(mix+o);if(tidy)q+=(ld?round60(mix):0)+(p.sh==null?0:round60(mix+p.sh));if(over(q))continue;
+    for(const[x,cx]of p.xs){const e=mix+p.base+x;let c=q+cx+(end?Math.abs(a+(m+p.base+x)*MIN-t)/MIN*5:(p.base+x)/20+Q(e)+late(e)+(tidy?round60(e):0));for(const o of p.post)c+=Q(mix+o+x);keep(c,V,p,ld,x,a,end?b:e)}}}}
+ return[...G.values()]}
+// The chosen combination with its rows
+function build({c,V,p,ld,x,a},mode,s,noAway){const end=mode==='end',r=lay(V.v,x,ld,p.dB),off=o=>taken(a+o*MIN,noAway);let bad=0,first=null;if(r.to>=SHORT){for(const o of r.work)if((o||end)&&off(o)){bad++;first??=a+o*MIN}if(!end&&off(r.to)){bad++;first??=a+r.to*MIN}}
+ return{...r,c,V,v:V.v,ld,x,y:V.y,q:V.q,set:V.set,warm:V.warm,chill:V.chill,way:V.set?V.q!=null?'slow':'quick':V.warm?'warm':V.chill?'chill':'as',s:a,end:a+r.to*MIN,visits:visits([...r.work]),late:end&&s==null&&a<Date.now()-3e5,bad,first}}
+const solve=(C,mode,t,free,s,noAway)=>{const a=scan(C,mode,t,free,{s,noAway});return a.length?build(a[0],mode,s,noAway):null};
+const fine=(b,free)=>!!b&&!b.late&&(!free||!b.bad);
+/* The ways to go about it, each with what it changes. 'as' is the recipe itself; warm and chill leave the fridge out or use it; slow, quick
+   also change an amount */
+function waysOf(u,lead,free,end=!!u.end&&chosen(u)){const o={end,fed:u.auto===2||!!u.c?.[2],on:begun(u)},W={as:()=>combos(lead,free,o),warm:()=>combos(lead,free,{...o,warm:1}),chill:()=>combos(lead,free,{...o,chill:1}),slow:()=>slowSet(lead,free,o),quick:()=>canQuick()?quickSet(free,end):[]};
+ return k=>{const C=W[k]();return k==='as'&&u.cold||k!=='as'&&u.cold&&k===u.way?C.map(V=>({...V,P:V.P.map(p=>({...p,xs:p.xs.filter(x=>x[0]>=u.cold&&x[0]<u.cold+15)}))})).filter(V=>V.P[0].xs.length):C}}
+// For a first look every other half hour is enough
+const thin=C=>C.map(V=>({...V,P:V.P.length>3?[...V.P].sort((a,b)=>Math.abs(a.dB)-Math.abs(b.dB)).slice(0,2):V.P,L:V.L.length>24?V.L.filter(l=>l.m%30===0):V.L})).map(V=>({...V,P:V.P.map(p=>p.xs.length>40?{...p,xs:p.xs.filter((_,i)=>i%2===0)}:p)}));
+let memo=[],memo2=[];
+const what=(u,lead,free)=>{const{start:_,view:__,name:___,icon:____,note:_____,how:______,pic:_______,...rest}=S;return JSON.stringify([rest,lead,free,nightly,away,style,u.auto===2||!!u.c?.[2],begun(u),u.cold])};
+// The plan that begins or ends closest to a time, as one that was picked
+const nearest=(C,mode,t,free,z)=>scan(C,mode,t,free,{group:true}).filter(x=>x.c<1e3).map(x=>build(x,mode)).filter(b=>fine(b,free)).sort((a,b)=>Math.abs((mode==='end'?a.s:a.end)-z)-Math.abs((mode==='end'?b.s:b.end)-z))[0];
+/* The few plans worth showing. Of every way and every part of the day only the best one counts. A plan stays only if nothing else is as soon, as
+   close to the recipe, with as few visits and as little discard. The first is the one with the fewest points; then the soonest one, the one that
+   keeps to the recipe, and what else is really different, three in all */
+function options(u,lead,mode,t,free){const key=what(u,lead,free)+mode+t+Math.floor(Date.now()/3e5),hit=memo2.find(x=>x[0]===key);if(hit)return hit[1];
+ const end=mode==='end',W=waysOf({...u,cold:undefined},lead,free),group=true,A=[];
+ for(const k of['as','warm','chill','slow','quick'])for(const x of scan(k==='slow'||k==='quick'?thin(W(k)):W(k),mode,t,free,{group})){if(x.c>=1e3)continue;const b=build(x,mode);if(fine(b,free))A.push(b)}
+ // Beginning later can keep the night free, save the discard or make a calmer day. It is never the first idea, unless nothing works at the
+ // time that was asked for and less than an hour does it
+ if(!end&&!begun(u)&&style!=='routine'){const own=A.filter(x=>x.way==='as').sort((a,b)=>a.c-b.c)[0],calm=x=>x.c-(x.end-t)/12e5-Math.abs(x.s-t)/36e5,L=[];if(!A.some(x=>x.way!=='quick'))for(let k=1;k<=4;k++)L.push(t+k*9e5);for(let k=1;k<=28;k++)L.push(Math.ceil(t/18e5)*18e5+k*18e5);
+  for(const x of scan(thin(W('as')),mode,t,free,{group,starts:[...new Set(L)].filter(a=>!taken(a))})){if(x.c>=1e3)continue;const b=build(x,mode);b.moved=b.s-t;if(fine(b,free)&&(!own||calm(b)<=calm(own)-14&&b.end<=own.end+5e7))A.push(b)}}
+ // a plan is dropped when another is no worse in anything and better in something
+ const kin=x=>x.way==='as'?0:x.way==='warm'||x.way==='chill'?1:2,when0=x=>end?-x.s:x.end,disc=x=>x.ld?.disc>=1?1:0,far1=x=>x.moved>36e5?1:0,V=x=>[when0(x)/18e5,kin(x),x.visits,disc(x),far1(x)];
+ // Bread at bedtime is only an idea where nothing better is left
+ if(!end){const sleepy=x=>{const m=ofDay(x.end);return m>=1320||m<240},ok=A.filter(x=>!sleepy(x));if(ok.some(x=>kin(x)<2&&!x.moved))for(const x of[...A])if(sleepy(x))A.splice(A.indexOf(x),1)}
+ const beats=(a,b)=>{if(a===b)return false;const p=V(a),q=V(b);return p.every((x,i)=>x<=q[i]+(i?0:1))&&(p.some((x,i)=>x<q[i]-(i?0:1))||a.c<b.c)};
+ const B=A.filter(b=>!A.some(a=>beats(a,b))).sort((a,b)=>far1(a)-far1(b)||a.c-b.c),out=[],far=(a,b)=>Math.abs(when0(a)-when0(b))>=9e6,add=x=>{if(x&&out.length<3&&!out.includes(x)&&!out.some(y=>y.way===x.way&&!far(x,y)&&disc(x)===disc(y)&&!!x.moved===!!y.moved))out.push(x)};
+ add(B.find(x=>!x.set&&!far1(x))||B[0]);const rest=()=>B.filter(x=>!out.includes(x)),gain=x=>out.every(y=>when0(x)<=when0(y)-54e5);
+ add(rest().filter(gain).sort((a,b)=>when0(a)-when0(b))[0]);if(!out.some(x=>x.way==='as'))add(rest().find(x=>x.way==='as'));for(const x of rest().sort((a,b)=>a.c-b.c))if(x.c<=(out[0]?.c??0)+(end?90:130)&&(!out.some(y=>y.way===x.way)||out.every(y=>far(x,y))||x.moved))add(x);
+ // The quick look was rough: these are the plans as they come out when they are picked
+ for(const[i,x]of out.entries())if(x.set||x.moved){const s=x.moved?x.s:t,b=x.set?under(x.set,()=>nearest(waysOf({},leadOf(u),free,end)('as'),mode,s,free,end?x.s:x.end)):nearest(W('as'),mode,s,free,x.end);if(b)out[i]={...b,way:x.way,set:x.set,q:x.q,y:x.y,moved:x.moved}}
+ memo2=[[key,out],...memo2].slice(0,6);return out}
+// The plan for the recipe in S. ok: whether it can be shown; a bake that is under way always can
+const planNow=u=>scoped(u,()=>findPlan(u));
+function findPlan(u){if(!S.steps.length&&!S.bake.length)return null;const lead=leadOf(u),mode=u.end&&chosen(u)?'end':'start',t=timeOf(u),on=begun(u),free=!u.off,id=what(u,lead,free)+mode+t;
+ const key=[id,u.way,u.near,!!u.was,u.fix?.s,Math.floor(Date.now()/3e5)].join(),hit=memo.find(x=>x[0]===key);if(hit)return hit[1];
+ const W=waysOf(u,lead,free),near=C=>nearest(C,mode,t,free,u.near);
+ const way=u.was?'as':['as','warm','chill'].includes(u.way)?u.way:null,kept=u.fix&&(on||u.fix.k===id&&u.fix.w===(u.way||''));let b=null,ok=false;
+ if(kept){const C=way?W(way):[...W('as'),...W('warm'),...W('chill')];b=solve(C.length?C:W('as'),mode,t,free,mode==='end'?u.fix.s:undefined);ok=on||fine(b,free)}
+ if(!ok&&way&&!on){const C=W(way);b=(u.near&&!u.cold?near(C):null)||solve(C,mode,t,free);ok=fine(b,free);if(!ok&&u.cold){delete u.cold;return findPlan(u)}}
+ if(!ok&&!on&&(!way||u.was==null)){const x=options(u,lead,mode,t,free)[0];if(x&&!x.set&&!(x.moved>36e5)){b=x;ok=true}else if(x){b=solve(W('as'),mode,t,free);ok=fine(b,free)}}
+ if(on&&!b){b=solve(way?W(way):[...W('as'),...W('warm'),...W('chill')],mode,t,free);ok=true}
+ if(!b){b=solve(W('as'),mode,t,free);ok=fine(b,free)||on}
+ if(ok&&mode==='end'&&!kept)u.fix={k:id,s:b.s,w:u.way||''};
+ b={...b,ok,mode,t,lead,free};memo=[[key,b],...memo].slice(0,8);return b}
+// Whether there is a plan at all, without looking for the best one. Every time in question is read from one grid around 'ref'
+function works(C,mode,t,free,ref=t,noAway){const T=grid(ref,free,noAway),now=Date.now()-3e5,e=(t-ref)/MIN,dark=m=>(T[HALF+Math.floor(m/5)]||0)>=1e3;
+ for(const V of C)for(const p of V.P){const easy=!free||p.base+p.xs.at(-1)[0]+(V.L[0]?.m||0)<SHORT;
   if(mode==='end'){if(!easy&&p.post.some(o=>dark(e-p.base+o)))continue;for(const[x]of p.xs){const mix=e-p.base-x;if(!easy&&p.pre.some(o=>dark(mix+o)))continue;for(const ld of V.L){const m=ld?ld.m:0;if(t-(p.base+x+m)*MIN>=now&&(easy||!ld||!dark(mix-m)))return true}}}
   else for(const ld of V.L){const mix=e+(ld?ld.m:0);if(!easy&&p.pre.some(o=>(o||ld)&&dark(mix+o)))continue;for(const[x]of p.xs)if(easy||!dark(mix+p.base+x)&&!p.post.some(o=>dark(mix+o+x)))return true}}
  return false}
-function soonest(C,free,from=Date.now()){for(let t=Math.ceil(from/9e5)*9e5,i=0;i<576;i++,t+=9e5)if(!(free&&isNight(ofDay(t)))&&works(C,'end',t,free))return t;return null}
+function soonest(C,free,from=Date.now()){const s=Math.ceil(from/9e5)*9e5;for(let t=s,i=0;i<576;i++,t+=9e5)if(!(free&&taken(t))&&works(C,'end',t,free,s))return t;return null}
 // The closest time after (1) or before (-1) the one that was asked for
-function nearTo(C,t,free,way,max=576){for(let k=1;k<=max;k++){const x=t+way*k*9e5;if(way<0&&x<Date.now())return null;if(!(free&&isNight(ofDay(x)))&&works(C,'end',x,free))return x}return null}
-let memo=[];
-// The plan for the recipe in S. ok: whether it can be shown; a bake that is under way always can
-const planNow=u=>scoped(u,()=>findPlan(u));
-function findPlan(u){if(!S.steps.length&&!S.bake.length)return null;const lead=leadOf(u),mode=u.end&&chosen(u)?'end':'start',t=timeOf(u),on=begun(u),free=!u.off,tag=!!u.was,{start:_,view:__,name:___,icon:____,...rest}=S,what=JSON.stringify([rest,lead,mode,t,free,nightly,style]);
- const key=what+[tag,u.warm,u.cold,u.auto,u.c?.[2],on,u.fix?.s,Math.floor(Date.now()/3e5)],hit=memo.find(x=>x[0]===key);if(hit)return hit[1];
- let b,ok;let C=choices(u,lead,free);const kept=u.fix&&(on||u.fix.k===what||u.fix.s<=Date.now());
- if(mode==='end'){b=solve(C,mode,t,free,kept?u.fix.s:undefined);ok=!!kept||fine(b,free);if(ok&&!kept)u.fix={k:what,s:b.s}}else{b=solve(C,mode,t,free);ok=on||t<Date.now()-9e5||fine(b,free)}
- if(!ok&&u.cold){delete u.cold;return findPlan(u)}
- b={...b,ok,mode,t,lead,free};memo=[[key,b],...memo].slice(0,6);return b}
+function nearTo(C,t,free,way,max=576){for(let k=1;k<=max;k++){const x=t+way*k*9e5;if(way<0&&x<Date.now())return null;if(!(free&&taken(x))&&works(C,'end',x,free,t))return x}return null}
 const planOf=d=>{const u=uses[d.id]||{};return under({...mineNow(d),start:u.start||nowT()},()=>planNow(u))};
 const moments=p=>p?[...p.rows.flatMap(x=>x.kids?x.kids.map((o,i)=>({n:`${x.one} ${i+1} of ${x.kids.length}`,t:p.s+o*MIN,m:0})):[{n:x.n,t:p.s+x.o*MIN,m:x.lead?0:x.flex?q15(x.m):x.m,rest:x.rest,tip:x.ld?.pk?feedNote(x,p.s):x.lead||x.tip&&!x.tip.endsWith('fine')?x.tip:''}]),{n:p.v.done,t:p.end,m:0,end:1}]:[];
 const yname=()=>K[S.leaven].name.toLowerCase();
-// The ways out when a plan does not fit, or takes too long: [name, note, what to do]
-const waysFor=(u,p)=>scoped(u,()=>findWays(u,p));
-function findWays(u,p){const L=[],end=p.mode==='end',free=p.free,own=end&&!p.ok?choices(u,p.lead,free):null,after=own&&nearTo(own,p.t,free,1),before=own&&!p.late&&nearTo(own,p.t,free,-1,48),gap=Math.min(...[after,before].filter(Boolean).map(x=>Math.abs(x-p.t))),add=(C,name,extra,go)=>{let r=solve(C,p.mode,p.t,free),t=p.t,ok=fine(r,free);if(end&&!ok){const x=[nearTo(C,p.t,free,1),nearTo(C,p.t,free,-1,48)].filter(Boolean).sort((a,b)=>Math.abs(a-p.t)-Math.abs(b-p.t))[0];if(!x||Math.abs(x-p.t)>=gap)return;t=x;r=solve(C,'end',t,free)}else if(!ok)return;
-   const x=extra(r);L.push({k:end?ok?0:t:r.end,name,note:`${x}${x?', ready':'Ready'} ${small(when(end?t:r.end))}${end&&ok?', as planned':''}`,go:()=>{go(r);if(end&&!ok)setAt(u,t)}})};
- if(p.lead&&S.leaven==='starter')add(choices(u,false,free),'Use a starter that is already fed',()=>'',()=>{u.lead=false});
- if(!end&&!u.warm&&canWarm())add(combos(p.lead,free,{warm:1}),'Skip the fridge',()=>'Proofs at room temperature',()=>{u.warm=1});
- if(canQuick(u)){const sour=S.leaven==='starter',iced=S.steps.some(cold),was=S.yeast*yf();add(quickSet(),sour?'Use yeast instead of starter':ahead()?`Skip the ${ahead().toLowerCase()}`:'Use more yeast',r=>sour?`${pc(r.y)} instant yeast`:`${r.y===S.yeast?`${pc(was)} ${yname()}`:`${pc(r.y*yf())} ${yname()} instead of ${pc(was)}`}${iced?', without the fridge':''}`,r=>quick(u,r.y))}
- if(!p.ok){const C=choices(u,p.lead,free);if(end)for(const[t,name]of[[before,'Make it earlier'],[after,'Make it later']]){if(t)L.push({k:t+1e13,name,note:`Ready ${small(when(t))}`,go:()=>setAt(u,t)})}
-  else for(let k=1;k<=192;k++){const x=p.t+k*9e5;if(!isNight(ofDay(x))&&works(C,'start',x,free)){L.push({k:-1,name:'Start later',note:`${when(x)}, with the night free`,go:()=>setAt(u,x)});break}}
-  if(!p.late){const n=under({},()=>solve(choices(u,p.lead,false),p.mode,p.t,false)).bad;L.push({k:9e15,name:'Plan it anyway',note:n===1?'With one step in the night':`With ${n} steps in the night`,go:()=>{u.off=1}})}}
- return L.sort((a,b)=>a.k-b.k)}
-// The quicker version changes this bake only: the recipe keeps what is saved until someone saves the change
-function quick(u,y){const o=quicker(y);u.was=Object.fromEntries(Object.keys(o).map(k=>[k,S[k]]));S={...S,...o};delete u.fix}
-function unquick(u){if(!u.was)return;S={...S,...u.was};delete u.was;delete u.fix}
-function setAt(u,t){u.lead=leadOf(u);u.start=hm(t);u.day=midnight(five(t));u.dx=u.day;delete u.auto;if(!begun(u))delete u.fix;S.start=u.start;$('start').value=u.start}
+// How a plan goes about it, in a few words. S holds the recipe itself
+function wayName(b){const sour=S.leaven==='starter',was=S.yeast*yf();
+ if(b.way==='slow'){const x=b.rows.filter(x=>x.rest).sort((a,b)=>b.m-a.m)[0],how=x&&daysTo(b.s+x.o*MIN)<daysTo(b.s+(x.o+x.m)*MIN)?'overnight':'through the day';return`Rises ${how} with ${sour?`${b.q}\u00a0% starter`:`${pc(b.q*yf())} ${yname()}`}${b.set.steps.some(cold)?', then the fridge':''}`}
+ if(b.way==='quick')return sour?`With ${pc(b.y)} instant yeast, no starter`:ahead()?`Without the ${ahead().toLowerCase()}${b.y===S.yeast?'':`, ${pc(b.y*yf())} ${yname()}`}`:`With ${pc(b.y*yf())} ${yname()} instead of ${pc(was)}`;
+ return b.way==='warm'?'Without the fridge':b.way==='chill'?'With a night in the fridge':'As the recipe says'}
+const needed=n=>`you are needed ${n===1?'once':n===2?'twice':n+' times'}`;
+// The other good plans: [time, how, what to do]. The recipe as it is saved is the measure, also while this bake uses another amount
+const plain0=(u,f)=>u.was?under(u.was,f):f();
+function others(u,p){return scoped(u,()=>plain0(u,()=>{const O=options(u,leadOf(u),p.mode,p.t,p.free),end=p.mode==='end',now=u.was?u.wasw:p.way,same=x=>x.way===now&&Math.abs(end?x.s-p.s:x.end-p.end)<36e5&&(!x.moved||x.s===p.s);
+ return O.filter(x=>!same(x)&&!(p.ok&&!u.was&&x.way===now&&Math.abs(end?x.s-p.s:x.end-p.end)<54e5&&!x.moved)).map(x=>{x.nodisc=x.moved&&p.ld?.disc>=1;const how=x.moved?`Begin ${small(when(x.s))}${x.nodisc?', nothing discarded':''}`:wayName(x);return{name:end?`Begin ${small(when(x.s))}`:x.moved?`Ready ${small(when(x.end))}`:when(x.end),note:how+(x.visits===p.visits?'':`, ${needed(x.visits)}`),go:()=>choose(u,x,end)}})}))}
+function choose(u,x,end){unquick(u);delete u.fix;delete u.cold;if(x.moved)setAt(u,x.s);if(x.set){quick(u,x.set);u.wasw=x.way;delete u.way}else u.way=x.way;u.near=end?x.s:x.end}
+// When nothing fits the wish: the nearest times, and what else could give way
+function rescue(u,p){return scoped(u,()=>{const L=[],end=p.mode==='end',free=p.free,W=waysOf(u,p.lead,free),C=[...W('as'),...W('warm'),...W('chill')];
+ if(end){for(const[way,name]of[[-1,'Make it earlier'],[1,'Make it later']]){const t=!(way<0&&p.late)&&nearTo(C,p.t,free,way,way<0?96:576);if(t)L.push({name,note:`Ready ${small(when(t))}`,go:()=>setAt(u,t)})}}
+ else for(let k=1;k<=288;k++){const x=p.t+k*9e5;if(!taken(x)&&works(C,'start',x,free,p.t)){L.push({name:'Begin later',note:`${when(x)}, with the night free`,go:()=>setAt(u,x)});break}}
+ if(p.lead&&S.leaven==='starter'&&!enough()){const F=waysOf(u,false,free),b=[...options(u,false,p.mode,p.t,free)][0];if(b&&!b.set)L.push({name:'Use a starter that is already fed',note:end?`Begin ${small(when(b.s))}`:`Ready ${small(when(b.end))}`,go:()=>{u.lead=false;delete u.way}})}
+ if(!p.late){const n=solve(W('as'),p.mode,p.t,false)?.work.length&&under({},()=>{const b=solve(W('as'),p.mode,p.t,false);return b.work.filter((o,i)=>(i||end)&&taken(b.s+o*MIN)).length+(!end&&taken(b.end)?1:0)});L.push({name:'Plan it anyway',note:n===1?'With one step at a bad time':`With ${n} steps at a bad time`,go:()=>{u.off=1}})}
+ return L})}
+// The changed version belongs to this bake only: the recipe keeps what is saved until someone saves the change
+function quick(u,o){u.was=Object.fromEntries(Object.keys(o).map(k=>[k,S[k]]));S={...S,...o};delete u.fix}
+function unquick(u){if(!u.was)return;S={...S,...u.was};delete u.was;delete u.wasw;delete u.fix}
+function setAt(u,t){delete u.near;u.lead=leadOf(u);u.start=hm(t);u.day=midnight(five(t));u.dx=u.day;delete u.auto;if(!begun(u))delete u.fix;S.start=u.start;$('start').value=u.start}
+// The dough begins much later or earlier than the plan says: offer to count from now
+function overdue(){const u=U(),p=planNow(u);if(!chosen(u)||!p?.ok||u.c?.[0]!==1)return;const mix=p.s+p.mix*MIN,off=Date.now()-mix;if(Math.abs(off)<27e5)return;const was={...u};note(`The plan has the dough at ${hm(mix)}.`,()=>{delete u.end;pin(u,nowT());u.lead=false;delete u.fix;S.start=u.start;render();note('The plan now counts from now.',()=>{for(const k of PLAN)was[k]===undefined?delete u[k]:u[k]=was[k];S.start=u.start??nowT();render()})},'Count from now',12000)}
 function clearAt(u){for(const k of PLAN)if(k!=='was')delete u[k];S.start=nowT();$('start').value=S.start}
 // A time without a day: a start may lie up to 8 hours back, a time to be ready is always ahead
-function dayAt(u,x){const last=u.end?Date.now():Date.now()-288e5,d=u.dx??(u.end?midnight():null);if(d==null)return dayFor(x);for(let i=0;i<3;i++){const e=new Date(d);e.setDate(e.getDate()+i);if(new Date(e).setHours(...x.split(':').map(Number))>=last)return midnight(e.getTime())}return dayFor(x)}
-function setStart(x){const u=U();sooner=false;if(!x){clearAt(u);render();return}u.lead=leadOf(u);const d=dayAt(u,x);u.start=x;u.day=d;delete u.auto;if(!baking2(u))delete u.fix;S.start=x;render();lists()}
-function setMode(m){const u=U(),p=planNow(u);if(!p||p.mode===m)return;sooner=false;if(m==='end'){let t=p.ok?p.end:null;if(!t){const C=scoped(u,()=>choices(u,p.lead,p.free));t=soonest(C,p.free)||p.end}t=Math.ceil(t/9e5)*9e5;const s=p.s,on=begun(u);u.end=1;setAt(u,t);if(on)u.fix={s}}else{delete u.end;if(p.ok&&(p.s>Date.now()+9e5||begun(u)))setAt(u,p.s);else clearAt(u)}render()}
-function chillBy(way){const u=U(),p=planNow(u);if(!p?.ok||p.x==null)return;const f=p.v.items[p.v.w],on=begun(u)||p.t<Date.now()-9e5&&p.mode==='start',C=scoped(u,()=>combos(p.lead,p.free,{fed:u.auto===2||!!u.c?.[2],on,chill:p.chill}));
- for(let x=p.x+way*60;x>=f.lo&&x<=f.hi;x+=way*15){const D=C.map(V=>({...V,P:V.P.map(q=>({...q,xs:q.xs.filter(y=>y[0]>=x&&y[0]<x+15)}))})).filter(V=>V.P[0].xs.length);if(D.length&&(on||works(D,p.mode,p.t,p.free))){u.cold=x;if(!begun(u))delete u.fix;render();return}}
+function dayAt(u,x,own){const last=u.end?Date.now():own?midnight():Date.now()-288e5,d=u.dx??(u.end?midnight():null);if(d==null)return dayFor(x);for(let i=0;i<3;i++){const e=new Date(d);e.setDate(e.getDate()+i);if(new Date(e).setHours(...x.split(':').map(Number))>=last)return midnight(e.getTime())}return dayFor(x)}
+function setStart(x,own){const u=U();if(!x){clearAt(u);render();return}u.lead=leadOf(u);const d=dayAt(u,x,own);u.start=x;u.day=d;delete u.auto;delete u.near;if(!baking2(u))delete u.fix;S.start=x;render();lists()}
+function setMode(m){const u=U(),p=planNow(u);if(!p||p.mode===m)return;const on=begun(u);if(m==='end'){let t=p.ok?p.end:null;if(!t){const W=waysOf(u,p.lead,p.free);t=scoped(u,()=>soonest([...W('as'),...W('warm'),...W('chill')],p.free))||p.end}t=Math.ceil(t/9e5)*9e5;const s=p.s;u.end=1;setAt(u,t);if(p.ok&&!u.was){u.way=p.way;u.near=s}if(on)u.fix={s}}else{delete u.end;if(p.ok&&(p.s>Date.now()+9e5||on)){setAt(u,p.s);if(!u.was){u.way=p.way;u.near=p.end}}else clearAt(u)}render()}
+function chillBy(way){const u=U(),p=planNow(u);if(!p?.ok||p.x==null)return;const f=p.v.items[p.v.w],on=begun(u),k=u.was?'as':p.way,C=scoped(u,()=>waysOf({...u,cold:undefined},p.lead,p.free)(k));
+ for(let x=p.x+way*60;x>=f.lo&&x<=f.hi;x+=way*15){const D=C.map(V=>({...V,P:V.P.map(q=>({...q,xs:q.xs.filter(y=>y[0]>=x&&y[0]<x+15)}))})).filter(V=>V.P[0].xs.length);if(D.length&&(on||works(D,p.mode,p.mode==='start'?p.s:p.t,p.free))){if(!u.was)u.way=k;u.cold=x;if(p.mode==='start'&&p.s!==p.t)setAt(u,p.s);if(!on)delete u.fix;render();return}}
  note(way>0?'No longer time in the fridge fits.':'No shorter time in the fridge fits.')}
-// Waiting a little can save the discard
-function later(u,p){if(p.mode==='end'||begun(u)||p.V.home||!(p.ld?.disc>=1))return null;const C=choices(u,true,p.free).map(V=>({...V,L:V.L.filter(x=>x.disc<1)})).filter(V=>V.L.length);if(!C.length)return null;for(let k=1;k<=48;k++){const x=p.t+k*9e5;if(isNight(ofDay(x)))continue;if(wrap(ofDay(x))%30===0&&works(C,'start',x,p.free)){const r=solve(C,'start',x,p.free);return{name:'Feed later, without discard',note:`${when(x)}, ready ${small(when(r.end))}`,go:()=>setAt(u,x)}}}return null}
 const MOON='<svg class="moon" viewBox="0 0 24 24" role="img" aria-label="at night"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>',GOES='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg>';
 let foldsOpen=false;
-function planDraw(){const u=U();if(u.was&&dough.cur&&!dirty(dough))delete u.was;const p=planNow(u),end=!!u.end&&chosen(u);
+function planDraw(){const u=U();if(u.was&&dough.cur&&!dirty(dough)){delete u.was;delete u.wasw}const p=planNow(u),end=!!u.end&&chosen(u);
  for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',(b.dataset.p==='end')===end);$('startbox').hidden=!p;{const a=leads(),b=S.bake.length>0;$('incrow').hidden=!a&&!b;$('inclead').hidden=!a;$('incbake').hidden=!b;$('inclead').textContent=ahead()||'Starter';$('inclead').setAttribute('aria-pressed',!!leadOf(u));$('incbake').setAttribute('aria-pressed',bakeOf(u))}
- $('nightsw').setAttribute('aria-checked',!u.off);$('nightsw').querySelector('small').textContent=`No steps from ${nightly[0]} to ${nightly[1]}`;$('start').setAttribute('aria-label',end?'Ready at':'Start at');
- const t=timeOf(u),n=daysTo(t),lo=Math.min(0,n),hi=Math.max(8,n);put2($('day'),Array.from({length:hi-lo+1},(_,i)=>{const d=new Date(midnight());d.setDate(d.getDate()+lo+i);const x=lo+i;return`<option value="${x}">${x===0?'Today':x===1?'Tomorrow':x===-1?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</option>`}).join(''));$('day').value=n;if(document.activeElement?.id!=='start')$('start').value=S.start;
+ $('nightsw').setAttribute('aria-checked',!u.off);$('nightsw').querySelector('small').textContent=`No steps from ${nightly[0]} to ${nightly[1]}${away.on?`, nor on weekdays from ${away.a} to ${away.b}`:''}`;$('nightsw').querySelector('span').firstChild.textContent=away.on?'Keep night and work free':'Keep the night free';$('start').setAttribute('aria-label',end?'Ready at':'Start at');
+ const t=timeOf(u),n=daysTo(t),lo=Math.min(0,n),hi=Math.max(8,n);put2($('day'),Array.from({length:hi-lo+1},(_,i)=>{const d=new Date(midnight());d.setDate(d.getDate()+lo+i);const x=lo+i;return`<option value="${x}">${x===0?'Today':x===1?'Tomorrow':x===-1?'Yesterday':d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})}</option>`}).join(''));$('day').value=n;if(document.activeElement?.id!=='start')$('start').value=S.start;
  $('plan2').hidden=!p?.ok;$('unplan').hidden=!chosen(u)||baking2(u);ways=[];if(!p){put2($('line'),'<p>Add dough steps to see when each one comes.</p>');barDraw([]);return}
- const list=L=>L.length?`<div class="opts">${L.map(x=>`<button class="opt" data-way="${ways.push(x)-1}"><b>${esc(x.name)}</b><span>${esc(x.note)}</span>${GOES}</button>`).join('')}</div>`:'',opts=()=>list(p.ways??=waysFor(u,p)),was=u.was,using=was?`<div class="with"><span>${was.leaven?`With ${pc(S.yeast*yf())} ${yname()}, no starter`:`With ${pc(S.yeast*yf())} ${yname()}${was.yeast!==S.yeast?` instead of ${pc(was.yeast*yf())}`:''}${was.pre&&was.pre!=='none'?`, no ${was.pre}`:''}`}</span><button data-unquick>Undo</button></div>`:u.cold?`<div class="with"><span>${dur(q15(p.x))} in the fridge, as you chose</span><button data-cold>Undo</button></div>`:p.chill?'<div class="with"><span>With a night in the fridge this time</span></div>':p.warm?`<div class="with"><span>Without the fridge this time</span>${u.warm?'<button data-cold>Undo</button>':''}</div>`:'';
- let h='';if(!p.ok){const w=p.work.map(o=>p.s+o*MIN).find(x=>isNight(ofDay(x)));h=p.late?`<p>Not enough time</p><h2 class="ans">This needs about ${dur(Math.round(p.to/30)*30)}</h2>`:`<p>Not possible with the night free</p><h2 class="ans">${w&&(w!==p.s||p.mode==='end')?`This needs a step at ${hm(w)}`:`It would be ready at ${hm(p.end)}`}</h2>`;put2($('line'),h+using+opts());barDraw([]);return}
+ const list=L=>L.length?`<div class="opts">${L.map(x=>`<button class="opt" data-way="${ways.push(x)-1}"><b>${esc(x.name)}</b><span>${esc(x.note)}</span>${GOES}</button>`).join('')}</div>`:'',was=u.was,inst=was?.starter!=null&&!was.leaven,using=was?`<div class="with"><span>${inst?`With ${+S.starter.toFixed(1)} % starter instead of ${+was.starter.toFixed(1)} %`:was.leaven?`With ${pc(S.yeast*yf())} ${yname()}, no starter`:`With ${pc(S.yeast*yf())} ${yname()}${was.yeast!==S.yeast?` instead of ${pc(was.yeast*yf())}`:''}${was.pre&&was.pre!=='none'?`, no ${was.pre}`:''}`}</span><button data-unquick>Undo</button></div>`:u.cold?`<div class="with"><span>${dur(q15(p.x))} in the fridge, as you chose</span><button data-cold>Undo</button></div>`:'';
+ let h='';if(!p.ok){const w=p.first;h=p.late?`<p>Not enough time</p><h2 class="ans">This needs about ${dur(Math.round(p.to/30)*30)}</h2>`:`<p>${away.on?'Not possible with night and work free':'Not possible with the night free'}</p><h2 class="ans">${w&&w!==p.end?`This needs a step at ${hm(w)}`:`It would be ready at ${hm(p.end)}`}</h2>`;const O=p.others??=others(u,p),Z=p.rescue??=plain0(u,()=>rescue(u,p));put2($('line'),h+using+(p.ld?.few?`<div class="with"><span>${feedNote({ld:p.ld},p.s)}</span></div>`:'')+(O.length?'<div class="why"><p>This works:</p>'+list(O)+'</div>':'')+(Z.length?(O.length?'<div class="why"><p>Or change the plan:</p>':'<div class="why">')+list(Z)+'</div>':''));barDraw([]);return}
  const first=p.rows[0],go=Math.round((p.s-Date.now())/MIN),inn=go<10?'':go<60?`Starts in ${Math.round(go/5)*5} min`:go<1440?`Starts in ${Math.round(go/60)} h`:'';
- h=end?`<p>${esc(first.n)}</p><h2 class="ans">${when(p.s)}</h2>${inn?`<p>${inn}</p>`:''}`:`<p>${p.v.done}</p><h2 class="ans">${when(p.end)}</h2><p>${dur(Math.round(p.to/5)*5)} in all</p>`;h+=using;
- if(p.V.home&&!end&&p.s>p.t+9e5)h+=`<div class="with"><span>${esc(first.n)} ${small(when(p.s))}, as in your routine</span></div>`;{const l=p.later===undefined?p.later=scoped(u,()=>later(u,p)):p.later;if(l)h+=list([l])}
+ h=end?`<p>${esc(first.n)}</p><h2 class="ans">${when(p.s)}</h2>${inn?`<p>${inn}</p>`:''}`:`<p>${p.v.done}</p><h2 class="ans">${when(p.end)}</h2>`;h+=`<p>${end?'':`${dur(Math.round(p.to/5)*5)} in all, `}${end?needed(p.visits).replace(/^y/,'Y'):needed(p.visits)}</p>`;if(!was&&(p.way==='warm'||p.way==='chill'))h+=`<p>${wayName(p).replace('With a','With a')}</p>`;h+=using;if(p.lead&&enough())h+='<div class="with"><span>You have enough starter, so no feed is planned. It should have been fed within the last day</span></div>';
+ if(p.V.home&&!end&&p.s>p.t+9e5)h+=`<div class="with"><span>${esc(first.n)} ${small(when(p.s))}, as in your routine</span></div>`;if(!end&&!p.V.home&&!begun(u)&&p.s-p.t>=9e5)h+=`<div class="with"><span>Begins at ${hm(p.s)}, ${p.moved&&p.s-p.t<=36e5?'so the time you want free stays free':'so nothing is discarded'}</span></div>`;
+ if(!begun(u)){const O=p.others??=others(u,p);if(O.length)h+=`<div class="why"><p>${O.length>1?'Other good ways:':'Another good way:'}</p>${list(O)}</div>`}
  let d=null;const li=(t,x)=>{const n=daysTo(t);let o='';if(n!==d){o=`${d===null?'':'</ul>'}<h3>${dayName(t)}</h3><ul class="tl">`;d=n}return o+x};
- for(const x of p.rows){const t=p.s+x.o*MIN,ni=!x.rest&&p.to>=180&&(x.kids||[x.o]).some(o=>isNight(ofDay(p.s+o*MIN))),name=esc(x.n),label=ni?name.replace(/\S+$/,w=>`<i>${w}${MOON}</i>`):name,tag=x.kids?`every ${dur(x.every)}`:x.lead||!x.m?'':dur(x.flex?q15(x.m):Math.round(x.m)),body=`<b>${hm(t)}</b><span>${label}</span><small>${tag}</small>${x.tip||x.ld?.pk?`<em>${esc(x.ld?.pk?feedNote(x,p.s):x.tip)}</em>`:''}`;
+ for(const x of p.rows){const t=p.s+x.o*MIN,ni=!x.rest&&p.to>=SHORT&&(x.kids||[x.o]).some(o=>isNight(ofDay(p.s+o*MIN))),name=esc(x.n),label=ni?name.replace(/\S+$/,w=>`<i>${w}${MOON}</i>`):name,tag=x.kids?`every ${dur(x.every)}`:x.lead||!x.m?'':dur(x.flex?q15(x.m):Math.round(x.m)),body=`<b>${hm(t)}</b><span>${label}</span><small>${tag}</small>${x.tip||x.ld?.pk?`<em>${esc(x.ld?.pk?feedNote(x,p.s):x.tip)}</em>`:''}`;
   h+=li(t,x.kids?`<li class="folds${foldsOpen?' open':''}"><button data-folds aria-expanded="${foldsOpen}">${body}</button></li>`+(foldsOpen?x.kids.map((o,i)=>`<li class="kid${i===x.kids.length-1?' last':''}"><b>${hm(p.s+o*MIN)}</b><span>${esc(x.one)} ${i+1}</span></li>`).join(''):''):`<li>${body}${x.flex&&p.v.items[p.v.w]?`<div class="adj"><button data-chill="-1" aria-label="Less time in the fridge">−</button><button data-chill="1" aria-label="More time in the fridge">+</button></div>`:''}${x.ld&&S.leaven==='starter'&&!x.ld.cur?`<button class="setlev" data-peak="${x.ld.all?0:x.ld.f}">Use this on the Levain page</button>`:''}</li>`)}
  h+=li(p.end,`<li class="end"><b>${hm(p.end)}</b><span>${p.v.done}</span><small></small></li>`)+'</ul>';
- if(!end&&!begun(u)&&!u.was&&(p.lead&&S.leaven==='starter'||canQuick(u)||canWarm()&&!u.warm)){const o=sooner?opts():'';h+=sooner?`<div class="why"><p>${o?'To have it sooner:':'This is the quickest way with the night free.'}</p>${o}</div>`:'<button class="more2" data-sooner>Need it sooner?</button>'}
  put2($('line'),h);if(S.view==='schedule'){const nx=moments(p).filter(x=>x.t>Date.now()),a=nx.length?nx.slice(0,2):[];barDraw([...a,...(a.at(-1)?.end?[]:[{n:p.v.done,t:p.end}])].map(x=>({n:x.n===p.v.mix?'Mix':x.n,s:hm(x.t)})))}}
 function lineDraw(){const R=times(),temp=byTemp();$('tmoderow').hidden=!!chem(S);$('tbox').hidden=!temp;$('addusual').hidden=S.steps.length>0;
  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.tmode));
  $('tnote').textContent=!temp?'':!R.R?'This recipe has no yeast, so there is no rise to estimate.':`${R.over?' The folds take longer than the bulk rise needs here.':''}${S.pre!=='none'&&S.leaven!=='starter'?' The preferment is not counted, so the rise may be faster.':''}`;$('tnote').hidden=!$('tnote').textContent;if(S.view==='schedule')planDraw()}
-function planText(){const p=planNow(U());let d=null;const o=[S.name];for(const x of moments(p)){const n=daysTo(x.t);if(n!==d){o.push('',new Date(five(x.t)).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}));d=n}o.push(`${hm(x.t)}  ${x.n}${x.m?` (${dur(Math.round(x.m))})`:''}${x.tip?`, ${x.tip}`:''}`)}return o.join('\n')}
-function mins(t){const m=t.replace(/,/g,'.').match(/^\D*?([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*(min|m|h|d)?/i);if(!m)return null;
- const k={m:1,h:60,d:1440}[(m[3]||'m')[0].toLowerCase()],v=[m[1]*k,(m[2]||m[1])*k];return v.every(Number.isFinite)?v:null}
+function planText(){const p=planNow(U());let d=null;const o=[S.name];for(const x of moments(p)){const n=daysTo(x.t);if(n!==d){o.push('',new Date(five(x.t)).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}));d=n}o.push(`${hm(x.t)}  ${x.n}${x.m?` (${dur(Math.round(x.m))})`:''}${x.tip?`, ${x.tip}`:''}`)}return o.join('\n')}
+// "2 h", "1–2 h", "1 h 30", "1:30", "1½ h", "90 min": the shortest and the longest time in minutes. A number alone is minutes
+function mins(t){const F={'¼':.25,'½':.5,'¾':.75},s=t.replace(/(\d),(\d)/g,'$1.$2').replace(/(\d*)\s?([¼½¾])/g,(_,a,b)=>+a+F[b]).replace(/(\d+):(\d\d)(?:\s*(?:hours?|hrs?|h|std)\b)?/gi,(_,h,m)=>+h+m/60+' h').replace(/\b(to|bis)\b/gi,'–'),
+  L=[],re=/(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|std|stunden?|days?|d|tage?|min\w*|m)?(?![a-z])/gi,k=u=>/^h|^s/i.test(u)?60:/^d|^t/i.test(u)?1440:1;let m,end=0;
+ while((m=re.exec(s))){const gap=s.slice(end,m.index).trim();if(L.length&&!/^(?:[–-]|and|und|,)?$/i.test(gap))break;L.push({v:+m[1],u:m[2]||'',range:/[–-]/.test(gap)});end=re.lastIndex}
+ if(!L.length)return null;const out=[[]];for(const x of L){if(x.range)out.push([]);out.at(-1).push(x)}
+ // "1 h 30": a number after hours counts minutes. "1–2 h": the unit at the end holds for both
+ const last=out.slice(0,2).at(-1).find(x=>x.u)?.u||'min',sum=a=>a.reduce((t,x,i)=>t+x.v*(x.u?k(x.u):i?1:k(a.length>1?'min':last)),0),v=out.slice(0,2).map(sum),lo=v[0],hi=v[1]??lo;return[Math.min(lo,hi),Math.max(lo,hi)].map(x=>Math.round(x*100)/100)}
 function span(a){let lo=0,hi=0;for(const x of a){const m=mins(x.t);if(m){lo+=m[0]*x.x;hi+=m[1]*x.x}}
- if(!hi)return'';if(hi<90)return lo===hi?hi+' min':lo+'–'+hi+' min';const f=x=>Math.round(x/30)/2;return f(lo)===f(hi)?f(hi)+' h':f(lo)+'–'+f(hi)+' h'}
+ if(!hi)return'';if(hi<90)return lo===hi?hi+' min':lo+'–'+hi+' min';const f=x=>dur(Math.round(x/30)*30),A=f(lo),B=f(hi);return A===B?B:/^\d+ h$/.test(A)&&/^\d+ h$/.test(B)?`${A.slice(0,-2)}–${B}`:`${A} – ${B}`}
 const tools=(k,i)=>`<button data-up="${i}" data-k="${k}" aria-label="Move step ${i+1} up" ${i?'':'disabled'}>↑</button><button data-rm="${i}" data-k="${k}" aria-label="Remove step ${i+1}">×</button>`;
 function steps(act){const box=$('steps');if(box.children.length!==S.steps.length)box.innerHTML=S.steps.map((_,i)=>`<div class="stp"><div><input type="text" enterkeyhint="done" class="nm" id="sn-${i}" data-sn="${i}" aria-label="Step ${i+1}" placeholder="Step, such as Shape" maxlength="120" autocomplete="off">${tools('steps',i)}</div><div class="sub"><label>Times <input type="number" enterkeyhint="done" min="1" max="20" id="sx-${i}" data-sx="${i}"></label><select id="sr-${i}" data-sr="${i}" aria-label="Kind of step ${i+1}"><option value="fix">Fixed</option><option value="bulk">Bulk</option><option value="proof">Proof</option></select><label><span></span><input type="text" enterkeyhint="done" id="st-${i}" data-st="${i}" placeholder="2 h" maxlength="40" autocomplete="off"></label></div></div>`).join('');
- const T=times().own;S.steps.forEach((x,i)=>{$('st-'+i).readOnly=!!T[i].auto;$('sr-'+i).hidden=!byTemp()||x.x>1;$('sr-'+i).value=role(x);for(const[id,v]of[['sn-'+i,x.n],['st-'+i,T[i].t]])if($(id).value!==v)$(id).value=v;if(act!=='sx-'+i)$('sx-'+i).value=x.x;$('st-'+i).previousElementSibling.textContent=x.x>1?'Every':'Takes'});$('sum-time').textContent=byTemp()?(S.steps.length?dur(q15(T.reduce((t,v,i)=>t+(i===T.length-1&&cold(S.steps[i])?0:v.m*S.steps[i].x),0))):''):span(S.steps.filter((x,i)=>i<S.steps.length-1||!cold(x)))}
+ const T=times().own;S.steps.forEach((x,i)=>{$('st-'+i).readOnly=!!T[i].auto;$('sr-'+i).hidden=!byTemp()||x.x>1;$('sr-'+i).value=role(x);for(const[id,v]of[['sn-'+i,word(x.n)],['st-'+i,T[i].t]])if($(id).value!==v&&(act!==id||plain($(id).value)!==x.n))$(id).value=v;if(act!=='sx-'+i)$('sx-'+i).value=x.x;$('st-'+i).previousElementSibling.textContent=x.x>1?'Every':'Takes'});$('sum-time').textContent=byTemp()?(S.steps.length?dur(q15(T.reduce((t,v,i)=>t+(i===T.length-1&&cold(S.steps[i])?0:v.m*S.steps[i].x),0))):''):span(S.steps.filter((x,i)=>i<S.steps.length-1||!cold(x)))}
 let ovens='';
 const bn=x=>x.n.trim()||bname(x),steam=x=>x.k==='pre'?'':x.s?'with steam':'without steam';
 const say=x=>`${bn(x)}${x.m?`, ${x.m} min`:''} at ${x.c} °C${steam(x)&&' '+steam(x)}`;
 function baking(act){const sig=S.bake.map(x=>x.k).join();if(sig!==ovens||!$('bake').children.length){ovens=sig;$('bake').innerHTML=S.bake.map((x,i)=>`<div class="stp"><div><input type="text" enterkeyhint="done" class="nm" id="bn-${i}" data-bn="${i}" aria-label="Name of baking step ${i+1}" placeholder="${bname(x)}" maxlength="60" autocomplete="off">${tools('bake',i)}</div><div class="sub"><label><input type="number" enterkeyhint="done" id="bc-${i}" data-b="c" data-i="${i}" aria-label="Temperature for step ${i+1}">°C</label><label><input type="number" enterkeyhint="done" id="bm-${i}" data-b="m" data-i="${i}" aria-label="Minutes for step ${i+1}">min</label>${x.k==='bake'?`<label><input type="checkbox" id="bs-${i}" data-b="s" data-i="${i}">Steam</label>`:''}</div></div>`).join('')}
- S.bake.forEach((x,i)=>{if($('bn-'+i).value!==x.n)$('bn-'+i).value=x.n;for(const k of['c','m'])if(act!=='b'+k+'-'+i)$('b'+k+'-'+i).value=x[k];if(x.k==='bake')$('bs-'+i).checked=x.s});
+ S.bake.forEach((x,i)=>{if($('bn-'+i).value!==word(x.n)&&(act!=='bn-'+i||plain($('bn-'+i).value)!==x.n))$('bn-'+i).value=word(x.n);for(const k of['c','m'])if(act!=='b'+k+'-'+i)$('b'+k+'-'+i).value=x[k];if(x.k==='bake')$('bs-'+i).checked=x.s});
  const tot=S.bake.reduce((t,x)=>t+(x.k==='bake'?x.m:0),0);
  $('oven').innerHTML=S.bake.length?`<ul>${S.bake.map(x=>`<li><span>${esc(bn(x))}${x.m?`, ${x.m} min`:''}${steam(x)&&'<br>'+steam(x)}</span><b>${x.c} °C</b></li>`).join('')}</ul><p class="tot"><span>Baking time</span><span>${tot} min</span></p>`:'<p>Add a preheat and your baking steps to see them here.</p>';
  if(S.view==='baking')barDraw(S.bake.map(x=>({n:x.k==='pre'?bn(x):x.m+' min'+(x.s?', steam':''),s:x.c+' °C'})));
@@ -600,11 +711,11 @@ function kinds(box,list,have,pre,max,step,act){const own=have.filter(x=>!list.in
  if(sig!==drawn[box]){drawn[box]=sig;$(box).innerHTML=all.map((n,i)=>`<div class="f"><div><label for="${box}-${i}">${esc(n)}</label>${i<list.length?'':`<button class="rm" data-x="${esc(pre+n)}" aria-label="Remove ${esc(n)}">Remove</button>`}</div><input type="number" enterkeyhint="done" step="any" id="${box}-${i}" data-inc="${esc(pre+n)}"><span class="soft">%</span><input type="range" min="0" max="${max}" step="${step}" id="${box}r-${i}" data-inc="${esc(pre+n)}" aria-label="${esc(n)} slider"></div>`).join('')}
  all.forEach((n,i)=>{const p=have.find(x=>x.n===n)?.p??0;$(box+'r-'+i).value=p;if(act!==box+'-'+i)$(box+'-'+i).value=Math.round(p*10)/10})}
 function incl(act){kinds('inc',INC,S.inc,'',60,1,act);const mix=mixOf(S);mixDraw(mix,act);const on=mix.filter(x=>x.p>0);
- $('sum-mix').textContent=on.length===1?on[0].n:on.length+' flours';const mine=[...new Set([S.plain,...mix.map(x=>x.n)])].filter(n=>!KNOWN.includes(n)),q=FLOURS.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')+(mine.length?`<optgroup label="Your own">${mine.map(n=>`<option>${esc(n)}</option>`).join('')}</optgroup>`:'');if(q!==plains){plains=q;$('plain').innerHTML=q}$('plain').value=S.plain;
+ $('sum-mix').textContent=on.length===1?on[0].n:on.length+' flours';const mine=[...new Set([S.plain,...mix.map(x=>x.n)])].filter(n=>!KNOWN.includes(n)),q=FLOURS.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option value="${n}">${n}</option>`).join('')}</optgroup>`).join('')+(mine.length?`<optgroup label="Your own">${mine.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:'');if(q!==plains){plains=q;$('plain').innerHTML=q}$('plain').value=S.plain;
  $('mixnote').textContent=(mix.length>1?'Changing one flour adjusts the largest of the others, so they always add up to 100 %.':'')+(S.leaven==='starter'?' The flour in the starter is not counted here.':S.pre!=='none'&&!chem(S)?' The flour in the preferment is not counted here.':'')}
 /* The flours of a recipe. A single flour is just a choice; from two on each has its share. Every name is a menu, so one
    flour can be swapped for another without touching the shares */
-const flourMenu=(names,now)=>FLOURS.map(([g,l])=>[g,l.filter(n=>n===now||!names.includes(n))]).filter(x=>x[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')+(now&&!KNOWN.includes(now)?`<optgroup label="Your own"><option>${esc(now)}</option></optgroup>`:'')+'<option value="+">Other…</option>';
+const flourMenu=(names,now)=>FLOURS.map(([g,l])=>[g,l.filter(n=>n===now||!names.includes(n))]).filter(x=>x[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option value="${n}">${n}</option>`).join('')}</optgroup>`).join('')+(now&&!KNOWN.includes(now)?`<optgroup label="Your own"><option value="${esc(now)}">${esc(now)}</option></optgroup>`:'')+'<option value="+">Other…</option>';
 function mixDraw(mix,act){const names=mix.map(x=>x.n),sig=JSON.stringify(names);
  if(sig!==drawn.mix){drawn.mix=sig;$('mix').innerHTML=names.length<2?`<div class="pick"><label for="fl-0">Flour</label><select id="fl-0" data-fl="${esc(names[0])}">${flourMenu(names,names[0])}</select></div>`
   :names.map((n,i)=>`<div class="f"><div><select class="fl" id="fl-${i}" data-fl="${esc(n)}" aria-label="Flour ${i+1}">${flourMenu(names,n)}</select><button class="rm" data-x="${esc('mix:'+n)}" aria-label="Remove ${esc(n)}">Remove</button></div><input type="number" enterkeyhint="done" step="any" id="mix-${i}" data-inc="${esc('mix:'+n)}" aria-label="Share of ${esc(n)}"><span class="soft">%</span><input type="range" min="0" max="100" step="5" id="mixr-${i}" data-inc="${esc('mix:'+n)}" aria-label="${esc(n)} slider"></div>`).join('');
@@ -619,7 +730,7 @@ function barDraw(x){const b=$('barin');x=x.slice(0,4);while(b.children.length>x.
 // On phones Levain and Recipe have the result below the controls, Schedule and Baking above them.
 // The bar stands in for the result while it is out of sight; its arrow points to where the result is
 const resNow=()=>[...document.querySelectorAll(`#v-${S.view} .res`)].find(x=>!x.hidden);
-function barShow(){if($('p-calc').hidden)return;const q=resNow().getBoundingClientRect(),above=q.bottom<260,up=$('barin').children.length>0&&(above||q.top>innerHeight-150);$('bar').classList.toggle('up',up);if(up)$('bar').classList.toggle('over',above);$('bar').tabIndex=up?0:-1;
+function barShow(){if($('p-calc').hidden)return;if(S.view==='about'){$('bar').classList.remove('up');$('bar').tabIndex=-1;$('up').classList.remove('up');return}const q=resNow().getBoundingClientRect(),above=q.bottom<260,up=$('barin').children.length>0&&(above||q.top>innerHeight-150);$('bar').classList.toggle('up',up);if(up)$('bar').classList.toggle('over',above);$('bar').tabIndex=up?0:-1;
  // At the end of the page, with the result in sight, the same spot offers the way back up
  const end=!up&&scrollY>200&&document.documentElement.scrollHeight-innerHeight-scrollY<60;$('up').classList.toggle('up',end);$('up').tabIndex=end?0:-1}
 // The category bar slips away while scrolling down and returns as soon as you scroll up
@@ -666,12 +777,12 @@ function render(){if(!views().includes(S.view))S.view='recipe';const r=calc(S),w
  for(const k of['leaven','pre','leaven2','liq'])$(k).value=S[k];for(const o of $('leaven2').options)o.hidden=o.disabled=o.value===S.leaven;
  {const x=$('r-lev2'),c=K[S.leaven2].chem;x.max=c?10:S.leaven2==='fresh'?5:2;x.step=c?.1:.05;x.value=S.lev2}$('sum-add').textContent=S.lev2?`${+S.lev2.toFixed(2)} % ${K[S.leaven2].name.toLowerCase()}`:'';
  if(S.view==='recipe')barDraw([{n:'Flour',g:w.mf},...b.filter(x=>!x[3]?.startsWith('m:')).map(x=>({n:x[0],g:x[1]}))].filter((x,i)=>i||x.g));
- for(const x of['round','round2'])$(x).setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=[S.liq==='milk'&&'Milk',pct(r.enr/r.fl)].filter(Boolean).join(' + ');$('sum-inc').textContent=pct(r.inc/r.fl);$('sum-more').textContent=[S.loss&&pct(S.loss/100),S.bowl&&wt(S.bowl)].filter(Boolean).join(' + ');steps(act);baking(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
- const X=A();if($('name').value!==S[X.nk])$('name').value=S[X.nk];$('name').placeholder='New dough';
+ for(const x of['round','round2'])$(x).setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=[S.liq==='milk'&&'Milk',pct(r.enr/r.fl)].filter(Boolean).join(' + ');$('sum-inc').textContent=pct(r.inc/r.fl);$('sum-more').textContent=[S.loss&&pct(S.loss/100),S.bowl&&wt(S.bowl)].filter(Boolean).join(' + ');steps(act);baking(act);aboutDraw(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+ const X=A();if($('name').value!==word(S[X.nk])&&(act!=='name'||$('name').value!==S[X.nk]))$('name').value=word(S[X.nk]);$('name').placeholder='New dough';
  // The free calculator has no name, schedule or baking steps, and nothing to finish
  {const V=views(),v=$('topbar').firstElementChild;v.style.setProperty('--c',V.length);$('pill').style.setProperty('--i',V.indexOf(S.view));for(const b of v.querySelectorAll('[data-v]'))b.hidden=!V.includes(b.dataset.v);$('topbar').hidden=V.length<2;
-  v.querySelector('[data-v=levain]').textContent=$('pill').querySelector('i').textContent=ahead()||'Levain';
-  v.querySelector('[data-v=recipe]').textContent=$('pill').querySelectorAll('i')[1].textContent=free?'Dough':'Recipe';[...$('pill').querySelectorAll('i')].forEach((x,i)=>x.hidden=!V.includes(OK.view[i]));$('name').hidden=$('icon').hidden=!!free;put2($('icon'),drawIcon(iconOf(S)));$('freet').hidden=!free;$('freet').textContent=free==='scratch'?'New recipe':'Calculator'}
+  v.querySelector('[data-v=levain]').textContent=$('pill').querySelectorAll('i')[1].textContent=ahead()||'Levain';
+  v.querySelector('[data-v=recipe]').textContent=$('pill').querySelectorAll('i')[2].textContent=free?'Dough':'Recipe';[...$('pill').querySelectorAll('i')].forEach((x,i)=>x.hidden=!V.includes(OK.view[i]));$('name').hidden=$('icon').hidden=!!free;put2($('icon'),drawIcon(iconOf(S)));$('freet').classList.toggle('sr',!free);$('freet').textContent=free==='scratch'?'New recipe':free?'Calculator':S.name.trim()||'Untitled'}
  if(S.view==='levain'&&!ahead())jarDraw();document.querySelectorAll('input[type=range]').forEach(e=>{e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min))});barShow();
  $('box-starter').querySelector('span.soft').textContent=S.sunit;$('spct').textContent=sour&&S.sunit==='g'?+(r.st/r.fl*100).toFixed(1)+'% of flour':'';
  document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.sunit));
@@ -689,7 +800,7 @@ const AHEAD=[12,16];
 function preDraw(a,w,li){const n=ahead();for(const id of['levset','levres'])$(id).hidden=!!n;$('prebx').hidden=!n;
  flow($('preout'),n?[...a.map(li('p:')),{k:'p#tot',c:'tot',n:'Total',g:w.pf+w.pw+w.py},...(oops?[{k:'p#oops',c:'warn',n:oops}]:[])]:[]);if(!n)return;$('prean').textContent=n;preWhen();
  if(S.view==='levain')barDraw(a.map(x=>({n:x[0],g:x[1]})))}
-function preWhen(){if(!ahead())return;const u=uses[dough.cur],h=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),q=t=>Math.round(t/9e5)*9e5,d=t=>{const n=Math.round((midnight(t)-midnight())/864e5);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':new Date(t).toLocaleDateString('en-GB',{weekday:'long'})};
+function preWhen(){if(!ahead())return;const u=uses[dough.cur],h=t=>new Date(t).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),q=t=>Math.round(t/9e5)*9e5,d=t=>{const n=Math.round((midnight(t)-midnight())/864e5);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':new Date(t).toLocaleDateString(LOC,{weekday:'long'})};
  let t=`Mix it ${AHEAD[0]}–${AHEAD[1]} h before the dough.`;
  // A plan says when to mix it; without one, this is when it would be ready
  if(u&&chosen(u)){const p=planNow(u);if(p?.ok&&p.lead&&p.s+p.mix*MIN>Date.now())t=`Mix it ${small(when(p.s))}. The dough follows ${small(when(p.s+p.mix*MIN))}.`;
@@ -701,7 +812,7 @@ const state=()=>({S,cur:dough.cur,orig:dough.orig,done:[...done],doneAt});
 let noteT;function note(t,undo,label='Undo',ms){const n=$('toast');clearTimeout(noteT);n.textContent=t;if(!t)return;if(undo){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{note('');undo()};n.append(b)}noteT=setTimeout(()=>note(''),ms||(undo?8000:3500))}
 const wipe=p=>{for(const k of[...done.keys()])if(k.startsWith(p))done.delete(k)};
 async function write(X,fn,done){if(busy)return false;if(!X.ready){note('Your recipes have not loaded yet, so nothing was saved.');return false}
- busy=true;try{await fn();note(done);return true}catch(e){note(e?.code==='invalid_argument'?'That could not be saved.':'That did not save. Your browser may be blocking storage or be out of space.');return false}finally{busy=false}}
+ busy=true;try{await fn();note(done);return true}catch(e){note(noRoom(e)?'Not saved: this device is out of storage. Free up some space and try again.':'Not saved: your browser does not let this page store anything. Try a normal window instead of a private one.',null,'',8000);return false}finally{busy=false}}
 const ref=(X,id)=>db.collection(X.col).doc(id);
 const put=(X,id,v,at)=>ref(X,id).set({...pack(X,v),at});
 let saved=false,saveT;
@@ -715,6 +826,31 @@ async function del(){const X=A(),d=X.D.find(x=>x.id===doomed);if(!d)return;
  if(await write(X,()=>ref(X,d.id).delete(),'')){X.D=X.D.filter(x=>x.id!==d.id);const inside=here.p==='rec';if(X.cur===d.id)X.cur=X.orig=null;if(inside)leave();else lists();
   note(`Deleted ${d.v[X.nk]}.`,async()=>{if(await write(X,()=>put(X,d.id,d.v,d.at),'Restored.')&&!X.D.some(x=>x.id===d.id)){X.D.push(d);lists()}})}}
 
+/* The page about a recipe: a picture, a few words and how to make it. Recipes from the library bring their text along (texts.js), in the
+   language of the app; as soon as somebody writes their own, that is kept with the recipe instead */
+const TEXTS=window.DOUGH_TEXTS||{},given=s=>{const t=TEXTS[s.src||s.name]?.[window.doughLang.lang==='de'?1:0];return t?{note:window.doughLang.spell(t.note),how:window.doughLang.spell(t.how)}:{note:'',how:''}},noteOf=s=>s.note||given(s).note,howOf=s=>s.how||given(s).how;
+let howOpen=false,howFor=null;
+// Where nobody has written anything, the steps of the recipe are a start
+const ownHow=()=>{const g=S.leaven==='starter'?'Mix the dough':ahead()?`Mix the ${ahead().toLowerCase()}`:chem(S)?'Mix':'Mix the dough';return[g,...S.steps.filter(x=>x.n.trim()).map(x=>x.x>1?`${x.n} ${x.x} times`:x.n.trim()),...S.bake.map(say)].map(tr).join('\n')};
+// Written with a free line between the steps, so they are easy to tell apart
+const apart=t=>t.split('\n').filter(x=>x.trim()).join('\n\n');
+const grow=e=>{if(!CSS.supports('field-sizing','content')){e.style.height='auto';e.style.height=e.scrollHeight+'px'}};
+function aboutDraw(act){if(S.view!=='about')return;const own=!guest;if(howFor!==(dough.cur||guest)){howFor=dough.cur||guest;howOpen=false}
+ $('shot').className=S.pic?'':'no';put2($('shot'),S.pic?`<img src="${S.pic}" alt="">`:drawIcon(iconOf(S)));$('shotbar').hidden=!own;$('shotadd').textContent=S.pic?'Change picture':'Add a picture';$('shotoff').hidden=!S.pic;
+ const n=$('note');n.readOnly=!own;n.hidden=!own&&!noteOf(S);if(act!=='note'&&n.value!==noteOf(S))n.value=noteOf(S);grow(n);
+ const T=times().own,m=S.steps.reduce((t,x,i)=>t+T[i].m*x.x,0)+S.bake.reduce((t,x)=>t+(x.k==='bake'?x.m:0),0);
+ put2($('facts'),[['Dough',size(S)],['Hydration',+S.hyd.toFixed(1)+' %'],...(m?[['Takes about',dur(m<90?Math.round(m/5)*5:Math.round(m/30)*30)]]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''));
+ const how=howOf(S),L=how.split('\n').map(x=>x.trim()).filter(Boolean);$('howedit').hidden=!own;$('howedit').textContent=howOpen?'Done':L.length?'Edit':'Write them';$('howhead').hidden=!own&&!L.length;$('howbox').hidden=!howOpen;$('howlist').hidden=howOpen;put2($('howlist'),L.map(x=>`<li><span>${esc(x)}</span></li>`).join(''));if(howOpen&&act!=='howin'&&$('howin').value!==S.how)$('howin').value=apart(S.how||how);if(howOpen)grow($('howin'));barDraw([])}
+// A picture is cut to 3:2 and made small enough to travel with the recipe to the account
+async function takePic(file){let b;try{b=await createImageBitmap(file)}catch{note('That picture could not be opened. Try a JPEG or PNG.');return}
+ const room=Math.min(20000,29000-JSON.stringify({...pack(dough,S),pic:''}).length),R=1.5,w=Math.min(b.width,b.height*R),h=w/R,c=document.createElement('canvas');let best='';
+ for(const x of[720,600,480,400,320,240]){if(best)break;c.width=Math.min(x,Math.round(w));c.height=Math.round(c.width/R);const k=c.getContext('2d');k.imageSmoothingQuality='high';k.fillStyle='#fff';k.fillRect(0,0,c.width,c.height);k.drawImage(b,(b.width-w)/2,(b.height-h)/2,w,h,0,0,c.width,c.height);for(const q of[.8,.7,.6,.5,.42]){let u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);if(u.length<=room){best=u;break}}}
+ b.close?.();if(!best){note('That picture could not be made small enough.');return}S.pic=best;render()}
+$('shotadd').onclick=()=>$('shotfile').click();$('shotfile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';e.stopPropagation();if(f)takePic(f)});
+$('shotoff').onclick=()=>{const was=S.pic;S.pic='';render();note('Picture removed.',()=>{S.pic=was;render()})};
+$('note').addEventListener('input',e=>{e.stopPropagation();const x=e.target.value.replace(/\s*\n+\s*/g,' ');S.note=x===given(S).note?'':x;render()});
+$('howin').addEventListener('input',e=>{e.stopPropagation();const x=e.target.value.replace(/\n\s*\n/g,'\n');S.how=x.trim()===given(S).how?'':x;render()});
+$('howedit').onclick=()=>{howOpen=!howOpen;if(howOpen){if(!howOf(S))S.how=ownHow();$('howin').value=apart(howOf(S))}render();if(howOpen)$('howin').focus()};
 /* Tapping a weight in the recipe edits it. All the other weights stay as they are, and the percentages, the dough size
    and the piece weight follow. A poolish or biga keeps its own flour to water ratio. */
 let oops='',oopsT;
@@ -731,23 +867,26 @@ function amend(k,g){const w=shown(),ex=w.ex,sour=S.leaven==='starter',W=S.shyd/1
  for(const e in lab)if(o[e]!=null&&!(o[e]>=R[e][0]-1e-9&&o[e]<=R[e][1]+1e-9)){const[n,u,m=1]=lab[e],f=x=>(+(x*m).toFixed(x*m<10?2:1)).toLocaleString('en');return`Not changed: ${n} would come to ${f(o[e])} ${u}, outside ${f(R[e][0])}–${f(R[e][1])} ${u}.`}
  if(o.inc.some(x=>x.p>100))return'Not changed: that would be more than the flour itself.';
  const n=clean({...S,...o});if(calc(n).over)return'Not changed: the starter or preferment would hold more than this dough needs.';S=n;return''}
-function editRow(b){const li=b.closest('li'),k=b.dataset.e,was=b.textContent.replace(/[^\d.]/g,''),box=document.createElement('span');box.className='edit';box.innerHTML=`<input type="number" enterkeyhint="done" step="any" min="0" aria-label="Weight of ${esc(li.querySelector('.t').textContent)} in grams" value="${was}">g`;
+const mark=x=>{if(!coarse.matches){x.select();return}if(x._was||x.value==='')return;x._was=[x.value,x.placeholder];x.placeholder=x.value;x.value='';x.classList.add('was')};
+const unmark=x=>{const w=x?._was;if(!w)return;delete x._was;x.placeholder=w[1];x.classList.remove('was');const t=x._typed;delete x._typed;if(x.value===''){if(t)x.dispatchEvent(new Event('change',{bubbles:true}));else x.value=w[0]}};
+document.addEventListener('input',e=>{if(e.target._was)e.target._typed=true},true);
+function editRow(b){const li=b.closest('li'),k=b.dataset.e,was=wt(b._to??0).replace(/[^\d.]/g,''),box=document.createElement('span');box.className='edit';box.innerHTML=`<input type="number" enterkeyhint="done" step="any" min="0" aria-label="Weight of ${esc(li.querySelector('.t').textContent)} in grams" value="${was}">g`;
  li.append(box);const x=box.firstChild;let off=false;box.style.height=li.firstChild.offsetHeight-1+'px';
  x.addEventListener('input',e=>e.stopPropagation());x.addEventListener('change',e=>e.stopPropagation());x.addEventListener('keydown',e=>{if(e.key==='Escape'){off=true;x.blur()}});
  x.addEventListener('blur',()=>{box.remove();const g=+x.value;if(off||x.value===''||x.value===was||!(g>=0))return;oops=amend(k,g);clearTimeout(oopsT);if(oops)oopsT=setTimeout(()=>{oops='';render()},7000);render();
   // The typed number is already on screen, so it does not count up to itself
-  if(!oops){rolling.delete(b);b._now=b._to;b.textContent=wt(b._to)}},{once:true});x.focus();x.select()}
+  if(!oops){rolling.delete(b);b._now=b._to;b.textContent=wt(b._to)}},{once:true});x.focus();mark(x)}
 document.addEventListener('click',e=>{const b=e.target.closest?.('#out b[data-e],#preout b[data-e]');if(!b||e.detail===0)return;e.stopPropagation();e.preventDefault();if(!b.closest('li').querySelector('.edit'))editRow(b)},true);
 /* From amounts: the weights of a finished recipe, back to its percentages. The flour and water in the starter count too,
    as everywhere else, so the recipe that comes out gives exactly the weights that went in. */
 const blank=()=>({name:'',n:1,flour:[null],fn:[''],water:null,leaven:'starter',lv:null,sh:100,pre:'none',pf:null,salt:null,oil:null,butter:null,sugar:null,honey:null,inc:[],rich:false,lev2:null,leaven2:'instant',more:false});
 let rev=blank();
 function reverse(v){const X=EX(v),g=x=>x>0?x:0,F=v.flour.reduce((t,x)=>t+g(x),0);if(!F)return null;const lv=g(v.lv),sour=v.leaven==='starter'&&lv>0,ch=K[v.leaven]?.chem,sf=sour?lv/(1+v.sh/100):0,T=F+sf,p=x=>g(x)/T*100;
- const inc=v.inc.filter(x=>g(x.g)).map((x,i)=>({n:x.n.trim()||`Inclusion ${i+1}`,p:p(x.g)})),total=F+g(v.water)+lv+g(v.salt)+X.reduce((t,[k])=>t+g(v[k]),0)+v.inc.reduce((t,x)=>t+g(x.g),0),n=Math.max(1,Math.round(g(v.n)));
+ const inc=v.inc.filter(x=>g(x.g)).map((x,i)=>({n:plain(x.n.trim())||tr(`Inclusion ${i+1}`),p:p(x.g)})),total=F+g(v.water)+lv+g(v.salt)+X.reduce((t,[k])=>t+g(v[k]),0)+v.inc.reduce((t,x)=>t+g(x.g),0),n=Math.max(1,Math.round(g(v.n)));
  const o={mode:'pieces',n,w:total/n,hyd:p(g(v.water)+lv*(sour?1:0)-sf),salt:p(v.salt),leaven:v.leaven==='starter'&&!sour?'instant':v.leaven,leaven2:v.leaven2,sunit:'%',shyd:v.sh,yeast:0,pre:'none',inc,mix:[],steps:[],bake:[],name:v.name.trim()||'New dough'};
  for(const[k]of X)o[k]=p(v[k]);if(sour)o.starter=p(lv);else if(ch)o.chem=p(lv);else if(K[o.leaven])o.yeast=p(lv)/K[o.leaven].f;
  if(!sour&&!ch&&v.pre!=='none'&&g(v.pf)){o.pre=v.pre;o.prep=p(v.pf)}
- const nm=(x,i)=>flourName(v.fn[i]||'')||(i?`Flour ${i+1}`:S.plain);o.mix=tidyMix(v.flour.map((x,i)=>({n:nm(x,i),p:g(x)/F*100})).filter(x=>x.p).reduce((a,x)=>{const y=a.find(y=>same(y.n,x.n));if(y)y.p+=x.p;else a.push(x);return a},[]));
+ const nm=(x,i)=>flourName(v.fn[i]||'')||(i?tr(`Flour ${i+1}`):S.plain);o.mix=tidyMix(v.flour.map((x,i)=>({n:nm(x,i),p:g(x)/F*100})).filter(x=>x.p).reduce((a,x)=>{const y=a.find(y=>same(y.n,x.n));if(y)y.p+=x.p;else a.push(x);return a},[]));
  // What the calculator cannot hold is named rather than quietly changed
  const lab={hyd:'Hydration',salt:'Salt',starter:'Starter',shyd:'Starter hydration',yeast:K[o.leaven]?.name,chem:K[o.leaven]?.name,prep:'Flour in the preferment'};for(const[k,t]of X)lab[k]=t;
  const f=x=>+x.toFixed(x<10?2:1);let bad='';for(const k in lab)if(!bad&&o[k]!=null&&(o[k]<R[k][0]-1e-9||o[k]>R[k][1]+1e-9)){const m=k==='yeast'?K[o.leaven].f:1;bad=`${lab[k]} comes to ${f(o[k]*m)} %, but the calculator only goes from ${f(R[k][0]*m)} to ${f(R[k][1]*m)} %.`}
@@ -758,15 +897,18 @@ function reverse(v){const X=EX(v),g=x=>x>0?x:0,F=v.flour.reduce((t,x)=>t+g(x),0)
  const rows=[['Hydration',o.hyd],...sour?[['Starter',o.starter]]:lv?[[K[o.leaven].name,p(lv)]]:[],...o.prep!=null?[[o.pre==='poolish'?'Flour in the poolish':'Flour in the biga',o.prep]]:[],...o.salt?[['Salt',o.salt]]:[],...X.filter(e=>o[e[0]]).map(e=>[e[1],o[e[0]]]),...inc.map(x=>[x.n,x.p]),...(o.mix.length>1?o.mix.map(x=>[x.n,x.p]):[])].map(([a,b])=>[a,f(b)+' %']);
  if(!bad&&calc(clean({...base,...o})).over)bad=sour?'The starter holds more water than the whole dough.':'The preferment holds more water than the whole dough.';
  return{o,rows,total,T,F,n,bad:g(v.water)?bad:'Now add the water.'}}
-function revBuild(){const v=rev,ch=K[v.leaven]?.chem,num=(k,l,x,u='g',ph='0')=>`<div class="rv"><label for="rv-${k}">${l}</label><input type="number" enterkeyhint="next" step="any" min="0" id="rv-${k}" data-rv="${k}" value="${x??''}" placeholder="${ph}"><span class="soft">${u}</span></div>`,opt=(a,s)=>a.map(([k,t])=>`<option value="${k}"${k===s?' selected':''}>${t}</option>`).join('');
- $('revin').innerHTML=v.flour.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="next" id="rv-fn.${i}" data-rv="fn.${i}" list="rvfl" aria-label="Name of flour ${i+1}" placeholder="${i?'Which flour':esc(S.plain)}" maxlength="40" autocomplete="off" value="${esc(v.fn[i]||'')}"><input type="number" enterkeyhint="next" step="any" min="0" id="rv-flour.${i}" data-rv="flour.${i}" aria-label="Amount of flour ${i+1}" value="${x??''}" placeholder="0"><span class="soft">g</span></div>`).join('')+num('water',ch?'Water or milk':'Water',v.water)
- +`<div class="rv"><select data-rv="leaven" aria-label="Leavening">${opt([['starter','Sourdough starter'],['instant','Instant yeast'],['active','Active dry yeast'],['fresh','Fresh yeast'],['powder','Baking powder'],['soda','Baking soda']],v.leaven)}</select><input type="number" enterkeyhint="next" step="any" min="0" id="rv-lv" data-rv="lv" aria-label="Amount of leavening" value="${v.lv??''}" placeholder="0"><span class="soft">g</span></div>`
- +(v.more?`<div class="rv"><select data-rv="leaven2" aria-label="Additional leavening">${opt([['instant','Instant yeast'],['active','Active dry yeast'],['fresh','Fresh yeast'],['powder','Baking powder'],['soda','Baking soda']].filter(x=>x[0]!==v.leaven),v.leaven2)}</select><input type="number" enterkeyhint="next" step="any" min="0" id="rv-lev2" data-rv="lev2" aria-label="Amount of additional leavening" value="${v.lev2??''}" placeholder="0"><span class="soft">g</span></div>`:'')
+// From A to Z, in the language of the app
+const LEAVENS=[['starter','Sourdough starter'],['instant','Instant yeast'],['active','Active dry yeast'],['fresh','Fresh yeast'],['powder','Baking powder'],['soda','Baking soda']].sort((a,b)=>word(a[1]).localeCompare(word(b[1])));
+for(const k of['leaven','leaven2'])$(k).append(...LEAVENS.map(x=>$(k).querySelector(`[value=${x[0]}]`)).filter(Boolean));
+function revBuild(){const v=rev,ch=K[v.leaven]?.chem,num=(k,l,x,u='g',ph='0')=>`<div class="rv"><label for="rv-${k}">${l}</label><input type="number" enterkeyhint="done" step="any" min="0" id="rv-${k}" data-rv="${k}" value="${x??''}" placeholder="${ph}"><span class="soft">${u}</span></div>`,opt=(a,s)=>a.map(([k,t])=>`<option value="${k}"${k===s?' selected':''}>${t}</option>`).join('');
+ $('revin').innerHTML=v.flour.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="done" id="rv-fn.${i}" data-rv="fn.${i}" list="rvfl" aria-label="Name of flour ${i+1}" placeholder="${i?'Which flour':esc(S.plain)}" maxlength="40" autocomplete="off" value="${esc(v.fn[i]||'')}"><input type="number" enterkeyhint="done" step="any" min="0" id="rv-flour.${i}" data-rv="flour.${i}" aria-label="Amount of flour ${i+1}" value="${x??''}" placeholder="0"><span class="soft">g</span></div>`).join('')+num('water',ch?'Water or milk':'Water',v.water)
+ +`<div class="rv"><select data-rv="leaven" aria-label="Leavening">${opt(LEAVENS,v.leaven)}</select><input type="number" enterkeyhint="done" step="any" min="0" id="rv-lv" data-rv="lv" aria-label="Amount of leavening" value="${v.lv??''}" placeholder="0"><span class="soft">g</span></div>`
+ +(v.more?`<div class="rv"><select data-rv="leaven2" aria-label="Additional leavening">${opt(LEAVENS.filter(x=>x[0]!==v.leaven&&x[0]!=='starter'),v.leaven2)}</select><input type="number" enterkeyhint="done" step="any" min="0" id="rv-lev2" data-rv="lev2" aria-label="Amount of additional leavening" value="${v.lev2??''}" placeholder="0"><span class="soft">g</span></div>`:'')
  +(v.leaven==='starter'?num('sh','Starter hydration',v.sh,'%','100'):'')+num('salt','Salt',v.salt)
  +(v.leaven!=='starter'&&!ch?`<div class="rv wide"><label for="rv-pre">Preferment</label><select id="rv-pre" data-rv="pre">${opt([['none','None'],['poolish','Poolish'],['biga','Biga']],v.pre)}</select></div>`+(v.pre!=='none'?num('pf','Flour in it',v.pf)+'<p class="soft">Count its flour, water and yeast in the amounts above too.</p>':''):'')
  +(v.rich?E.map(([k,l])=>num(k,l,v[k])).join(''):'')
- +v.inc.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="next" id="rv-in.${i}" data-rv="in.${i}" list="rvinc" aria-label="Name of inclusion ${i+1}" placeholder="Inclusion" maxlength="40" autocomplete="off" value="${esc(x.n)}"><input type="number" enterkeyhint="next" step="any" min="0" id="rv-ig.${i}" data-rv="ig.${i}" aria-label="Amount of inclusion ${i+1}" value="${x.g??''}" placeholder="0"><span class="soft">g</span></div>`).join('')
- +`<datalist id="rvfl">${KNOWN.map(x=>`<option value="${x}">`).join('')}</datalist><datalist id="rvinc">${INC.map(x=>`<option value="${x}">`).join('')}</datalist><button class="rvadd" data-more="flour">Flour</button>${v.more?'':'<button class="rvadd" data-more="lev">Leavening</button>'}${v.rich?'':'<button class="rvadd" data-more="rich">Oil, butter, sugar</button>'}<button class="rvadd" data-more="inc">Inclusion</button>`
+ +v.inc.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="done" id="rv-in.${i}" data-rv="in.${i}" list="rvinc" aria-label="Name of inclusion ${i+1}" placeholder="Inclusion" maxlength="40" autocomplete="off" value="${esc(x.n)}"><input type="number" enterkeyhint="done" step="any" min="0" id="rv-ig.${i}" data-rv="ig.${i}" aria-label="Amount of inclusion ${i+1}" value="${x.g??''}" placeholder="0"><span class="soft">g</span></div>`).join('')
+ +`<datalist id="rvfl">${KNOWN.map(x=>`<option value="${word(x)}">`).join('')}</datalist><datalist id="rvinc">${INC.map(x=>`<option value="${word(x)}">`).join('')}</datalist><button class="rvadd" data-more="flour">Flour</button>${v.more?'':'<button class="rvadd" data-more="lev">Leavening</button>'}${v.rich?'':'<button class="rvadd" data-more="rich">Oil, butter, sugar</button>'}<button class="rvadd" data-more="inc">Inclusion</button>`
  +num('n','Pieces',v.n,'','1')+`<div class="rv wide"><label for="rv-name">Name</label><input type="text" enterkeyhint="done" id="rv-name" data-rv="name" placeholder="New dough" maxlength="50" autocomplete="off" value="${esc(v.name)}"></div>`;revDraw()}
 function revDraw(){const q=reverse(rev);$('revyes').disabled=!q||!!q.bad;$('revres').innerHTML=q?q.rows.map(([a,b])=>`<div><span>${esc(a)}</span><b>${b}</b></div>`).join('')+`<p>${q.n>1?`${q.n} × ${wt(q.total/q.n)}, `:''}${wt(q.total)} of dough${q.T>q.F?`, ${wt(q.T)} flour with the starter's`:''}</p>${q.bad?`<p><strong>${esc(q.bad)}</strong></p>`:''}`:''}
 async function revAdd(){const q=reverse(rev);if(!q||q.bad)return;const v=pack(dough,clean({...base,...q.o}));$('rev').close();const id=await create(v,`Added ${v.name}. Now you can adjust it.`);if(!id)return;rev=blank();S.round=false;go('rec',{id},'stay')}
@@ -774,42 +916,44 @@ async function revAdd(){const q=reverse(rev);if(!q||q.bad)return;const v=pack(do
   if(a==='leaven2'){rev.leaven2=x;revDraw();return}if(a==='leaven'||a==='pre'){rev[a]=x;if(rev.leaven2===rev.leaven)rev.leaven2=other(rev.leaven);if(K[rev.leaven]?.chem||rev.leaven==='starter')rev.pre='none';revBuild();$('rev').querySelector(`[data-rv="${a}"]`)?.focus();return}
   if(a==='name')rev.name=x;else if(a==='in')rev.inc[i].n=x;else if(a==='fn')rev.fn[i]=x;else if(a==='ig')rev.inc[i].g=n;else if(a==='flour')rev.flour[i]=n;else if(a==='sh')rev.sh=n??100;else rev[a]=n;revDraw()});
  R.addEventListener('change',e=>e.stopPropagation());
- // Enter goes on to the next field, so a recipe can be typed in one go
- R.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;e.preventDefault();e.stopPropagation();const l=[...$('revin').querySelectorAll('input')],n=l[l.indexOf(e.target)+1];n?n.focus():e.target.blur()});
  R.addEventListener('click',e=>{const m=e.target.closest('[data-more]')?.dataset.more;if(m){if(m==='flour')rev.flour.push(null);else if(m==='inc')rev.inc.push({n:'',g:null});else if(m==='lev')rev.more=true;else rev.rich=true;revBuild();$(m==='flour'?`rv-fn.${rev.flour.length-1}`:m==='inc'?`rv-in.${rev.inc.length-1}`:m==='lev'?'rv-lev2':'rv-oil').focus();return}
   if(e.target.closest('#revno'))R.close();else if(e.target.closest('#revyes'))revAdd();
   const q=R.getBoundingClientRect();if(e.target===R&&(e.clientX||e.clientY)&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))R.close()})}
 function set(k,v){if(!Number.isFinite(v))return;if(k==='n')v=Math.round(v);S[k]=Math.min(R[k][1],Math.max(R[k][0],v));render()}
 const num=(k,v)=>k==='yeast'?v/yf():v;
 document.addEventListener('input',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.inc;if(q){if(x!==''&&+x>=0&&+x<=100)setInc(q,+x);return}
- const w=e.target.dataset;if(id==='bowl'&&x==='')return set('bowl',0);if(id==='start'){setStart(x);return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:x});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
- if(w.bn)return setBake(+w.bn,{n:x});if(w.b==='s')return setBake(+w.i,{s:e.target.checked});if(w.b){const[lo,hi]=w.b==='c'?[30,550]:[0,600];if(x!==''&&+x>=lo&&+x<=hi)setBake(+w.i,{[w.b]:Math.round(+x)});return}if(id.startsWith('r-'))set(key(id.slice(2)),num(id.slice(2),+x));
- else if(id==='name'){S[A().nk]=x;render()}
+ const w=e.target.dataset;if(id==='bowl'&&x==='')return set('bowl',0);if(id==='start'){setStart(x);return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:plain(x)});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
+ if(w.bn)return setBake(+w.bn,{n:plain(x)});if(w.b==='s')return setBake(+w.i,{s:e.target.checked});if(w.b){const[lo,hi]=w.b==='c'?[30,550]:[0,600];if(x!==''&&+x>=lo&&+x<=hi)setBake(+w.i,{[w.b]:Math.round(+x)});return}if(id.startsWith('r-'))set(key(id.slice(2)),num(id.slice(2),+x));
+ else if(id==='name'){S[A().nk]=x===word(A().orig?.name??'')?A().orig.name:x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v>=R[k][0]&&v<=R[k][1]){if(id==='use')S.match=false;set(k,v)}}});
 document.addEventListener('change',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.inc;if(q){if(x!=='')setInc(q,+x);return}
  
- if(id==='start'){setStart(x);return}if(id==='day'){const u=U(),d=new Date(midnight());d.setDate(d.getDate()+ +x);const y=S.start||nowT();u.dx=midnight(d.getTime());setStart(y);return}if(id==='nightA'||id==='nightB'){if(/^\d\d:\d\d/.test(x)){nightly[id==='nightA'?0:1]=x.slice(0,5);store.set('dough-night',nightly)}return}if(e.target.dataset.sr){setStep(+e.target.dataset.sr,{r:x});return}
+ if(id==='start'){setStart(x);return}if(id==='day'){const u=U(),d=new Date(midnight());d.setDate(d.getDate()+ +x);const y=S.start||nowT();u.dx=midnight(d.getTime());setStart(y,true);return}if(id==='nightA'||id==='nightB'){if(/^\d\d:\d\d/.test(x)){nightly[id==='nightA'?0:1]=x.slice(0,5);store.set('dough-night',nightly)}return}if(id==='awayA'||id==='awayB'){if(/^\d\d:\d\d/.test(x)){away[id==='awayA'?'a':'b']=x.slice(0,5);store.set('dough-away',away)}return}if(e.target.dataset.sr){setStep(+e.target.dataset.sr,{r:x});return}
  if(['leaven','pre','liq'].includes(id)){S[id]=x;if(id==='leaven'){if(chem(S))S.chem=chem(S);if(S.leaven2===x)S.lev2=0;if(!S.lev2)S.leaven2=other(x)}render()}
  // From one yeast to another the strength stays, as it does for the main leavening
  if(id==='leaven2'){const a=K[S.leaven2],b=K[x];if(!a.chem&&!b.chem)S.lev2=Math.min(R.lev2[1],+(S.lev2/a.f*b.f).toFixed(3));S.leaven2=x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v<R[k][0]||v>R[k][1])set(k,v);$(id).value=val(id)}});
+document.addEventListener('beforeinput',e=>{if(e.data===','&&e.target.type==='number'&&(1.5).toLocaleString(navigator.language)==='1.5'){e.preventDefault();document.execCommand('insertText',false,'.')}});
 document.addEventListener('focusout',e=>{if(R[e.target.id]||e.target.dataset.inc||e.target.dataset.b||e.target.dataset.sx)setTimeout(render)});
 // Only the untouched calculator and new recipe follow the new default
 $('plain').addEventListener('change',e=>{const old=S.plain,just=m=>!m?.length||m.length===1&&m[0].n===old;S.plain=e.target.value;for(const k in frees)if(just(frees[k].v?.mix))frees[k].v.mix=[{n:S.plain,p:100}];if(free&&just(S.mix))S.mix=[{n:S.plain,p:100}];render();lists()});
 $('mixpick').addEventListener('change',e=>{const n=e.target.value;e.target.value='';if(n==='+')askFlour();else if(n){$('mixadd').hidden=true;setInc('mix:'+n,10)}});
 $('mix').addEventListener('change',e=>{const from=e.target.dataset.fl,to=e.target.value;if(from==null)return;if(to==='+'){e.target.value=from;askFlour(from)}else{$('mixadd').hidden=true;swapFlour(from,to)}});
 $('mixadd').addEventListener('submit',e=>{e.preventDefault();const n=flourName($('mixname').value),from=typed?.from;$('mixadd').hidden=true;$('mixname').blur();if(!n)return;if(from)swapFlour(from,n);else if(!mixOf(S).some(x=>same(x.n,n)))setInc('mix:'+n,10)});
-$('incadd').addEventListener('submit',e=>{e.preventDefault();const n=$('incname').value.trim();if(!n)return;if(![...INC,...S.inc.map(x=>x.n)].some(x=>same(x,n)))setInc(n,10);$('incname').value='';
- const el=[...document.querySelectorAll('#inc input[type=number]')].find(x=>same(x.dataset.inc,n));el?.focus();el?.select()});
-/* Typing in a field: tapping it marks the old value, so typing replaces it. Enter, a tap anywhere else
+$('incadd').addEventListener('submit',e=>{e.preventDefault();const n=plain($('incname').value.trim());if(!n)return;if(![...INC,...S.inc.map(x=>x.n)].some(x=>same(x,n)))setInc(n,10);$('incname').value='';
+ const el=[...document.querySelectorAll('#inc input[type=number]')].find(x=>same(x.dataset.inc,n));el?.focus();if(el)mark(el)});
+/* Typing in a field: tapping it marks the old value, so typing replaces it. On touchscreens marked text would bring up
+   the phone's Cut and Copy bar, so there the old value turns pale and gives way instead; a second tap brings it back
+   for editing, and leaving the field without typing keeps it. Enter, a tap anywhere else
    and closing the phone's keyboard all leave it again */
 {const typing=()=>{const a=document.activeElement;return a?.matches?.('input:not([type=range],[type=checkbox],[type=file])')?a:null};
  let fresh=null;const marks=x=>x.type==='number'||!!x.dataset?.st;
- document.addEventListener('focusin',e=>{fresh=null;if(marks(e.target)){fresh=e.target;fresh.select()}});
- document.addEventListener('click',e=>{const x=e.target;if(x===fresh)x.select();fresh=null;
+ document.addEventListener('focusin',e=>{fresh=null;if(marks(e.target)&&!e.target.readOnly){fresh=e.target;mark(fresh)}});
+ document.addEventListener('focusout',e=>unmark(e.target));
+ document.addEventListener('click',e=>{const x=e.target;if(x===fresh)mark(x);else unmark(x);fresh=null;
   // A label only names its field; just the value itself opens it
   const l=x.closest?.('label');if(l?.control&&l.control!==x&&l.control.type!=='checkbox')e.preventDefault()});
- document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a!==typing()||/^(inc|mix)name$/.test(a.id)&&a.value.trim())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
+ document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a.tagName==='TEXTAREA'||a!==typing()||/^(inc|mix)name$/.test(a.id)&&a.value.trim())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
  let px=0,py=0;document.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
  document.addEventListener('pointerup',e=>{const a=typing();if(a&&e.target!==a&&!e.target.closest?.('input,select')&&Math.hypot(e.clientX-px,e.clientY-py)<10)a.blur()});
  // Going back on a phone hides the keyboard but keeps the field open: when the visible page grows again, leave it
@@ -872,7 +1016,7 @@ function initial(k){if(k==='loss'||E.some(e=>e[0]===k))return 0;const o=dough.or
  if(k==='chem'&&o.leaven!==S.leaven)return chem(S);return o[k]??base[k]}
 function reset(x,touch){const inc=x.dataset.inc,id=x.type==='range'&&!inc?x.id.slice(2):x.id;const back=inc?.startsWith('mix:')?(dough.orig&&mixOf({...S,...dough.orig}).find(y=>'mix:'+y.n===inc)?.p)??0:0;if(inc)setInc(inc,back);else{if(id==='use')S.match=true;set(key(id),initial(key(id)))}
  // The field may be open: show the new value there too. A finger leaves it, a mouse can type on
- const a=document.activeElement;if(a?.type==='number'&&(inc?a.dataset.inc===inc:a.id===id)){a.value=inc?back:val(id);if(touch)a.blur();else a.select()}}
+ const a=document.activeElement;if(a?.type==='number'&&(inc?a.dataset.inc===inc:a.id===id)){a.value=inc?back:val(id);delete a._was;if(touch)a.blur();else a.select()}}
 let tapAt=0,tapOn=null,twice=null;
 document.addEventListener('pointerdown',e=>{const x=e.target;twice=null;
  // On phones a tapped slider or button does not take the focus, and a focused field would keep showing its old number
@@ -888,17 +1032,17 @@ for(const t of['pointerup','pointercancel','blur'])addEventListener(t,letGo);doc
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-s],[data-f]'))e.preventDefault()});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.p){b.blur();document.activeElement?.blur();setMode(d.p);return}
- if(d.way){const w=ways[+d.way];document.activeElement?.blur();sooner=false;w?.go();render();return}
- if('sooner'in d){sooner=true;planDraw();return}if('folds'in d){foldsOpen=!foldsOpen;planDraw();return}if(d.inc2){const u=U(),k=d.inc2,on=k==='lead'?!leadOf(u):!bakeOf(u);u[k]=on;store.set('dough-'+k,on);if(!begun(u))delete u.fix;sooner=false;render();return}if(d.chill){chillBy(+d.chill);return}if('cold'in d){const u=U();delete u.warm;delete u.cold;if(!begun(u))delete u.fix;render();return}if('unquick'in d){unquick(U());render();return}
- if(d.peak){if(+d.peak){const h=S.fmode==='all'?S.fh/100:S.fwater/S.feed;S.fmode='time';S.feed=+d.peak;S.fwater=+(d.peak*h).toFixed(2)}else S.fmode='all';b.blur();goView('levain');return}
+ if(d.way){const w=ways[+d.way];document.activeElement?.blur();w?.go();render();return}
+ if('folds'in d){foldsOpen=!foldsOpen;planDraw();return}if(d.inc2){const u=U(),k=d.inc2,on=k==='lead'?!leadOf(u):!bakeOf(u);u[k]=on;store.set('dough-'+k,on);if(!begun(u))delete u.fix;render();return}if(d.chill){chillBy(+d.chill);return}if('cold'in d){const u=U();delete u.cold;if(!begun(u))delete u.fix;render();return}if('unquick'in d){unquick(U());render();return}
+ if(d.peak){if(+d.peak){const h=S.fmode==='all'?S.fh/100:S.fwater/S.feed;S.fmode='time';S.feed=+d.peak;S.fwater=+(d.peak*h).toFixed(2);store.set('dough-feed',lent=+d.peak)}else S.fmode='all';b.blur();goView('levain');return}
  if(b.id==='nightsw'){const u=U();u.off?delete u.off:u.off=1;if(!begun(u))delete u.fix;render();return}
- if(b.id==='unplan'){const u=U(),was=Object.fromEntries(PLAN.map(k=>[k,u[k]])),id=dough.cur;clearAt(u);sooner=false;render();note('Plan cleared.',()=>{for(const k of PLAN)if(k!=='was')was[k]===undefined?delete u[k]:u[k]=was[k];if(dough.cur===id){S.start=u.start??nowT();render()}lists()});return}
- if(d.tick){const k=d.tick;if(done.has(k))done.delete(k);else{done.set(k,b.lastChild._to);doneAt=Date.now()}render();if(done.has(k))ticked(b);return}
+ if(b.id==='unplan'){const u=U(),was=Object.fromEntries(PLAN.map(k=>[k,u[k]])),id=dough.cur;clearAt(u);render();note('Plan cleared.',()=>{for(const k of PLAN)if(k!=='was')was[k]===undefined?delete u[k]:u[k]=was[k];if(dough.cur===id){S.start=u.start??nowT();render()}lists()});return}
+ if(d.tick){const k=d.tick;if(done.has(k))done.delete(k);else{done.set(k,b.lastChild._to);doneAt=Date.now()}render();if(done.has(k))ticked(b);if(guest&&done.has(k))keep();else if(done.has(k)&&k[0]!=='f'&&k[0]!=='p')overdue();return}
  if(d.clear){wipe(d.clear);render();return}
  if(b.id==='round'||b.id==='round2'){S.round=!S.round;render();return}if(b.id==='match'){S.match=!S.match;render();return}
  if(d.go){visit(d.go);return}if('back'in d){leave();return}if(d.base){startFrom(d.base);return}if(d.open){go('rec',{id:d.open});return}if(d.menu){picked=dough.D.find(x=>x.id===d.menu);if(picked){$('menut').textContent=picked.v.name||'Untitled';$('menu').showModal()}return}
  if('do'in d){$('menu').close();if(d.do==='del')askDel(picked);else if(d.do==='copy')listTwin(picked);return}if(b.id==='go'){const t=top();t?go('rec',{id:t.id}):go('new');return}
- if(d.end){finish(here.p==='rec'?dough.cur:top().id,d.end);return}if(d.lib){const v=LIB[d.lib].v,j=JSON.stringify(v),have=dough.D.find(x=>JSON.stringify(x.v)===j);if(have){go('rec',{id:have.id});return}loadGuest(LIB[d.lib].v,'From the library');go('guest');return}if(d.libadd){libAdd(+d.libadd);return}if('kind'in d){kind=d.kind;hits();return}if('tp'in d){setTheme(d.tp);return}if(d.ip){setPack(d.ip);return}if(b.id==='icon'){openPick();return}if(b.id==='pickno'){$('pick').close();return}if('pick'in d){setIcon(d.pick);return}
+ if(d.end){finish(here.p==='rec'?dough.cur:top().id,d.end);return}if(d.lib){const v=LIB[d.lib].v,j=core(v),have=dough.D.find(x=>core(x.v)===j);if(have){go('rec',{id:have.id});return}loadGuest(LIB[d.lib].v,'From the library');go('guest');return}if(d.libadd){libAdd(+d.libadd);return}if('kind'in d){kind=d.kind;hits();return}if('tp'in d){setTheme(d.tp);return}if(d.ip){setPack(d.ip);return}if(b.id==='icon'){openPick();return}if(b.id==='pickno'){$('pick').close();return}if('pick'in d){setIcon(d.pick);return}
  if(b.id==='hi'){greet();return}if(b.id==='take'){take();return}if(b.id==='twin'){twin();return}if(b.id==='fresh'){fresh();return}
  if(b.id==='up'){b.blur();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});return}
  if(b.id==='bar'){resNow().scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});return}
@@ -927,7 +1071,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(b.id==='copy2')copy(b,planText());});
 // A tap beside a small window closes it too
 for(const w of[$('ask'),$('menu'),$('pick')])w.addEventListener('click',e=>{const q=w.getBoundingClientRect();if(e.target===w&&(e.clientX||e.clientY)&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))w.close()});
-async function copy(b,t){const was=b.dataset.was??=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=was,1600)}
+async function copy(b,t,link){const was=b.dataset.was??=b.textContent;try{await navigator.clipboard.writeText(link?t:t.split('\n').map(tr).join('\n'));b.textContent=link?'Link copied':'Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=was,1600)}
 
 // Theme: follows the system until one is picked in the settings
 const darkNow=matchMedia('(prefers-color-scheme: dark)');function tint(){const t=document.documentElement.dataset.pick||'',d=t?t==='dark':darkNow.matches,tab=TABS.includes(here.p);document.querySelector('meta[name=theme-color]').content=d?tab?'#252a26':'#191c1a':tab?'#fafbf2':'#f1f4e2';for(const b of document.querySelectorAll('[data-tp]'))b.setAttribute('aria-pressed',b.dataset.tp===t)}
@@ -937,21 +1081,21 @@ function setTheme(t){const turn=()=>{if(t)document.documentElement.dataset.pick=
 // Sharing: a recipe travels inside the link itself, so nothing is uploaded anywhere
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const decode=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-async function share(b){const v=named(pack(dough,S)),o={name:v.name};for(const k of SAVE)if(JSON.stringify(v[k])!==JSON.stringify(base[k]))o[k]=v[k];
- const url=location.href.split('#')[0]+'#r='+enc(o);if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:v.name,text:`${v.name}, a recipe for the dough calculator`,url});return}catch(e){if(e.name==='AbortError')return}}
- copy(b,url).then(()=>{if(b.textContent==='Copied')b.textContent='Link copied'})}
+async function share(b){const v=named(pack(dough,S)),o={name:v.name};for(const k of SAVE)if(k!=='pic'&&JSON.stringify(v[k])!==JSON.stringify(base[k]))o[k]=v[k];
+ const url=location.href.split('#')[0]+'#r='+enc(o);if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:word(v.name),text:tr(`${v.name}, a recipe for the dough calculator`),url});return}catch(e){if(e.name==='AbortError')return}}
+ copy(b,url,true)}
 // A shared recipe opens with all its values straight away; it joins this person's recipes when they add it
 function received(link=location.hash){const m=link.match(/^#r=([\w-]+)/);if(!m)return;const how=location.hash?'stay':undefined;
  let v;try{v=pack(dough,clean(decode(m[1])));v.name=v.name.slice(0,50)}catch{if(how)go('home',{},how,home());note('That recipe link is incomplete. Ask for it to be sent again.');return}
- const same=dough.D.find(d=>JSON.stringify(named(d.v))===JSON.stringify(named(v)));if(same){go('rec',{id:same.id},how,home());note(`You already have ${v.name}.`);return}
+ const same=dough.D.find(d=>core(named(d.v))===core(named(v)));if(same){go('rec',{id:same.id},how,home());note(`You already have ${v.name}.`);return}
  loadGuest(v,'Shared with you');go('guest',{},how,home()+link)}
 // It joins this person's recipes when they add it
-async function keep(){const v=pack(dough,S);v.name=v.name.trim()||'Shared recipe';const id=await create(v,`Added ${v.name}.`);if(id&&chosen(gu)){const{was,...x}=gu;uses[id]={...x,at:Date.now()}}if(id)go('rec',{id},'stay',home())}
+async function keep(){const v=pack(dough,S);v.name=v.name.trim()||'Shared recipe';const ticks=[...done],view=S.view,y=scrollY,id=await create(v,ticks.length?`Added ${v.name} to My recipes, so your ticks are kept.`:`Added ${v.name}.`);if(!id)return;if(chosen(gu)||ticks.length){const{was,...x}=gu;uses[id]={...x,at:Date.now(),done:ticks,view}}go('rec',{id},'stay',home());if(ticks.length){if(S.view!==view)goView(view);scrollTo(0,y);lastY=y}}
 $('keep').onclick=keep;
 async function addAll(list){if(await write(dough,async()=>{for(const[i,v]of list.entries())await db.collection('defaults').doc().set({...v,at:Date.now()+i})},`Added ${list.length} ${list.length===1?'recipe':'recipes'}.`))lists()}
 function backup(){const o={app:'dough-calculator',flour:S.plain,version:1,saved:new Date().toISOString(),recipes:dough.D.map(d=>d.v)},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='dough-recipes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-async function restoreFile(f){let o;try{o=JSON.parse(await f.text());if(o.app!=='dough-calculator'||!Array.isArray(o.recipes))throw 0}catch{note('That file is not a backup from this app.');return}
- const have=new Set(dough.D.map(d=>JSON.stringify(d.v))),list=o.recipes.slice(0,300).filter(x=>x&&typeof x==='object').map(x=>pack(dough,clean(x))).map(v=>v.mix.length||!o.flour?named(v):{...v,mix:tidyMix([{n:String(o.flour),p:100}])}).filter(v=>!have.has(JSON.stringify(v)));
+async function restoreFile(f){let o;try{o=JSON.parse(await f.text());if(o.app!=='dough-calculator'||!Array.isArray(o.recipes))throw 0}catch{note(/json|text|^$/.test(f.type)&&f.size?'That file is not a backup from this app, or it is damaged.':'Please choose the file dough-recipes.json that the app saved.',null,'',6000);return}
+ const have=new Set(dough.D.map(d=>JSON.stringify(d.v))),list=o.recipes.slice(0,2000).filter(x=>x&&typeof x==='object').map(x=>pack(dough,clean(x))).map(v=>v.mix.length||!o.flour?named(v):{...v,mix:tidyMix([{n:String(o.flour),p:100}])}).filter(v=>!have.has(JSON.stringify(v)));
  if(!list.length){note('Everything in that backup is already here.');return}note(`${list.length} ${list.length===1?'recipe':'recipes'} to add from the backup.`,()=>addAll(list),'Add',30000)}
 $('file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restoreFile(f)});
 $('share').onclick=()=>share($('share'));$('backup').onclick=backup;$('restore').onclick=()=>$('file').click();addEventListener('hashchange',()=>received());addEventListener('dough-me',hi);
@@ -963,7 +1107,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname=
    and changes that are not saved yet. The free calculator and a new recipe keep their values the same way. */
 let uses=store.get('dough-uses')||{},frees=store.get('dough-free')||{},free=null,guest=null;
 const FREE=pack(dough,clean({n:1,w:860,hyd:70,salt:2,leaven:'starter',starter:20,name:'Dough'})),anew=()=>named(FREE);
-const use=id=>uses[id]||={},baking2=u=>!!u?.c&&u.c[0]+u.c[2]>0,views=()=>[...S.leaven==='starter'||ahead()?['levain']:[],'recipe',...free?[]:['schedule','baking']];
+const use=id=>uses[id]||={},baking2=u=>!!u?.c&&u.c[0]+u.c[2]>0,views=()=>[...free?[]:['about'],...S.leaven==='starter'||ahead()?['levain']:[],'recipe',...free?[]:['schedule','baking']];
 const midnight=(t=Date.now())=>new Date(t).setHours(0,0,0,0);
 function remember(){const cnt=id=>{const r=[...$(id).querySelectorAll('.rw')];return[r.filter(x=>x.getAttribute('aria-pressed')==='true').length,r.length]};
  if(free)frees[free]={v:pack(dough,S),done:[...done]};
@@ -972,10 +1116,10 @@ function remember(){const cnt=id=>{const r=[...$(id).querySelectorAll('.rw')];re
   if(u.c[0]&&(u.start===undefined||u.auto===2)){delete u.fix;pin(u,u.start===undefined?S.start:nowT());u.lead=false;S.start=u.start}else if(!u.c[0]&&u.auto===1)dry();if(!u.c[0]&&u.c[2]&&u.start===undefined){pin(u,S.start);u.auto=2;u.lead=true}else if(!u.c[2]&&u.auto===2)dry()}
  store.set('dough-uses',uses);store.set('dough-free',frees)}
 // A recipe opens with its ticks, its start time and any unsaved changes
-function load(X,d){if(saved)unsave();free=guest=null;const u=use(d.id);X.cur=d.id;X.orig=pack(X,d.v);done=new Map(u.done||[]);sooner=false;if(!u.start&&Date.now()-u.at>432e5)delete u.off;if(u.start&&u.lead===undefined)u.lead=false;if(u.c?.[0]&&u.start===undefined&&u.began)pin(u,nowT(u.began),u.began);S={...S,...X.orig,...(u.draft?pack(X,clean(u.draft,{...base,...X.orig})):{}),start:u.start??nowT(),view:baking2(u)&&u.view||'recipe'};u.at=Date.now();render()}
+function load(X,d){if(saved)unsave();free=guest=null;const u=use(d.id);X.cur=d.id;X.orig=pack(X,d.v);done=new Map(u.done||[]);if(!u.start&&Date.now()-u.at>432e5)delete u.off;if(u.start&&u.lead===undefined)u.lead=false;if(u.c?.[0]&&u.start===undefined&&u.began)pin(u,nowT(u.began),u.began);S={...S,...X.orig,...(u.draft?pack(X,clean(u.draft,{...base,...X.orig})):{}),start:u.start??nowT(),view:baking2(u)&&u.view||'recipe'};u.at=Date.now();render()}
 function loadFree(k){if(saved)unsave();guest=null;const again=free===k;free=k;dough.cur=dough.orig=null;const f=frees[k];done=new Map(f?.done||[]);S={...S,...(f?named(pack(dough,clean(f.v,{...base,...FREE}))):anew()),name:FREE.name,view:again&&S.view==='levain'?'levain':'recipe'};render()}
 // A recipe that is not this person's own yet, from a link or from the library
-function loadGuest(v,label){if(saved)unsave();free=null;guest={from:v,label};dough.cur=dough.orig=null;done=new Map();gu={};sooner=false;S={...S,...v,start:nowT(),view:'recipe'};render()}
+function loadGuest(v,label){if(saved)unsave();free=null;guest={from:v,label};dough.cur=dough.orig=null;done=new Map();gu={};S={...S,...v,start:nowT(),view:v.note||v.how||TEXTS[v.src||v.name]?'about':'recipe'};render()}
 /* The start time is the current time, to the quarter of an hour, until one is chosen or the first ingredient is ticked off:
    from then on it belongs to this bake, and the schedule stays put */
 const nowT=(t=Date.now())=>{const d=new Date(Math.round(t/9e5)*9e5);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -986,18 +1130,20 @@ function follow(){if(here.p==='rec'||free)preWhen();if(free||here.p!=='rec'&&her
 /* Pages. Every page is a step in the browser's history, so the phone's back button works: from a recipe to where it was
    opened, from any tab to Home, and from Home out of the app. */
 const IN={rec:'calc',calc:'calc',scratch:'calc',guest:'calc'},PAGES=['home','search','mine','new','base','set','calc'],TABS=['home','search','mine'],home=()=>location.pathname+location.search;
-let here={i:0,p:'home'},ys={},skipNew=false;history.scrollRestoration='manual';
+let first=true,here={i:0,p:'home'},ys={},skipNew=false;history.scrollRestoration='manual';
 function show(st,y=0){leaving=false;
  if(st.p==='rec'&&!dough.D.some(d=>d.id===st.id)||st.p==='guest'&&!guest){go('home',{},'stay');return}
  here=st;const box=IN[st.p]||st.p,tab=TABS.includes(box);for(const p of PAGES)$('p-'+p).hidden=p!==box;$('brand').hidden=$('nav').hidden=!tab;
  for(const b of $('nav').children)b.dataset.go===st.p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  if(st.p==='rec')load(dough,dough.D.find(d=>d.id===st.id));else if(st.p==='calc'||st.p==='scratch')loadFree(st.p);else if(st.p==='guest')render();
- if(box!=='calc')for(const id of['bar','up'])$(id).classList.remove('up');lists();tint();stamp();if(box==='set')checkVersion();$('topbar').classList.remove('away','float');scrollTo(0,y);lastY=y;dispatchEvent(new CustomEvent('dough-page',{detail:st.p}))}
+ if(box!=='calc')for(const id of['bar','up'])$(id).classList.remove('up');lists();tint();stamp();if(box==='set')checkVersion();{const e=[...$('p-'+box).querySelectorAll('h1')].find(e=>!e.hidden),t=box==='home'?'':e?.textContent.trim();document.title=(t?tr(t)+' – ':'')+tr('Dough calculator');if(e&&!first){e.tabIndex=-1;e.focus({preventScroll:true})}first=false}$('topbar').classList.remove('away','float');scrollTo(0,y);lastY=y;dispatchEvent(new CustomEvent('dough-page',{detail:st.p}))}
 // how: a new step, or 'stay' to replace the current one
 function go(p,x={},how,url){const s={i:here.i+(how?0:1),p,...x};if(p==='new')skipNew=false;if(!how)ys[here.i]=scrollY;history[how?'replaceState':'pushState'](s,'',url);show(s)}
 let leaving=false;const leave=()=>{if(leaving)return;if(here.i>0){leaving=true;history.back()}else go('home',{},'stay')};
 function visit(p){if(p===here.p){scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});return}if(p==='home')leave();else go(p,{},TABS.includes(p)&&here.p!=='home'?'stay':undefined)}
-addEventListener('popstate',e=>{const s=e.state;if(!s?.p)return;if(skipNew&&s.p==='new'){skipNew=leaving=false;here=s;leave();return}show(s,ys[s.i]||0)});
+// Something went wrong that nobody expected: said once, with a way out
+let upset=false;const trouble=e=>{if(upset||!window.doughReady||/ResizeObserver|Script error/.test(e?.message))return;upset=true;note('Something went wrong here. Your recipes are safe.',()=>location.reload(),'Reload',12000)};addEventListener('error',trouble);addEventListener('unhandledrejection',e=>trouble(e.reason));
+addEventListener('popstate',e=>{for(const w of document.querySelectorAll('dialog[open]'))w.close();const s=e.state;if(!s?.p)return;if(skipNew&&s.p==='new'){skipNew=leaving=false;here=s;leave();return}show(s,ys[s.i]||0)});
 const stamp=()=>store.set('dough-page',{p:here.p,id:here.id,t:Date.now()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stamp();gone=Date.now()}else{if(Date.now()-gone>18e5)greet();lists();follow()}});let gone=Date.now();
 setInterval(()=>{if(document.hidden)return;if(here.p==='home')lists();else follow()},30000);
@@ -1014,16 +1160,18 @@ evening:['Good evening, {n}.|Something for tomorrow morning?','Good evening, {n}
 night:['Still up, {n}?|So is your starter.','Hello, night owl.|Bakers call this early.'],
 any:['Hi {n}.|What do you want to bake today?','Welcome back, {n}.|Flour’s ready when you are.','Let’s get this bread.|What will it be?','You’re on a roll, {n}.|What’s next?','No pressure, {n}.|That’s for the oven spring.','Time to make some dough.|The other kind.','Knead anything, {n}?|We have a few ideas below.','Trust the process, {n}.|And the scale.']};
 let hello='';
-function greet(){const h=new Date().getHours(),L=[...HELLO[h<5||h>=22?'night':h<11?'morning':h<17?'afternoon':'evening'],...HELLO.any].filter(x=>x!==hello);hello=L[Math.floor(Math.random()*L.length)];hi();const b=$('hi');b.classList.remove('fresh');void b.offsetWidth;b.classList.add('fresh')}
-function hi(){const n=(store.get('dough-me')?.name||'').trim().split(/\s+/)[0],[a,b]=(n?hello.replaceAll('{n}',()=>n):hello.replace('Hi {n}','Hi there').replace(/,? \{n\}/g,'')).split('|');$('hi').innerHTML=`${esc(a)}<span>${esc(b)}</span>`}
+function greet(){const h=new Date().getHours(),G=window.doughLang.lang==='de'?window.DOUGH_HELLO_DE:HELLO,L=[...G[h<5||h>=22?'night':h<11?'morning':h<17?'afternoon':'evening'],...G.any].filter(x=>x!==hello);hello=L[Math.floor(Math.random()*L.length)];hi();const b=$('hi');b.classList.remove('fresh');void b.offsetWidth;b.classList.add('fresh')}
+function hi(){const n=(store.get('dough-me')?.name||'').trim().split(/\s+/)[0],[a,b]=(n?hello.replaceAll('{n}',()=>n):hello.replace('Hi {n}','Hi there').replace('Schön, dass du da bist, {n}','Schön, dass du da bist').replace(/,? \{n\}/g,'')).split('|');$('hi').innerHTML=`${esc(a)}<span>${esc(b)}</span>`}
 
 /* The icon of a recipe: the chosen one, or else the best match for its name, and where the name says nothing, for its ingredients */
 function autoIcon(v){const n=v.name.toLowerCase().normalize('NFD').replace(/\p{M}/gu,''),hit=ICONS.find(i=>i.words?.test(n));if(hit)return hit.id;
  const rye=v.mix.reduce((t,x)=>t+(/\brye|roggen/i.test(x.n)?x.p:0),0),each=v.mode==='flour'?v.fe*1.7:v.w;
  return K[v.leaven]?.chem?v.hyd>=90?'pancakes':'cake':rye>=40?'rye':v.butter>=10&&v.sugar+v.honey>=5?'brioche':v.n>=4&&each<=150?'roll':each>=400?'loaf':'bowl'}
 function setFont(f){if(f)document.documentElement.dataset.font=f==='serif'?f:'';const now=document.documentElement.dataset.font==='serif'?'serif':'sans';if(f)try{f==='serif'?localStorage.setItem('dough-font',f):localStorage.removeItem('dough-font')}catch{}for(const b of $('fonts').children)b.setAttribute('aria-pressed',b.dataset.font===now)}
+for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.lg===window.doughLang.asked);$('langs').addEventListener('click',e=>{const l=e.target.closest('button')?.dataset.lg;if(l!=null&&l!==window.doughLang.asked)window.doughLang.set(l)});
 $('fonts').addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.font;if(f)setFont(f)});setFont();
 let pack3=store.get('dough-icons');if(!['soft','line','tile'].includes(pack3))pack3='soft';document.documentElement.dataset.icons=pack3;
+const badge=v=>v.pic?`<i class="ico photo" aria-hidden="true"><img src="${v.pic}" alt=""></i>`:drawIcon(iconOf(v));
 const drawIcon=(id,how=pack3)=>{const i=ICONS.find(i=>i.id===id)||ICONS.at(-1);return i?`<i class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"${how==='soft'?'':' class="pen"'}>${how==='soft'?i.soft:i.line}</svg></i>`:''},iconOf=v=>v.icon||autoIcon(v);
 function setPack(p){pack3=p;store.set('dough-icons',p);document.documentElement.dataset.icons=p;packs();render()}
 function packs(){for(const b of $('packs').children){b.innerHTML||=drawIcon('loaf',b.dataset.ip);b.setAttribute('aria-pressed',b.dataset.ip===pack3)}}packs();
@@ -1034,7 +1182,7 @@ function openPick(){const v=S.icon,a=autoIcon(S);$('pickgrid').innerHTML=[...ICO
 async function setIcon(id){$('pick').close();if(S.icon===id)return;S.icon=id;const X=dough,d=X.cur&&X.D.find(x=>x.id===X.cur);if(d&&X.orig){X.orig={...X.orig,icon:id};d.v={...d.v,icon:id};render();await write(X,()=>ref(X,d.id).update({icon:id}),'')}else render()}
 const mineNow=d=>uses[d.id]?.draft?{...d.v,...uses[d.id].draft,name:d.v.name}:d.v;
 const size=v=>v.mode==='flour'?`${v.n>1?v.n+' × ':''}${wt(v.fe)} flour`:`${v.n} × ${wt(v.w)}`;
-const day=t=>{const n=Math.round((midnight()-midnight(t))/864e5);return n<1?'today':n===1?'yesterday':n<7?new Date(t).toLocaleDateString('en-GB',{weekday:'long'}):new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})},on=t=>{const d=day(t);return/^[a-z]/.test(d)?d:'on '+d};
+const day=t=>{const n=Math.round((midnight()-midnight(t))/864e5);return n<1?'today':n===1?'yesterday':n<7?new Date(t).toLocaleDateString(LOC,{weekday:'long'}):new Date(t).toLocaleDateString(LOC,{day:'numeric',month:'short'})},on=t=>{const d=day(t);return/^[a-z]/.test(d)?d:'on '+d};
 const usedAt=d=>uses[d.id]?.at||(d.at>1e12?d.at:0),recent=()=>[...dough.D].sort((a,b)=>usedAt(b)-usedAt(a)||a.at-b.at);
 // A plan that nobody began is forgotten half a day after it would have been ready
 const planned=d=>{const u=uses[d.id];if(!u||!chosen(u)||baking2(u))return null;const p=planOf(d),t=p?.ok?p.end:timeOf(u)+(u.end?0:4*864e5);if(t<Date.now()-432e5){for(const k of PLAN)if(k!=='was')delete u[k];store.set('dough-uses',uses);return null}return p?.ok?p:null};
@@ -1045,42 +1193,46 @@ function nextStep(d,u){if(!u.start||!u.day)return null;const L=moments(planOf(d)
  if(x){const n=daysTo(x.t);return[`Next, ${n===1?'tomorrow':n>1?dayName(x.t):'at'} ${hm(x.t)}`,x.n]}
  return l&&Date.now()-l.t<864e5?[`Since ${hm(l.t)}`,l.n]:null}
 const DOTS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="19" cy="12" r="1.700"/></svg>';
-const item=(d,menu)=>{const v=mineNow(d);return`<li><button data-open="${esc(d.id)}">${drawIcon(iconOf(v))}<span><b>${esc(v.name||'Untitled')}</b><small>${size(v)}, ${+v.hyd.toFixed(1)}% hydration</small></span><small>${baking2(uses[d.id])?'in progress':planned(d)?'planned':uses[d.id]?.at?day(uses[d.id].at):''}</small></button>${menu?`<button class="dots" data-menu="${esc(d.id)}" aria-label="More for ${esc(v.name||'Untitled')}">${DOTS}</button>`:''}</li>`};
+const item=(d,menu)=>{const v=mineNow(d);return`<li><button data-open="${esc(d.id)}">${badge(v)}<span><b>${esc(v.name||'Untitled')}</b><small>${size(v)}, ${+v.hyd.toFixed(1)}% hydration</small></span><small>${baking2(uses[d.id])?'in progress':planned(d)?'planned':uses[d.id]?.at?day(uses[d.id].at):''}</small></button>${menu?`<button class="dots" data-menu="${esc(d.id)}" aria-label="More for ${esc(v.name||'Untitled')}">${DOTS}</button>`:''}</li>`};
 const put2=(e,h)=>{if(e._h!==h)e.innerHTML=e._h=h};
 function lists(){const L=recent(),t=top(),ready=dough.ready;
  if(here.p==='home'){$('end').hidden=!t||!baking2(uses[t.id]);$('recentbox').hidden=L.length<2;
   if(!t)put2($('go'),ready?`<strong>Add your first recipe ${ARROW}</strong><p>Set up a dough or type in the grams you use.</p>`:'');
   else{const u=uses[t.id]||{},v=mineNow(t),b=baking2(u),pl=!b&&planned(t),dl=a=>'<dl>'+a.map(([x,y])=>`<div><dt>${esc(x)}</dt><dd>${esc(y)}</dd></div>`).join('')+'</dl>';
-   put2($('go'),`<small>${b?midnight(u.began)<midnight()?'Started '+on(u.began):'Continue baking':pl?'Planned':u.at?'Last used '+on(u.at):'Ready to bake'}</small><strong>${drawIcon(iconOf(v))}<span>${esc(v.name||'Untitled')}</span> ${ARROW}</strong>`+dl(b?[u.c[0]?['Weighed',`${u.c[0]} of ${u.c[1]}`]:[v.leaven==='starter'?'Levain':v.pre==='biga'?'Biga':'Poolish',`${u.c[2]} of ${u.c[3]}`],nextStep(t,u)||['Dough',size(v)]]:pl?[nextStep(t,u)||['Dough',size(v)],[pl.v.done,small(when(pl.end))]]:[['Dough',size(v)],['Hydration',+v.hyd.toFixed(1)+' %']]))}
+   put2($('go'),`<small>${b?midnight(u.began)<midnight()?'Started '+on(u.began):'Continue baking':pl?'Planned':u.at?'Last used '+on(u.at):'Ready to bake'}</small><strong>${badge(v)}<span>${esc(v.name||'Untitled')}</span> ${ARROW}</strong>`+dl(b?[u.c[0]?['Weighed',`${u.c[0]} of ${u.c[1]}`]:[v.leaven==='starter'?'Levain':v.pre==='biga'?'Biga':'Poolish',`${u.c[2]} of ${u.c[3]}`],nextStep(t,u)||['Dough',size(v)]]:pl?[nextStep(t,u)||['Dough',size(v)],[pl.v.done,small(when(pl.end))]]:[['Dough',size(v)],['Hydration',+v.hyd.toFixed(1)+' %']]))}
   put2($('recent'),L.filter(d=>d!==t).slice(0,3).map(d=>item(d)).join(''))}
  if(here.p==='mine'){put2($('mine'),L.map(d=>item(d,true)).join(''));$('none').hidden=!!L.length||!ready}
  if(here.p==='search')hits();if(here.p==='base')bases()}
 const ARROW='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 /* Search looks through this person's recipes and the library (library.js). Own recipes have no kind, so it is told from the name and the sugar */
-const LIB=(window.DOUGH_LIBRARY||[]).map(x=>({kind:x.kind,v:pack(dough,clean(x))}));let kind='';
+const LIB=(window.DOUGH_LIBRARY||[]).map(x=>({kind:x.kind,v:pack(dough,clean({...x,src:x.name}))}));let kind='';
 const kindOf=v=>/pizza|focaccia|pita|naan|flat|tortilla|wrap|pinsa/i.test(v.name)?'Flat':/burger|hamburger|bread|brot|challah|zopf|bagel|toast/i.test(v.name)?'Bread':v.sugar+v.honey>=8||/cake|brioche|bun|cookie|muffin|waffle|scone|croissant/i.test(v.name)?'Sweet':'Bread';
 // Everything a recipe can be found by, in lower case and without accents: only what is really in it, so nothing at 0 %.
-const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss');
-const words=v=>fold([v.name,v.leaven==='starter'?'sourdough starter sauerteig':K[v.leaven].name,...named(v).mix.filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),
- ...EX(v).filter(([k])=>v[k]>0).map(x=>x[1]),v.leaven!=='starter'&&!K[v.leaven].chem&&v.pre!=='none'?v.pre:'',v.liq==='milk'?'milk':'',{Bread:'bread brot',Flat:'flatbread',Sweet:'sweet'}[kindOf(v)]].join(' '));
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/[-–]/g,' ');
+const words=v=>{const L=[v.name,...named(v).mix.filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),...EX(v).filter(([k])=>v[k]>0).map(x=>x[1])];return fold([...L.map(inOther),v.note,v.name,v.leaven==='starter'?'sourdough starter sauerteig':K[v.leaven].name,...named(v).mix.filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),
+ ...EX(v).filter(([k])=>v[k]>0).map(x=>x[1]),v.leaven!=='starter'&&!K[v.leaven].chem&&v.pre!=='none'?v.pre:'',v.liq==='milk'?'milk':'',{Bread:'bread brot',Flat:'flatbread fladen',Sweet:'sweet süß'}[kindOf(v)],v.leaven==='starter'?'':'hefe',v.liq==='milk'?'milch':''].join(' '))};
 // Another name for the same thing: the words that pick the icons group them, so braid also finds Zopf. Plain bread is too general for that
 const group=t=>{const i=ICONS.find(i=>i.words?.test(t));return i&&i.id!=='loaf'?[i.id,i.like]:[]};
-function finds(v,t){const all=words(v),name=fold(v.name),g=group(name),alike=w=>w.length>2&&g.includes(group(w)[0]||0);return!t.every(w=>all.includes(w)||alike(w))?0:t.every(w=>name.includes(w)||alike(w))?2:1}
+// Slips of the finger: one letter wrong, missing, doubled or swapped, two in a long word
+const slip=(a,b)=>{const max=a.length>6?2:1;if(Math.abs(a.length-b.length)>max)return false;let p=[],q=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++){r[j]=Math.min(q[j]+1,r[j-1]+1,q[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])r[j]=Math.min(r[j],p[j-2]+1)}p=q;q=r}return q[b.length]<=max};
+function finds(v,t){const raw=words(v),all=raw+' '+raw.replace(/ /g,'')+(t.some(w=>w.length>4&&!raw.includes(w))?' '+t.filter(w=>w.length>4&&raw.split(' ').some(x=>slip(w,x)||x.length>w.length&&slip(w,x.slice(0,w.length)))).join(' '):''),name=fold(v.name+' '+inOther(v.name)),g=group(fold(v.name)),alike=w=>w.length>2&&g.includes(group(w)[0]||0);return!t.every(w=>all.includes(w)||alike(w))?0:t.every(w=>name.includes(w)||alike(w))?2:1}
 const mainFlour=v=>{const m=[...named(v).mix].sort((a,b)=>b.p-a.p);return m[0].p>=100?m[0].n:`${Math.round(m[0].p)}% ${m[0].n}`};
 const PLUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',CHECK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
-const owned=v=>{const j=JSON.stringify(v);return dough.D.some(d=>JSON.stringify(d.v)===j)};
+// The same recipe, whatever is written or pictured on its page
+const core=v=>JSON.stringify({...v,note:'',how:'',pic:'',src:'',icon:''}),owned=v=>{const j=core(v);return dough.D.some(d=>core(d.v)===j)};
 async function libAdd(i){const v=LIB[i].v,id=await create(v,'');if(id){hits();note(`Added ${v.name} to My recipes.`,()=>go('rec',{id}),'Open')}}
 // A new recipe can start as a copy of any other. One from the library keeps its name, unless it is already taken
-const inList=(d,i)=>`<li><button data-base="${d?'d:'+esc(d.id):'l:'+i}">${drawIcon(iconOf(d?mineNow(d):LIB[i].v))}<span><b>${esc((d?d.v.name:LIB[i].v.name)||'Untitled')}</b><small>${d?`${size(mineNow(d))}, ${+mineNow(d).hyd.toFixed(1)}% hydration`:`${size(LIB[i].v)}, ${esc(mainFlour(LIB[i].v))}`}</small></span></button></li>`;
+const inList=(d,i)=>`<li><button data-base="${d?'d:'+esc(d.id):'l:'+i}">${badge(d?mineNow(d):LIB[i].v)}<span><b>${esc((d?d.v.name:LIB[i].v.name)||'Untitled')}</b><small>${d?`${size(mineNow(d))}, ${+mineNow(d).hyd.toFixed(1)}% hydration`:`${size(LIB[i].v)}, ${esc(mainFlour(LIB[i].v))}`}</small></span></button></li>`;
 function bases(){const t=fold($('q2').value.trim()).split(/\s+/),by=(a,b)=>b[1]-a[1],A=recent().map(d=>[d,finds(mineNow(d),t)]).filter(x=>x[1]).sort(by),B=LIB.map((x,i)=>[i,finds(x.v,t)]).filter(x=>x[1]&&!owned(LIB[x[0]].v)).sort(by);
  put2($('bases'),(A.length?`<h2>My recipes</h2><ul class="list">${A.map(x=>inList(x[0])).join('')}</ul>`:'')+(B.length?`<h2>Library</h2><ul class="list">${B.map(x=>inList(null,x[0])).join('')}</ul>`:'')||'<p class="empty">Nothing found. Try another word.</p>')}
 $('q2').addEventListener('input',bases);
-async function startFrom(k){const d=k[0]==='d'&&dough.D.find(d=>d.id===k.slice(2)),v=d?mineNow(d):LIB[+k.slice(2)]?.v;if(!v)return;const n=v.name.trim()||'New dough',has=dough.D.some(d=>same(d.v.name.trim(),n)),id=await create({...v,name:has?n.slice(0,45)+' copy':n},'Copied. Give it a name.');if(!id)return;$('q2').value='';skipNew=true;go('rec',{id},'stay');naming()}
+async function startFrom(k){const d=k[0]==='d'&&dough.D.find(d=>d.id===k.slice(2)),v=d?mineNow(d):LIB[+k.slice(2)]?.v;if(!v)return;const n=v.name.trim()||'New dough',has=dough.D.some(d=>same(d.v.name.trim(),n)),id=await create({...v,name:has?tr(word(n).slice(0,45)+' copy'):n},'Copied. Give it a name.');if(!id)return;$('q2').value='';skipNew=true;go('rec',{id},'stay');naming()}
 function hits(){const t=fold($('q').value.trim()).split(/\s+/),ok=(v,k)=>!kind||k===kind?finds(v,t):0,any=t[0]||kind;for(const b of $('kinds').children)b.setAttribute('aria-pressed',b.dataset.kind===kind);
- const a=any||!LIB.length?recent().map(d=>[d,ok(mineNow(d),kindOf(d.v))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>item(x[0])).join(''):'',found=LIB.map((x,i)=>[x,i,ok(x.v,x.kind)]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]),row=L=>L.map(([x,i])=>`<li><button data-lib="${i}">${drawIcon(iconOf(x.v))}<span><b>${esc(x.v.name)}</b><small>${size(x.v)}, ${esc(mainFlour(x.v))}</small></span></button>${owned(x.v)?`<button class="plus1" disabled aria-label="${esc(x.v.name)} is in your recipes">${CHECK}</button>`:`<button class="plus1" data-libadd="${i}" aria-label="Add ${esc(x.v.name)} to my recipes">${PLUS}</button>`}</li>`).join(''),l=!found.length?'':t[0]?`<h2>Library</h2><ul class="list">${row(found)}</ul>`:[['Bread','Bread'],['Flat','Pizza and flat'],['Sweet','Sweet']].map(([k,n])=>[n,found.filter(([x])=>x.kind===k)]).filter(x=>x[1].length).map(([n,L])=>`<h2>${n}</h2><ul class="list">${row(L)}</ul>`).join('');
+ const a=any||!LIB.length?recent().map(d=>[d,ok(mineNow(d),kindOf(d.v))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>item(x[0])).join(''):'',found=LIB.map((x,i)=>[x,i,ok(x.v,x.kind)]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]),row=L=>L.map(([x,i])=>`<li><button data-lib="${i}">${badge(x.v)}<span><b>${esc(x.v.name)}</b><small>${size(x.v)}, ${esc(mainFlour(x.v))}</small></span></button>${owned(x.v)?`<button class="plus1" disabled aria-label="${esc(x.v.name)} is in your recipes">${CHECK}</button>`:`<button class="plus1" data-libadd="${i}" aria-label="Add ${esc(x.v.name)} to my recipes">${PLUS}</button>`}</li>`).join(''),l=!found.length?'':t[0]?`<h2>Library</h2><ul class="list">${row(found)}</ul>`:[['Bread','Bread'],['Flat','Pizza and flat'],['Sweet','Sweet']].map(([k,n])=>[n,found.filter(([x])=>x.kind===k)]).filter(x=>x[1].length).map(([n,L])=>`<h2>${n}</h2><ul class="list">${row(L)}</ul>`).join('');
  put2($('hits'),(a?`<h2>My recipes</h2><ul class="list">${a}</ul>`:'')+(l?l:!LIB.length&&!any?'<h2>Library</h2><div class="soon"><b>Coming soon</b><small>Recipes to try and add to your own.</small></div>':'')||'<p class="empty">Nothing found. Try another word.</p>')}
 $('q').addEventListener('input',hits);function setStyle(x){if(x){style=x;store.set('dough-style',x);render()}for(const b of $('styles').children)b.setAttribute('aria-pressed',b.dataset.style===style);$('styleis').textContent=style==='routine'?'Feed mornings or before bed':'Feed at any time of day'}
-$('styles').addEventListener('click',e=>{const x=e.target.closest('button')?.dataset.style;if(x)setStyle(x)});setStyle();$('nightA').value=nightly[0];$('nightB').value=nightly[1];
+$('styles').addEventListener('click',e=>{const x=e.target.closest('button')?.dataset.style;if(x)setStyle(x)});setStyle();const awayDraw=()=>{$('awaysw').setAttribute('aria-checked',away.on);$('awayrow').hidden=!away.on;$('awayA').value=away.a;$('awayB').value=away.b};awayDraw();$('awaysw').addEventListener('click',()=>{away.on=!away.on;store.set('dough-away',away);awayDraw()});$('nightA').value=nightly[0];$('nightB').value=nightly[1];
 // The settings say which version is running, and whether a newer one is out. An installed app can stay open for days without loading it
 async function checkVersion(){const say=(t,n)=>{$('ver').firstChild.textContent=t;$('fresher').hidden=!n};say('Version '+VERSION);
  try{const m=(await(await fetch(home(),{cache:'no-store'})).text()).match(/const VERSION='([\d.]+)'/);if(!m)return;say(m[1]===VERSION?`Version ${VERSION}, up to date`:`Version ${VERSION}. Version ${m[1]} is ready.`,m[1]!==VERSION)}catch{}}
@@ -1092,7 +1244,7 @@ function finish(id,how){const u=use(id),d=dough.D.find(d=>d.id===id),mine=()=>do
  u.at=Date.now();put({draft});if(how==='again')here.p==='rec'?scrollTo(0,0):go('rec',{id});else if(here.p==='rec')leave();
  note(how==='again'?'Everything unticked.':`${d.v.name} finished.`,()=>put(was))}
 async function create(v,msg){v=named(v);const X=dough,r=X.ready&&db.collection(X.col).doc(),at=Date.now();if(!r||!await write(X,()=>r.set({...v,at}),msg))return null;if(!X.D.some(d=>d.id===r.id))X.D.push({id:r.id,at,v});return r.id}
-const naming=()=>{$('name').focus();$('name').select()};
+const naming=()=>{$('name').focus();mark($('name'))};
 // The free calculator becomes a recipe of its own
 async function take(){const k=free,id=await create({...pack(dough,S),name:'New dough'},'Added to My recipes. Give it a name.');if(!id)return;if(k==='scratch'){delete frees[k];skipNew=true}go('rec',{id},'stay');naming()}
 /* Recipes saved by earlier versions may not say which flour they use. They keep the one they have been showing, this person's
@@ -1101,9 +1253,9 @@ let synced=false,pinning=false;addEventListener('dough-synced',()=>{synced=true;
 async function pinFlours(){const X=dough;if(pinning||busy||!X.ready||store.get('dough-me')&&!synced)return;const L=X.D.filter(d=>!d.v.mix.length);if(!L.length)return;pinning=true;const mix=[{n:S.plain,p:100}];
  if(X.orig&&!X.orig.mix.length)X.orig={...X.orig,mix};if(X.cur&&!S.mix.length)S.mix=mix;for(const u of Object.values(uses))if(u.draft&&!u.draft.mix?.length)u.draft.mix=mix;
  try{for(const d of L){d.v={...d.v,mix};await ref(X,d.id).update({mix})}}catch{}pinning=false;render();lists()}
-async function twin(){const id=await create({...pack(dough,S),name:(S.name.trim()||'New dough').slice(0,45)+' copy'},'Copied. Give it a name.');if(id){go('rec',{id},'stay');naming()}}
+async function twin(){const id=await create({...pack(dough,S),name:tr(word(S.name.trim()||'New dough').slice(0,45)+' copy')},'Copied. Give it a name.');if(id){go('rec',{id},'stay');naming()}}
 // A copy made in the list stays in the list; its name can be changed straight away
-let picked=null;async function listTwin(d){const name=(d.v.name.trim()||'New dough').slice(0,45)+' copy',id=await create({...mineNow(d),name},'');if(!id)return;lists();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});note(`Added ${name}.`,()=>{go('rec',{id});naming()},'Rename')}
+let picked=null;async function listTwin(d){const name=tr(word(d.v.name.trim()||'New dough').slice(0,45)+' copy'),id=await create({...mineNow(d),name},'');if(!id)return;lists();scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});note(`Added ${name}.`,()=>{go('rec',{id});naming()},'Rename')}
 function fresh(){const was={v:pack(dough,S),done};S={...S,...anew()};done=new Map();render();const k=free;note('Back to the starting values.',()=>{if(free===k){S={...S,...was.v};done=was.done;render()}})}
 
 const restore=o=>{if(!o?.S)return;
@@ -1112,7 +1264,7 @@ S=clean(o.S);if(typeof o.S.plain!=='string')S.plain='Whole wheat flour';dough.cu
  if(dough.cur&&!uses[dough.cur])uses[dough.cur]={at:Date.now(),done:Date.now()-o.doneAt<288e5?o.done:[]};done=new Map(uses[dough.cur]?.done||[])};
 restore(store.get('dough-now2'));render();
 (async()=>{const slow=0;db=window.doughStore;
- {const X=dough;let first=true;
+ {const X=dough;let once=true;
  db.collection(X.col).onSnapshot(s=>{X.D=s.docs.map(d=>{const v=d.data();return{id:d.id,at:+v.at||0,v:pack(X,clean(v))}}).sort((a,b)=>a.at-b.at);
   const live=!s.metadata.fromCache;if(live){X.ready=true;clearTimeout(slow)}
   const c=X.D.find(d=>d.id===X.cur);
@@ -1120,7 +1272,7 @@ restore(store.get('dough-now2'));render();
   // Notes about recipes that have been gone for a while are cleared away
   for(const k in uses)if(!X.D.some(d=>d.id===k)&&Date.now()-(uses[k].at||0)>2592e6)delete uses[k];
   if(!free&&!guest)render();
-  if(first){first=false;boot();setTimeout(pinFlours,50)}else if(here.p==='rec'&&!c&&!busy&&!leaving){leave();note('This recipe was deleted on another device.')}else lists()
+  if(once){once=false;boot();window.doughReady=true;if(db.broken)note('Your saved recipes could not be read. A copy was kept on this device; please get in touch before you clear anything.',null,'',15000);else if(db.volatile)note(NOKEEP,null,'',9000);setTimeout(pinFlours,50)}else if(here.p==='rec'&&!c&&!busy&&!leaving){leave();note('This recipe was deleted on another device.')}else lists()
  },()=>{clearTimeout(slow);X.ready=false;note('Your recipes are unavailable right now. Reopen the app to try again.')})}})();
 }
 </script></body></html>
