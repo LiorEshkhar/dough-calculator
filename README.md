@@ -8,6 +8,8 @@ A dough calculator for bread, pizza and pancakes. It runs in the browser, can be
 - `recipes.js`: the recipes new visitors start with
 - `library.js`: ready-made recipes for the Search page
 - `texts.js`: what the library recipes say about themselves
+- `learn.js`: the texts and drawings of the Learn page
+- `moves.js`: its moving drawings
 - `language.js`: puts the text of `de.js`, `es.js`, `fr.js` or `it.js` over the English one. To correct a word, change it in that file
 - `icons.js`: the recipe icons, and the words that pick them
 - `store.js`: saves recipes on the device

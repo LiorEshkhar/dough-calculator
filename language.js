@@ -15,13 +15,15 @@ const exact = new Map(), parts = [], back = new Map(), files = {}, known = new M
 const numbers = t => lang === 'en' || !/\d[.,]\d/.test(t) || /\d\.\d+\.\d/.test(t) ? t : t.replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, x => { const d = (x.split('.')[1] || '').length; return (+x.replace(/,/g, '')).toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d }) });
 function put(t) {
   if (exact.has(t)) return exact.get(t);
+  // Where the app keeps a number and its unit on one line, so does the translation
+  const loose = t.replace(/\u00a0/g, ' '); if (loose !== t && exact.has(loose)) return exact.get(loose).replace(/(\d) (?=(?:°C|%|g|cm)(?!\w))/g, '$1\u00a0');
   if (!/[A-Za-z]{2}/.test(t)) return numbers(t);
   // Several sentences are taken one by one, unless they belong together
   const many = /[.!?] /.test(t);
   for (const { re, to, long } of parts) { if (many && !long) continue; const m = re.exec(t); if (m) return to.replace(/\{(\d)\}/g, (_, i) => tr(m[+i + 1])) }
   for (const [cut, join] of [[/(?<=[.!?]) +/, ' '], [/, /, ', '], [/: /, ': ']]) { const a = t.split(cut); if (a.length > 1 && a.every(x => x)) return a.map(tr).join(join) }
   const m = /^(\D+?) (\d.*)$/.exec(t); if (m) return tr(m[1]) + ' ' + tr(m[2]);
-  if (!/^(g|h|min|×|[A-Z]?[a-z]{1,3}\.|[\d\s.,:×%°C–→~]|and)+$/.test(t)) missing.add(t);
+  if (!/^(g|cm|h|min|×|[A-Z]?[a-z]{1,3}\.|[\d\s.,:×%°C–→~]|and)+$/.test(t)) missing.add(t);
   return numbers(t);
 }
 function tr(t) {
