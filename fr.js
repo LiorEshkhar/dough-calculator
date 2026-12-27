@@ -72,6 +72,8 @@ doughWords('fr', { words: {
 "Your name, profile picture, email address and recipes are then stored with Firebase, a service by Google. Other people using the app cannot see them. Without an account, everything stays on this device.": "Votre nom, votre photo de profil, votre adresse e-mail et vos recettes sont alors enregistrés chez Firebase, un service de Google. Les autres utilisateurs de l’app ne les voient pas. Sans compte, tout reste sur cet appareil.",
 "App": "App",
 "Appearance": "Apparence",
+"Flour, rounding": "Farine, arrondi",
+"Night, time away, planning": "Nuit, absences, planification",
 "Theme, font, icons, recipe page": "Thème, police, icônes, page de recette",
 "Theme": "Thème",
 "System": "Système",
