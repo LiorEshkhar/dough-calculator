@@ -207,7 +207,7 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 [data-look=compact] .it>:not(input){position:relative;z-index:1;pointer-events:none}[data-look=compact] .it :is(button,.pv input){pointer-events:auto}[data-look=compact] .it>input{position:absolute;inset:0;grid-area:auto;width:100%;height:100%;min-height:0;margin:0;--ln:color-mix(in srgb,var(--acc) 45%,var(--surf));--fill:linear-gradient(90deg,light-dark(#dbe4c2,#465043) calc(11px + var(--p,0)*(100% - 22px)),transparent 0);border-radius:14px}
 [data-look=compact] .it>input::-webkit-slider-runnable-track{height:50px;border-radius:0}[data-look=compact] .it>input::-moz-range-track{height:50px;border-radius:0}
 [data-look=compact] .it>input::-webkit-slider-thumb{height:50px;margin:0;border:0;border-radius:0;box-shadow:none!important;background:linear-gradient(var(--ln) 0 0) 50%/var(--lw,2px) 100% no-repeat;transform:none!important}[data-look=compact] .it>input::-moz-range-thumb{width:22px;height:50px;border:0;border-radius:0;box-shadow:none!important;background:linear-gradient(var(--ln) 0 0) 50%/var(--lw,2px) 100% no-repeat;transform:none!important}
-[data-look=compact] .it>input:is(.arm,.hot,:focus-visible){--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}@media(hover:hover){[data-look=compact] .it>input:active{--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}}[data-look=compact] .it>input:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}[data-look=compact] .nmw{flex-wrap:nowrap}[data-look=compact] .nmw small{white-space:nowrap}
+[data-look=compact] .it>input:is(.arm,.hot,:focus-visible){--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}@media(hover:hover){[data-look=compact] .it>input:active{--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}}[data-look=compact] .it>input:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}[data-look=compact] .nmw{flex-wrap:nowrap}[data-look=compact] .nmw small{white-space:nowrap}[data-look=compact] .noted .nmw{flex-wrap:wrap;align-content:center}[data-look=compact] .noted .nm{min-height:0;line-height:20px;padding-block:0;position:relative}[data-look=compact] .noted .nm::after{content:'';position:absolute;inset:-9px -6px -22px}[data-look=compact] .noted small{flex-basis:100%;margin:0;line-height:15px}
 /* The sheet */
 #ing{width:min(440px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 24px));margin:auto;padding:20px 20px 16px;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006;overscroll-behavior:contain}#ing::backdrop{background:#0008}#ing[open]{animation:ask .24s var(--ease)}#ing[open]::backdrop{animation:askb .24s}
 @media(max-width:679px){#ing{width:100vw;max-width:none;max-height:min(82dvh,calc(var(--vh,100dvh) - 20px));margin:auto 0 var(--kb,0px);border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:22px}}
@@ -282,7 +282,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.11.0';
+const VERSION='0.11.1';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[],{tr,word,plain,other:inOther,locale:LOC}=window.doughLang;
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
@@ -337,7 +337,10 @@ const sumOf=l=>l.reduce((t,x)=>t+x.p,0),waterOf=s=>Math.max(0,trim(s.hyd-sumOf(s
 function tidyLiq(a){const l=[];for(const x of Array.isArray(a)?a.slice(0,8):[]){if(!x||typeof x.n!=='string'||!(x.p>0))continue;const n=plain(x.n.trim().slice(0,40));if(n&&!same(n,'Water')&&!l.some(y=>same(y.n,n)))l.push({n:LIQ.find(k=>same(k,n))||n,p:Math.min(150,x.p)})}return l}
 // Added in small amounts to strengthen the dough or help it rise: a usual share to start from, the end of the slider, its steps and the decimals
 const IMP=[['Acerola powder',.1,.5,.01,2],['Broad bean flour',1,2,.1,1],['Deactivated yeast',.2,2,.05,2],['Diastatic malt',.5,3,.1,1],['Lecithin',.3,2,.05,2],['Non-diastatic malt',2,5,.1,1],['Psyllium husk',2,10,.5,1],['Soy flour',.5,3,.1,1],['Vital wheat gluten',2,10,.5,1],['Vitamin C',.003,.02,.001,3]],impOf=n=>IMP.find(x=>x[0]===n),
- ALSO={'Vitamin C':'ascorbic acid, Ascorbinsäure, acide ascorbique, acido ascorbico, ácido ascórbico'};
+ // Water: gluten and the bean flours count as flour, so the hydration is worked out on them too. drinks: how much of its own weight in water
+ // each of them takes up, which is water the dough does not get softer from. The others are used in amounts too small to matter
+ drinks={'Vital wheat gluten':1.5,'Soy flour':1,'Broad bean flour':.8,'Psyllium husk':5},floury=n=>n in drinks&&n!=='Psyllium husk'||/gluten|glutine|weizenkleber/i.test(n)&&!/free|frei|sans|senza|\bsin\b/i.test(n),
+ drinkOf=n=>drinks[n]??(floury(n)?1.5:0),dryOf=a=>1+a.reduce((t,x)=>t+(floury(x.n)?x.p:0),0)/100,ALSO={'Vitamin C':'ascorbic acid, Ascorbinsäure, acide ascorbique, acido ascorbico, ácido ascórbico'};
 const mixOf=s=>s.mix.length?s.mix:[{n:s.plain,p:100}],named=v=>({...v,mix:mixOf({plain:S.plain,...v})});
 // Flours keep their order and always come to 100%. What an older recipe left open was white flour
 const flourName=n=>{n=plain(n.trim().slice(0,40));return KNOWN.find(k=>same(k,n)||same(k,n+' flour'))||n};
@@ -362,18 +365,18 @@ const mk=(col,keys,nk)=>({col,keys,nk,D:[],cur:null,orig:null,ready:false}),doug
 const pack=(X,s)=>Object.fromEntries(X.keys.map(k=>[k,s[k]]));
 const dirty=X=>!!X.orig&&X.keys.some(k=>k==='leaven2'&&!S.lev2&&!X.orig.lev2?false:k==='inc'?JSON.stringify(S.inc.filter(x=>x.p))!==JSON.stringify(X.orig.inc.filter(x=>x.p)):typeof base[k]==='object'?JSON.stringify(S[k])!==JSON.stringify(X.orig[k]):S[k]!==X.orig[k]);
 
-function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeast*K[s.leaven].f,inc=s.inc.reduce((t,x)=>t+x.p,0),enr=s.oil+s.butter+s.sugar+s.honey,sum=1+(s.hyd+s.salt+enr+inc+yp+s.lev2)/100;
+function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeast*K[s.leaven].f,inc=s.inc.reduce((t,x)=>t+x.p,0),enr=s.oil+s.butter+s.sugar+s.honey,wet=s.hyd*dryOf(s.inc),sum=1+(wet+s.salt+enr+inc+yp+s.lev2)/100;
  const fl=(s.mode==='flour'?s.n*s.fe:s.n*s.w/sum)*more(s),p=x=>fl*x/100,r={fl,total:fl*sum,each:fl*sum/s.n/more(s),salt:p(s.salt),enr:p(enr),inc:p(inc),y:p(yp),pf:0,pw:0,py:0};
  if(sour){r.st=s.sunit==='g'?s.sg:p(s.starter);r.pf=r.st/(1+s.shyd/100);r.pw=r.st-r.pf}
  else if(s.pre!=='none'&&!chem(s)){r.pf=p(s.prep);r.pw=r.pf*(s.pre==='poolish'?1:.5);r.py=Math.min(r.y,r.pf*(s.pre==='poolish'?.001:.003)*K[s.leaven].f)}
- r.over=r.pf>fl+.5||r.pw>p(s.hyd)+.5;r.mf=Math.max(0,fl-r.pf);r.mw=Math.max(0,p(s.hyd)-r.pw);r.my=r.y-r.py;return r}
+ r.over=r.pf>fl+.5||r.pw>p(wet)+.5;r.mf=Math.max(0,fl-r.pf);r.mw=Math.max(0,p(wet)-r.pw);r.my=r.y-r.py;return r}
 /* Round amounts: weights that are easy to read on the scale, for nearly the same recipe. Every candidate for the
    flour (and for the starter or preferment) gets a score: how crooked the numbers are, how far each percentage moves,
    and, counting five times, how far the dough moves from the size that was set, at most 5% (2% where the flour itself was set). */
 const ladder=v=>{if(v<2)return[[1,0],[.5,.1],[.1,.5],[.05,.9],[.01,1.5]];if(v<20)return[[5,0],[1,.2],[.5,.5],[.1,1.5]];if(v<100)return[[50,0],[10,.1],[5,.4],[1,1.2]];
  const k=v<2000?1:10**Math.floor(Math.log10(v/200));return[[100,0],[50,.1],[25,.3],[10,.5],[5,.8],[1,2]].map(([a,b])=>[a*k,b])};
 const near=(x,st)=>+(Math.round(x/st)*st).toFixed(2);
-function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter',half=!sour&&r.pf>0,whole=s.mode==='flour',W=s.shyd/100,K1=s.pre==='poolish'?1:.5;
+function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter',half=!sour&&r.pf>0,whole=s.mode==='flour',dry=dryOf(s.inc),W=s.shyd/100,K1=s.pre==='poolish'?1:.5;
  const off=(v,x,fl,slack=1)=>{const d=(v-x)/fl*100,t=.06*Math.sqrt(x/fl*100)*slack;return(d/t)**2};
  // The best weight near x: [weight, score]
  const pick=(x,fl)=>{let b=null;for(const[st,u]of ladder(x)){const v=near(x,st);if(v<=0)continue;const c=u+off(v,x,fl);if(!b||c<b[1])b=[v,c]}return b||[x,9]};
@@ -384,11 +387,11 @@ function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter'
  for(const[pt,pu]of parts){const pf=sour?pt/(1+W):pt,pw=sour?pt-pf:half?pf*K1:0;
   for(let mf=near(r.mf*(1-cap*1.6),small);mf<=r.mf*(1+cap*1.6)+small;mf=near(mf+small,small)){if(mf<=0)continue;const fl=mf+pf;let c=pu+lad.find(([st])=>Math.abs(mf/st-Math.round(mf/st))<1e-6)[1];
    if(part&&!(sour&&s.sunit==='g'))c+=off(pt,part/r.fl*fl,fl,2);
-   const wx=fl*s.hyd/100-pw;if(wx<0)continue;const w=wx<1?[0,0]:pick(wx,fl);c+=w[1];const ex={};let sum=mf+w[0]+(sour?pt:pf+pw);
+   const wx=fl*dry*s.hyd/100-pw;if(wx<0)continue;const w=wx<1?[0,0]:pick(wx,fl);c+=w[1];const ex={};let sum=mf+w[0]+(sour?pt:pf+pw);
    for(const[k,p]of extra){const q=pick(fl*p/100,fl);ex[k]=q[0];sum+=q[0];c+=q[1]}
    let py=0,my=0;const y=r.y/r.fl*fl;if(r.py){py=pick(r.py/r.fl*fl,fl)[0]}if(y-py>.004){const q=pick(y-py,fl);my=q[0];c+=q[1]}sum+=py+my;
    const d=whole?fl/r.fl-1:sum/r.total-1;if(Math.abs(d)>cap||s.loss&&d<low)continue;c+=5*(d/(cap*.8))**2;
-   if(!best||c<best.c)best={c,fl,total:sum,each:sum/s.n/more(s),mf,mw:w[0],pf,pw,py,my,y:py+my,st:sour?pt:undefined,salt:ex.salt||0,ex,hyd:(w[0]+pw)/fl*100,over:false}}}
+   if(!best||c<best.c)best={c,fl,total:sum,each:sum/s.n/more(s),mf,mw:w[0],pf,pw,py,my,y:py+my,st:sour?pt:undefined,salt:ex.salt||0,ex,hyd:(w[0]+pw)/fl/dry*100,over:false}}}
  return best||r}
 const yf=()=>S.leaven==='starter'?1:K[S.leaven].f;
 const pct=x=>x>0?+(x*100).toFixed(1)+' %':'';
@@ -474,9 +477,10 @@ const tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short=q.f&&s>S.have+.05,row=(n,g,
    and the proof takes a third of that. Baker's yeast has to grow too: 3.8 h at 25 °C for every doubling it needs, which gives
    2.1 h in all with 1% instant yeast, 5.8 h with 0.25% and 13 h with 0.05%.
    dough() is what the recipe does to that. Flour as above. Water: a stiff dough rises more slowly; the water in milk and eggs counts,
-   the milk itself does not. Salt: hardly any effect up to 2%, then 15% more time per percent. Sugar: no effect up to 6%, then 3.5%
+   the milk itself does not, nor does the water that gluten, bean flours and psyllium take up. Malt and vitamin C
+   change nothing here: in baking tests the proof stayed within five minutes. Lecithin and deactivated yeast act on the kneading. Salt: hardly any effect up to 2%, then 15% more time per percent. Sugar: no effect up to 6%, then 3.5%
    more time per percent, and more so the less water there is. Fat: only a lot of it slows the dough a little. */
-const wet=()=>S.hyd-S.liqs.reduce((t,x)=>t+(1-(WETS[x.n]??.9))*x.p,0)+S.inc.reduce((t,x)=>t+(/^(eggs?|eier|œufs|uova|huevos)$/i.test(x.n)?.75:/yog/i.test(x.n)?.85:0)*x.p,0);
+const wet=()=>(S.hyd-S.liqs.reduce((t,x)=>t+(1-(WETS[x.n]??.9))*x.p,0))*dryOf(S.inc)+S.inc.reduce((t,x)=>t-drinkOf(x.n)*x.p+(/^(eggs?|eier|œufs|uova|huevos)$/i.test(x.n)?.75:/yog/i.test(x.n)?.85:0)*x.p,0);
 function riseK(){const w=Math.min(110,Math.max(40,wet())),su=Math.max(0,S.sugar+S.honey*.8-6),sa=S.salt-2;
  return grain()*2**((70-w)/100)*(1+(sa<0?.06:.15)*sa)*(1+.035*su*62/w)*(1+.004*Math.max(0,S.oil+S.butter-10))}
 const YD=3.78,YC=.47,yeastH=y=>YD*Math.log2(1+YC/y);
@@ -755,7 +759,7 @@ const setBake=(i,o)=>{S.bake=S.bake.map((x,j)=>j===i?{...x,...o}:x);render()};
 const setStep=(i,o)=>{S.steps=S.steps.map((x,j)=>j===i?{...x,...o}:x);render()};
 let plains='';
 // The liquids of the weighed dough. The water in a starter or preferment counts as water; only a dough without any lets it count for the rest
-function liquids(w){const a=[],W=waterOf(S),q=S.liqs.filter(x=>x.p>0).map(x=>({n:x.n,k:'q:'+x.n,p:x.p,g:w.fl*x.p/100})),sum=q.reduce((t,x)=>t+x.g,0),left=w.mw-sum;
+function liquids(w){const a=[],W=waterOf(S),q=S.liqs.filter(x=>x.p>0).map(x=>({n:x.n,k:'q:'+x.n,p:x.p,g:w.fl*dryOf(S.inc)*x.p/100})),sum=q.reduce((t,x)=>t+x.g,0),left=w.mw-sum;
  if(!q.length)return[{n:chem(S)?'Water or milk':'Water',k:'mw',p:W,g:w.mw}];
  if(left<=.05||W<.01)for(const x of q)x.g*=w.mw/sum;else a.push({n:'Water',k:'mw',p:W,g:left});a.push(...q);if(!w.ex||a.length<2)return a;
  // With rounded amounts all but the largest go to a round weight, and the largest takes what is left
@@ -775,7 +779,7 @@ function ings(){const a=[],sour=S.leaven==='starter',row=(k,kind,n,p,lo,hi,st,o)
  if(on('lev2')){const k=K[S.leaven2];row('lev2','lev',k.name,S.lev2,0,k.chem?10:S.leaven2==='fresh'?5:2,k.chem?.1:.05,{d:2,max:10})}
  if(on('salt'))row('salt','salt',SALT,S.salt,0,4,.1);
  for(const[k,n,lo,hi,st]of E)if(on(k))row(k,'rich',n,S[k],lo,hi,st);
- const inc=x=>{const[,,hi=60,st=1,d=1]=impOf(x.n)||[];row('i:'+x.n,EGGS.includes(x.n)?'rich':hi===60?'inc':'imp',x.n,x.p,0,hi,st,{max:Math.min(100,hi*10),d})};S.inc.forEach(inc);
+ const inc=x=>{const[,,hi=60,st=1,d=1]=impOf(x.n)||[];row('i:'+x.n,EGGS.includes(x.n)?'rich':hi===60?'inc':'imp',x.n,x.p,0,hi,st,{max:Math.min(100,hi*10),d,note:!x.p?'':floury(x.n)?'Counts as flour':drinkOf(x.n)?`Absorbs ~${Math.round(drinkOf(x.n)*x.p)} % water`:''})};S.inc.forEach(inc);
  for(const[k,n,lo,hi,st]of L)if(on(k))row(k,'extra',n,S[k],lo,hi,st);if(on('bowl'))row('bowl','extra','Container weight',S.bowl,0,0,1,{u:'g',ask:1,max:R.bowl[1]});
  // Sorted by kind and then by name; the hydration of the starter stays with the starter
  a.sort((x,y)=>rankOf(x.kind)-rankOf(y.kind)||byName(x.n,y.n));const i=a.findIndex(x=>x.k==='shyd');if(i>=0){const[x]=a.splice(i,1);a.splice(a.findIndex(y=>y.k==='starter')+1,0,x)}return a}
@@ -826,7 +830,7 @@ const nameHtml=x=>`<div class="nmw">${x.fixed?'<span class="nm"><span class="t">
 const valHtml=x=>`<span class="pv"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-p="${esc(x.k)}"><span class="soft"></span></span><input type="range" data-p="${esc(x.k)}">`;
 const rowHtml=x=>nameHtml(x.it)+valHtml(x.it);
 function rowFill(e,x){const it=x.it;if(e._k!==it.k){if(e._k)e.innerHTML=rowHtml(x);e._k=it.k}const n=e.querySelector('input[inputmode]'),r=e.querySelector('input[type=range]'),lab=(a,t)=>{if(a._l!==t){a._l=t;a.setAttribute('aria-label',t)}};
- for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed]])e.classList.toggle(c,!!on);r.min=it.lo;r.max=it.hi;r.step=it.st;r.value=it.p;if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
+ for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed],['noted',it.note]])e.classList.toggle(c,!!on);r.min=it.lo;r.max=it.hi;r.step=it.st;r.value=it.p;if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
  const m=e.querySelector('small'),t=it.k==='starter'&&S.sunit==='g'?+(x.of).toFixed(1)+(look==='compact'?'\u00a0%':'% of flour'):it.note||'';if(m.textContent!==t)m.textContent=t}
 // With the names of the categories, salt goes without one, and several liquids show the hydration they add up to
 function edDraw(r){const a=ings(),of=r.st/r.fl*100,out=[];let was='';for(const it of a){const first=was&&was!==it.kind;if(look==='detailed'&&was!==it.kind&&it.kind!=='salt')out.push({k:'h:'+it.kind,c:'gh',n:KINDS[rankOf(it.kind)][1],v:it.kind==='liquid'&&S.liqs.length&&a.filter(x=>x.kind==='liquid').length>1?`Hydration ${+S.hyd.toFixed(1)} %`:''});
@@ -985,8 +989,8 @@ function amend(k,g){const w=shown(),ex=w.ex,sour=S.leaven==='starter',W=S.shyd/1
  const mx=flours(w);if(k.startsWith('m:')){for(const x of mx)if('m:'+x.n===k)x.g=g;a.mf=mx.reduce((t,x)=>t+x.g,0)}else if(k==='mw'||k.startsWith('q:')){for(const x of lq)if(x.k===k)x.g=g;a.mw=sumOf(lq.map(x=>({p:x.g})))}
  else if(k==='my')a.y=w.py+g;else if(k==='pf'||k==='pw'){a.pf=k==='pf'?g:g/K1;a.pw=a.pf*K1}else if(k.startsWith('i:')){for(const x of inc)if('i:'+x.n===k)x.g=g}else a[k]=g;
  if(k==='st'){a.pf=g/(1+W);a.pw=g-a.pf}
- const T=a.mf+a.pf,p=x=>x/T*100,total=T+a.mw+a.pw+a.salt+(sour?0:a.y)+EX(S).reduce((t,[e])=>t+a[e],0)+inc.reduce((t,x)=>t+x.g,0),o={round:false,hyd:p(a.mw+a.pw),salt:p(a.salt),inc:inc.map(x=>({n:x.n,p:p(x.g)}))};if(a.mf>0&&S.mix.length)o.mix=S.mix.map(x=>({n:x.n,p:(mx.find(y=>y.n===x.n)?.g||0)/a.mf*100}));
- {const wg=lq.find(x=>x.k==='mw')?.g||0,rest=a.mw-wg;o.liqs=S.liqs.map(x=>{const g=lq.find(y=>y.k==='q:'+x.n)?.g||0;return{n:x.n,p:wg>0||!rest?p(g):g/rest*o.hyd}})}
+ const T=a.mf+a.pf,p=x=>x/T*100,total=T+a.mw+a.pw+a.salt+(sour?0:a.y)+EX(S).reduce((t,[e])=>t+a[e],0)+inc.reduce((t,x)=>t+x.g,0),o={round:false,salt:p(a.salt),inc:inc.map(x=>({n:x.n,p:p(x.g)}))},dry=dryOf(o.inc);o.hyd=p(a.mw+a.pw)/dry;if(a.mf>0&&S.mix.length)o.mix=S.mix.map(x=>({n:x.n,p:(mx.find(y=>y.n===x.n)?.g||0)/a.mf*100}));
+ {const wg=lq.find(x=>x.k==='mw')?.g||0,rest=a.mw-wg;o.liqs=S.liqs.map(x=>{const g=lq.find(y=>y.k==='q:'+x.n)?.g||0;return{n:x.n,p:wg>0||!rest?p(g)/dry:g/rest*o.hyd}})}
  for(const[e]of EX(S))o[e]=p(a[e]);if(S.mode==='flour')o.fe=T/S.n/more(S);else o.w=total/S.n/more(S);
  if(sour){if(S.sunit==='g')o.sg=a.st;else o.starter=p(a.st)}else if(chem(S))o.chem=p(a.y);else{o.yeast=p(a.y)/yf();if(S.pre!=='none')o.prep=p(a.pf)}
  // Nothing is changed quietly: a weight that leads outside the limits is turned down with the reason
@@ -1011,7 +1015,7 @@ const blank=()=>({name:'',n:1,flour:[null],fn:[''],water:null,leaven:'starter',l
 let rev=(()=>{try{return{...blank(),...JSON.parse(sessionStorage.getItem('dough-rev'))}}catch{return blank()}})();
 function reverse(v){const X=EX(v),g=x=>x>0?x:0,F=v.flour.reduce((t,x)=>t+g(x),0);if(!F)return null;const lv=g(v.lv),sour=v.leaven==='starter'&&lv>0,ch=K[v.leaven]?.chem,sf=sour?lv/(1+v.sh/100):0,T=F+sf,p=x=>g(x)/T*100;
  const inc=v.inc.filter(x=>g(x.g)).map((x,i)=>({n:plain(x.n.trim())||tr(`Inclusion ${i+1}`),p:p(x.g)})),total=F+g(v.water)+lv+g(v.salt)+X.reduce((t,[k])=>t+g(v[k]),0)+v.inc.reduce((t,x)=>t+g(x.g),0),n=Math.max(1,Math.round(g(v.n)));
- const o={mode:'pieces',n,w:total/n,hyd:p(g(v.water)+lv*(sour?1:0)-sf),salt:p(v.salt),leaven:v.leaven==='starter'&&!sour?'instant':v.leaven,leaven2:v.leaven2,sunit:'%',shyd:v.sh,yeast:0,pre:'none',inc,mix:[],steps:[],bake:[],name:v.name.trim()||'New dough'};
+ const o={mode:'pieces',n,w:total/n,hyd:p(g(v.water)+lv*(sour?1:0)-sf)/dryOf(inc),salt:p(v.salt),leaven:v.leaven==='starter'&&!sour?'instant':v.leaven,leaven2:v.leaven2,sunit:'%',shyd:v.sh,yeast:0,pre:'none',inc,mix:[],steps:[],bake:[],name:v.name.trim()||'New dough'};
  for(const[k]of X)o[k]=p(v[k]);if(sour)o.starter=p(lv);else if(ch)o.chem=p(lv);else if(K[o.leaven])o.yeast=p(lv)/K[o.leaven].f;
  if(!sour&&!ch&&v.pre!=='none'&&g(v.pf)){o.pre=v.pre;o.prep=p(v.pf)}
  const nm=(x,i)=>flourName(v.fn[i]||'')||(i?tr(`Flour ${i+1}`):S.plain);o.mix=tidyMix(v.flour.map((x,i)=>({n:nm(x,i),p:g(x)/F*100})).filter(x=>x.p).reduce((a,x)=>{const y=a.find(y=>same(y.n,x.n));if(y)y.p+=x.p;else a.push(x);return a},[]));

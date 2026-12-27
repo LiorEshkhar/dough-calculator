@@ -216,6 +216,8 @@ doughWords('it', { words: {
 "Not in the list.": "Non è nell’elenco.",
 "Add it under this name": "Aggiungi con questo nome",
 "Or add it under this name": "Oppure aggiungi con questo nome",
+"Counts as flour": "Conta come farina",
+"Absorbs ~{0} % water": "Assorbe ~{0} % di acqua",
 "Share of the flour": "Quota della farina",
 "Flour in it {0}": "Farina contenuta {0}",
 "{0-} removed.": "{0}: rimosso.",
