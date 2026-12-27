@@ -138,7 +138,6 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 <h2>App</h2><button class="row" data-go="look"><span>Appearance<small class="under">Theme, font, icons, recipe page</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>
 <button class="row" data-go="dough"><span>Recipes<small class="under">Flour, rounding</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>
 <button class="row" data-go="times"><span>Schedule<small class="under">Night, time away</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>
-<div class="row"><label for="langs">Language</label><select id="langs"><option value="">System</option><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option></select></div>
 <button class="row" id="install" hidden>Install app</button>
 <h2>My recipes</h2><button class="row" id="backup">Back up</button><button class="row" id="restore">Add from backup</button><input type="file" id="file" accept=".json,application/json" hidden>
 <div id="accend" hidden><h2>Your account</h2><button class="row" id="accout">Sign out</button><button class="row" id="accdel">Delete account</button><div id="accwipe" hidden><p>This deletes your account and the recipes stored online. Recipes on your devices stay there. Google asks you to confirm.</p><button id="accyes">Delete account and online recipes</button></div></div>
@@ -199,21 +198,22 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 .f{display:grid;grid-template-columns:minmax(0,1fr) 62px 18px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.f>input[type=range]{grid-column:1/-1;width:100%;min-height:28px;accent-color:var(--acc)}
 .f input[inputmode=decimal]{text-align:right;font-weight:600;padding:0 4px;min-height:36px;width:100%;font-variant-numeric:tabular-nums}
 /* The dough as one list of rows */
-#ed{list-style:none;margin:0;padding:0}#ed .f{grid-template-columns:minmax(0,1fr) auto}.pv{display:grid;grid-template-columns:62px 18px;align-items:center}.nmw{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;min-height:40px}
+#ed{list-style:none;margin:0;padding:0}.f.it{grid-template-columns:minmax(0,1fr) auto}.pv{display:grid;grid-template-columns:62px 18px;align-items:center}.nmw{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;min-height:40px}
 .nm{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0;text-align:left;line-height:1.25;overflow-wrap:break-word;hyphens:auto}button.nm:active{transform:none}.ch{flex:none;width:12px;height:12px;color:var(--soft)}.nmw small{font-size:14px;line-height:1.3;color:var(--soft)}.nmw small:empty{display:none}.rm{display:none;min-height:36px;padding:0 8px;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}.nil .rm{display:block}.nil .pv{color:var(--soft)}
 .un{display:inline-flex;align-items:center}.un button{min-height:40px;min-width:32px;padding:0;color:var(--soft)}.un button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}
 .gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:20px;font-size:15px;color:var(--soft)}#ed>.gh:first-child{margin-top:0}.gh h2{font-size:15px;font-weight:600;color:var(--soft)}.gh b{font-weight:500}
 .addb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0}.addb svg{width:22px;height:22px;flex:none;margin-right:-3px;color:var(--acc)}#ed>.add{margin-top:10px;border-block:1px solid var(--line)}
-#ed .it.one{padding:3px 0}.one .pv,.one>input{display:none!important}
+.f.it.one{padding:3px 0}.one .pv,.one>input{display:none!important}
 .new{animation:fresh 1.2s var(--ease)}@keyframes fresh{0%,60%{background-color:color-mix(in srgb,var(--acc) 16%,transparent)}}
 .ask .pv{grid-template-columns:116px 18px;column-gap:4px}.ask>input,.ask .rm{display:none!important}
-#ed .it{padding:3px 0 4px;border:0}#ed .it>input{min-height:24px}#ed .new1{margin-top:8px}[data-look=detailed] #ed .new1{margin-top:0}[data-look=detailed] #ed .it:has(+.gh,+.new1){padding-bottom:12px;border-bottom:1px solid var(--line)}[data-look=detailed] #ed>.new1:not(.gh+*){margin-top:14px}
+.f.it{padding:3px 0 4px;border:0}.f.it>input[type=range]{min-height:24px}#ed .new1{margin-top:8px}[data-look=detailed] #ed .new1{margin-top:0}[data-look=detailed] #ed .it:has(+.gh,+.new1){padding-bottom:12px;border-bottom:1px solid var(--line)}[data-look=detailed] #ed>.new1:not(.gh+*){margin-top:14px}
 /* Compact: the slider fills the row */
-[data-look=compact] #ed .it{position:relative;height:50px;margin:0 0 8px;padding:0 10px 0 16px;border:0;border-radius:14px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+[data-look=compact] .f.it,[data-look=compact] #plan .pick{position:relative;height:50px;margin:0 0 8px;padding:0 10px 0 16px;border:0;border-radius:14px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
 [data-look=compact] .it>:not(input){position:relative;z-index:1;pointer-events:none}[data-look=compact] .it :is(button,.pv input){pointer-events:auto}[data-look=compact] .it>input{position:absolute;inset:0;grid-area:auto;width:100%;height:100%;min-height:0;margin:0;--ln:color-mix(in srgb,var(--acc) 45%,var(--surf));--fill:linear-gradient(90deg,light-dark(#dbe4c2,#465043) calc(11px + var(--p,0)*(100% - 22px)),transparent 0);border-radius:14px}
 [data-look=compact] .it>input::-webkit-slider-runnable-track{height:50px;border-radius:0}[data-look=compact] .it>input::-moz-range-track{height:50px;border-radius:0}
 [data-look=compact] .it>input::-webkit-slider-thumb{height:50px;margin:0;border:0;border-radius:0;box-shadow:none!important;background:linear-gradient(var(--ln) 0 0) 50%/var(--lw,2px) 100% no-repeat;transform:none!important}[data-look=compact] .it>input::-moz-range-thumb{width:22px;height:50px;border:0;border-radius:0;box-shadow:none!important;background:linear-gradient(var(--ln) 0 0) 50%/var(--lw,2px) 100% no-repeat;transform:none!important}
 [data-look=compact] .it>input:is(.arm,.hot,:focus-visible){--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}@media(hover:hover){[data-look=compact] .it>input:active{--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}}[data-look=compact] .it>input:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}[data-look=compact] .nmw{flex-wrap:nowrap}[data-look=compact] .nmw small{white-space:nowrap}[data-look=compact] .noted .nmw{flex-wrap:wrap;align-content:center}[data-look=compact] .noted .nm{min-height:0;line-height:20px;padding-block:0;position:relative}[data-look=compact] .noted .nm::after{content:'';position:absolute;inset:-9px -6px -22px}[data-look=compact] .noted small{flex-basis:100%;margin:0;line-height:15px}
+#plan .pick{margin-top:10px;border-block:1px solid var(--line)}[data-look=compact] #plan .pick{margin-top:0}[data-look=compact] #plan .pick label{line-height:20px}[data-look=compact] #plan .pick .under{line-height:15px}[data-look=compact] #ratiobox{margin-bottom:12px}[data-look=compact] #pretemp{margin-top:12px}
 /* The sheet */
 #ing{width:min(440px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 24px));margin:auto;padding:20px 20px 16px;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006;overscroll-behavior:contain}#ing::backdrop{background:#0008}#ing[open]{animation:ask .24s var(--ease)}#ing[open]::backdrop{animation:askb .24s}
 @media(max-width:679px){#ing{width:100vw;max-width:none;max-height:min(82dvh,calc(var(--vh,100dvh) - 20px));margin:auto 0 var(--kb,0px);border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:22px}}
@@ -227,7 +227,7 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 #ed .et{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:8px 5px 10px 0;border:0;color:var(--soft)}#ed .et b{margin-left:auto;color:var(--ink);font-weight:600}[data-look=compact] #ed .et{padding:4px 10px 12px 16px}#soakout li.tot+li.s{margin-top:0}
 #ing summary>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:7px 12px 7px 0}#ing summary small{font-size:14px;font-weight:400;color:var(--soft)}
 .op.cat{min-height:52px;border-bottom:1px solid var(--line)}.op.cat::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}@media(hover:hover){.op:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc)}}
-.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.pick select{width:100%;font-weight:600;text-align:right;text-align-last:right}button:disabled{opacity:.35;cursor:default}option{color:#2e1d15;background:#fff}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:4px 0}#plan .pick{grid-template-columns:auto minmax(0,1fr);gap:0 12px}.pick select{width:100%;font-weight:600;text-align:right;text-align-last:right}button:disabled{opacity:.35;cursor:default}option{color:#2e1d15;background:#fff}
 details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc);transition:transform .36s var(--ease)}details[open] summary::after{transform:rotate(135deg)}details>:last-child{border:0}
 .ratio{display:flex;align-items:end;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.ratio>span,.ratio label{flex:1;text-align:center}.ratio button{flex:0 0 44px;padding:0;font-size:24px;line-height:1;color:var(--acc);border:1px solid var(--line)}.ratio i{display:block;font-style:normal;color:var(--soft)}.ratio b,.ratio input{display:block;width:100%;font-size:26px;font-weight:600;text-align:center;line-height:44px;padding:0}.ratio em{font-style:normal;font-size:24px;line-height:44px;color:var(--soft)}
 #match{margin:-6px 0 14px}@media(min-width:680px){#prebx{grid-column:1}}#prewhen{margin-top:4px;color:var(--psoft)}#preout{margin-top:10px!important}.ans{font-size:26px;font-weight:650;line-height:1.2}#feedout{list-style:none;margin:12px 0 0;padding:0}
@@ -283,7 +283,6 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 // If the app cannot start, say so instead of showing an empty page
 {let told=false;const tell=()=>{if(told||window.doughReady)return;told=true;const p=document.createElement('p');p.style.cssText='max-width:34em;margin:30vh auto;padding:0 24px;font-size:17px';p.append('The app did not load completely. Check your connection, then ');const b=document.createElement('button');b.textContent='load it again';b.style.cssText='padding:0;min-height:0;font-weight:650;text-decoration:underline';b.onclick=()=>location.reload();p.append(b,'. Your recipes are safe.');document.querySelector('main').prepend(p)};addEventListener('load',()=>setTimeout(tell,2500))}
 </script><noscript><p style="max-width:34em;margin:30vh auto;padding:0 24px">The dough calculator needs JavaScript. Please switch it on for this page.</p></noscript>
-<script src="language.js"></script>
 <script src="recipes.js"></script>
 <script src="library.js"></script>
 <script src="texts.js"></script>
@@ -294,9 +293,11 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.12.1';
+const VERSION='0.12.2';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ICONS=window.DOUGH_ICONS||[],{tr,word,plain,other:inOther,locale:LOC}=window.doughLang;
+const ICONS=window.DOUGH_ICONS||[];
+// The app is in English only for now. German, French, Italian and Spanish are on the branch "languages"; these are the places they hook into
+const LOC='en-GB',tr=t=>t,word=t=>t,plain=t=>t,inOther=()=>'';
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
 // Baking powder and soda work without time: no starter, preferment or rise to estimate
 // A dough on baker's yeast can start with a preferment mixed the day before; its name, or nothing
@@ -326,10 +327,10 @@ const INC=['Olives','Dried tomatoes','Walnuts','Raisins','Dates','Chocolate','Eg
 const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000],bowl:[0,20000]};[...F,...M,...E,...L,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
 // How far a recipe lets its dough go, against an ordinary rise: a no-knead dough far more, a bagel only rests
 R.rb=R.rp=[.05,6];
-const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],fflour:['white','half','whole'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['about','levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
-const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,liqs:[],inc:[],soak:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,rb:1,rp:1,fflour:'white',dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
+const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],feedfl:['auto','white','half','whole'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['about','levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
+const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,liqs:[],inc:[],soak:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,rb:1,rp:1,feedfl:'auto',dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
 // Only recipes are saved as defaults. The levain values, temperatures and start time stay on this device
-const LEV=['fflour','have','use','match','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round','bowl','plain'].includes(k));
+const LEV=['feedfl','have','use','match','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round','bowl','plain'].includes(k));
 const lim=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d;
 // Older recipes hold the words that were used before
 const TERMS={'Bulk rise':'Bulk fermentation', 'Rise at room temperature':'Bulk fermentation at room temperature', 'Proof':'Final proof', 'Proof at room temperature':'Final proof at room temperature', 'Proof in the fridge':'Cold proof in the fridge', 'Proof in a basket':'Final proof in a basket', 'Proof in the tin':'Final proof in the tin', 'Proof in an oiled tray':'Final proof in an oiled tray', 'Proof, covered':'Final proof, covered', 'Cold rise in the fridge':'Cold fermentation in the fridge', 'Preshape, rest and shape':'Preshape, bench rest and shape', 'Fold in the rest of the butter, 3 turns, chilling in between':'Laminate with the rest of the butter, 3 turns, chilling in between'};
@@ -480,8 +481,11 @@ function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex
  for(const[k,n]of E)if(S[k]){const g=ex?ex[k]:r.fl*S[k]/100;b.push([n,g,to(S[k],of(g)),k])}for(const x of S.inc)if(x.p){const g=ex?ex['i:'+x.n]:r.fl*x.p/100;b.push([x.n,g,to(x.p,of(g)),'i:'+x.n])}
  const at=new Map(ings().map((x,i)=>[x.k,i])),pos=x=>at.get(x[4]||{st:'starter',my:chem(S)?'chem':'yeast'}[x[3]]||x[3])??99;b.sort((x,y)=>pos(x)-pos(y));return{a,b,k:sk}}
 
-const field=(f,u)=>`<div class="f" id="box-${f[0]}"><label for="${f[0]}">${f[1]}</label><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="${f[0]}"><span class="soft">${u}</span><input type="range" id="r-${f[0]}" aria-label="${f[1]} slider"></div>`;
-$('plan').innerHTML=G.map(f=>field(f,{ftemp:'°C',want:'h',fh:'%'}[f[0]])).join('')+'<div class="pick"><label for="fflour">Flour of the feed</label><select id="fflour"><option value="white">White flour</option><option value="half">Half whole grain</option><option value="whole">Whole grain or rye</option></select></div>';
+// The same row as on the recipe page, so that it follows the chosen look
+const field=(f,u)=>`<div class="it f" id="box-${f[0]}"><div class="nmw"><label class="nm" for="${f[0]}">${f[1]}</label></div><span class="pv"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="${f[0]}"><span class="soft">${u}</span></span><input type="range" id="r-${f[0]}" aria-label="${f[1]} slider"></div>`;
+// The starter is fed with the main flour of the recipe, the one with the largest share, unless another kind is chosen for good
+const FEEDFL={white:'White flour',half:'Half whole grain',whole:'Whole grain or rye'},mostFlour=()=>mixOf(S).reduce((m,x)=>x.p>m.p?x:m).n,feedFlour=()=>FEEDFL[S.feedfl]||mostFlour();
+$('plan').innerHTML=G.map(f=>field(f,{ftemp:'°C',want:'h',fh:'%'}[f[0]])).join('')+'<div class="pick"><label for="feedfl">Flour of the feed<small class="under" id="feedas"></small></label><select id="feedfl"><optgroup label="As in the recipe"><option value="auto"></option></optgroup><optgroup label="Always">'+Object.entries(FEEDFL).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')+'</optgroup></select></div>';
 $('tplan').innerHTML=H.map(f=>field(f,'°C')).join('');
 
 // The starter row edits either a percentage or a fixed weight
@@ -496,10 +500,12 @@ const warmth=t=>(35.9-t)**3*Math.exp(.34*t),slow=t=>t<25?Math.sqrt(2**((25-t)/8)
    and the old wheats some more, dark flours a little; a rye dough is ready in about half the time, because it cannot hold gas for long */
 const KEEN=[[/rye|roggen|seigle|segale|centeno/i,.45],[/spelt|dinkel|[ée]peautre|farro|espelta/i,n=>WHOLEGRAIN.test(n)?.22:.1],[/einkorn|emmer/i,.15],[/whole|vollkorn|compl[eè]te|integral/i,.17],[/ruch|1050|buckwheat|oat/i,.08],[/halbweiss|812/i,.04]],WHOLEGRAIN=/whole|vollkorn|compl[eè]te?|integral/i;
 const keen=n=>{const k=KEEN.find(x=>x[0].test(n))?.[1]??0;return typeof k==='function'?k(n):k},grain=()=>1-allFlour().reduce((t,x)=>t+keen(x.n)*x.p/100,0);
+// The kind of a flour for the feed: dark flours and white spelt count as half whole grain
+const likeFlour=n=>{const k=keen(n);return k>=.15?'whole':k>=.08?'half':'white'};
 /* Time to peak. A feed has to double from the share of flour that is already colonised:
    hours at 25 °C = 0.85 lag + 2.3 per doubling, fitted to published peak times
    (1:1:1 about 4.5 h, 1:5:5 about 9 h, 1:10:10 about 11 h). Whole grain and rye peak 15 to 25% sooner, a stiff feed a little later. */
-const LAG=.85,DBL=2.3,feedK=h=>({white:1,half:.9,whole:.8}[S.fflour]??1)*2**((1-h)*.4);
+const LAG=.85,DBL=2.3,feedK=h=>({white:1,half:.9,whole:.8}[FEEDFL[S.feedfl]?S.feedfl:likeFlour(mostFlour())])*2**((1-h)*.4);
 const peak=(f,h,t)=>slow(t)*feedK(h)*(LAG+DBL*Math.log2(1+f*(1+h)));
 const ratioFor=(hrs,h,t)=>(2**((hrs/slow(t)/feedK(h)-LAG)/DBL)-1)/(1+h);
 const hh=x=>{const v=Math.round(x*2)/2;return v+'\u00a0h'},dec=x=>+x.toFixed(x<10?1:0);
@@ -515,8 +521,8 @@ function feedDraw(r,act){
  const rt=q.f?`1 : ${dec(q.f)} : ${dec(q.w)}`:'';
  $('ans').textContent=!q.f?(q.empty?'No starter yet':q.full?'No feed needed':q.low?'Too soon for this temperature':'Too long for this temperature'):time||all?`Peaks in about ${hh(q.t)}`:`Feed ${rt}`;
  $('ans2').textContent=!q.f?(q.empty?'Enter how much starter you have now.':q.full?`You have ${wt(S.have)}, and the dough and leftover need ${wt(S.use+S.rest)}.`:q.low?`Even a tiny feed takes about ${hh(q.low)}. Allow more time or keep it warmer.`:`Even a very large feed peaks after about ${hh(q.high)}. Keep it cooler, or feed later.`):all?`Feed ${rt}`:rt&&!time?`Peaks in about ${hh(q.t)}`:'';
-const tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short=q.f&&s>S.have+.05,row=(n,g,c='r')=>({k:'f:'+n,c,n,g});
- const fr=q.f?[row(all?'Use all':'Keep',s),...(S.have-s>.05?[row('Discard',S.have-s)]:[]),row('Add flour',s*q.f),row('Add water',s*q.w)]:[];flow($('feedout'),q.f&&S.leaven==='starter'?[...fr,row('Total',tot,'tot')]:[]);if(S.view==='levain'&&!ahead())barDraw(q.f?[{n:'Peak',s:hh(q.t)},...fr.map(x=>({n:x.n.replace('Add f','F').replace('Add w','W'),g:x.g})).filter(x=>x.n!=='Discard')]:[]);
+const tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short=q.f&&s>S.have+.05,row=(n,g,c='r',p='')=>({k:'f:'+n,c,n,g,p});
+ const fr=q.f?[row(all?'Use all':'Keep',s),...(S.have-s>.05?[row('Discard',S.have-s)]:[]),row('Add flour',s*q.f,'r',feedFlour()),row('Add water',s*q.w)]:[];flow($('feedout'),q.f&&S.leaven==='starter'?[...fr,row('Total',tot,'tot')]:[]);if(S.view==='levain'&&!ahead())barDraw(q.f?[{n:'Peak',s:hh(q.t)},...fr.map(x=>({n:x.n.replace('Add f','F').replace('Add w','W'),g:x.g})).filter(x=>x.n!=='Discard')]:[]);
  const need=S.have>0?(tot/S.have-1)/(1+q.h):0,up=Math.ceil(need*10)/10;
  $('fwarn').textContent=short?(S.have>0?`You have ${wt(S.have)}, but this ratio needs ${wt(s)}. Feed at least 1 : ${up} : ${+(up*q.h).toFixed(1)}, or make ${wt(S.have*(1+q.f+q.w))} in all.`:'Enter how much starter you have now.'):all&&q.f&&q.f<.5?'This is a small feed for that much starter, so it may peak weakly. Raise the leftover for a bigger feed.':'';}
 /* Rise times from the recipe. Sourdough uses the curve of the starter: the bulk rise ends at about 62% of the time the same
@@ -979,7 +985,7 @@ function render(){if(!views().includes(S.view))S.view='recipe';const r=calc(S),w
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
  grams();
 
- $('fflour').value=S.fflour;
+ {const o=$('feedfl').querySelector('[value=auto]'),n=mostFlour(),as=free?'As in the dough':'As in the recipe';if(o.textContent!==n)o.textContent=n;o.parentNode.label=as;$('feedfl').value=S.feedfl;$('feedas').textContent=S.feedfl==='auto'?as:''}
  if(S.view==='recipe')barDraw([{n:'Flour',g:w.mf},...b.filter(x=>!x[3]?.startsWith('m:')).map(x=>({n:x[0],g:x[1]}))].filter((x,i)=>i||x.g));
  for(const x of['round','round2'])$(x).setAttribute('aria-checked',S.round);incl();steps(act);baking(act);aboutDraw(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
  const X=A();if($('name').value!==word(S[X.nk])&&(act!=='name'||$('name').value!==S[X.nk]))$('name').value=word(S[X.nk]);$('name').placeholder='New dough';
@@ -1133,7 +1139,7 @@ document.addEventListener('input',e=>{const id=e.target.id,x=e.target.value,q=e.
 document.addEventListener('change',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.p;if(q&&e.target.closest('#v-recipe')){if((x!==''&&x!=='0.'||q==='bowl')&&e.target.type!=='range'){ingSet(q,+x);const y=ingAt(q);if(y&&(y.p||!y.ask))e.target.value=ingNum(y)}return}
  
  if(id==='start'){setStart(x);return}if(id==='day'){const u=U(),d=new Date(midnight());d.setDate(d.getDate()+ +x);const y=S.start||nowT();u.dx=midnight(d.getTime());setStart(y,true);return}if(id==='nightA'||id==='nightB'){if(/^\d\d:\d\d/.test(x)){nightly[id==='nightA'?0:1]=x.slice(0,5);store.set('dough-night',nightly)}return}if(id==='awayA'||id==='awayB'){if(/^\d\d:\d\d/.test(x)){away[id==='awayA'?'a':'b']=x.slice(0,5);store.set('dough-away',away)}return}if(e.target.dataset.sr){setStep(+e.target.dataset.sr,{r:x});return}
- if(id==='fflour'){S[id]=x;render()}
+ if(id==='feedfl'){S[id]=x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v<R[k][0]||v>R[k][1])set(k,v);$(id).value=val(id)}});
 /* Number fields are text fields with the number keyboard, because Android shows the Done key only on those. So the app
    itself keeps out everything that is not a number, and takes a comma as the decimal point */
@@ -1384,7 +1390,6 @@ function autoIcon(v){const n=v.name.toLowerCase().normalize('NFD').replace(/\p{M
  const rye=v.mix.reduce((t,x)=>t+(/\brye|roggen/i.test(x.n)?x.p:0),0),each=v.mode==='flour'?v.fe*1.7:v.w;
  return K[v.leaven]?.chem?v.hyd>=90?'pancakes':'cake':rye>=40?'rye':v.butter>=10&&v.sugar+v.honey>=5?'brioche':v.n>=4&&each<=150?'roll':each>=400?'loaf':'bowl'}
 function setFont(f){if(f)document.documentElement.dataset.font=f==='serif'?f:'';const now=document.documentElement.dataset.font==='serif'?'serif':'sans';if(f)try{f==='serif'?localStorage.setItem('dough-font',f):localStorage.removeItem('dough-font')}catch{}for(const b of $('fonts').children)b.setAttribute('aria-pressed',b.dataset.font===now)}
-$('langs').value=window.doughLang.asked;$('langs').addEventListener('change',e=>window.doughLang.set(e.target.value));
 $('fonts').addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.font;if(f)setFont(f)});setFont();
 let pack3=store.get('dough-icons');if(!['soft','line','tile'].includes(pack3))pack3='soft';document.documentElement.dataset.icons=pack3;
 const badge=v=>v.pic?`<i class="ico photo" aria-hidden="true"><img src="${v.pic}" alt=""></i>`:drawIcon(iconOf(v));

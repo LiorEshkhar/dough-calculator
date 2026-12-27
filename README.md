@@ -8,13 +8,16 @@ A dough calculator for bread, pizza and pancakes. It runs in the browser, can be
 - `recipes.js`: the recipes new visitors start with
 - `library.js`: ready-made recipes for the Search page
 - `texts.js`: what the library recipes say about themselves
-- `language.js`: puts the text of `de.js`, `es.js`, `fr.js` or `it.js` over the English one. To correct a word, change it in that file
 - `icons.js`: the recipe icons, and the words that pick them
 - `store.js`: saves recipes on the device
 - `account.js`: the optional account that syncs recipes between devices, with `firebase-config.js` (which project), `firestore.rules` (who may read what) and `vendor/firebase.js` (Google's library, only loaded for people who sign in)
 - `sw.js`: makes the app work offline and picks up updates
 - `manifest.webmanifest`, `icons/`: name and icon when installed
 - `fonts/`: Figtree and Source Serif, both under the SIL Open Font License
+
+## Languages
+
+The app is in English only for now. The version with German, French, Italian and Spanish is on the branch `languages`.
 
 ## Publishing an update
 
