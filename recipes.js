@@ -5,7 +5,7 @@ window.STARTER_RECIPES = [
     n: 1,
     w: 860,
     fe: 250,
-    hyd: 70,
+    hyd: 65,
     salt: 2,
     oil: 0,
     butter: 0,
