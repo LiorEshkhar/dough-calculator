@@ -232,7 +232,7 @@ doughWords('fr', { words: {
 "Leave it overnight in cold water.": "Laisser tremper toute la nuit dans l’eau froide.",
 "Pour boiling water over it 2 to 4 hours before you mix the dough.": "Verser l’eau bouillante 2 à 4 heures avant le pétrissage.",
 "Simmer it until the water is taken up, then let it cool.": "Laisser mijoter jusqu’à absorption de l’eau, puis refroidir.",
-"The water of the soaker is already accounted for: the dough stays at {0} % hydration.": "L’eau du trempage est déjà prise en compte : la pâte reste à {0} % d’hydratation.",
+"The water of the soaker is already accounted for: the dough stays at {0} % hydration.": "L’eau du trempage est déjà prise en compte : la pâte reste à {0} % d’hydratation.",
 "Plus {0} in the soaker": "Plus {0} dans le trempage",
 "Plus {0} % for the soaker": "Plus {0} % pour le trempage",
 "Soaker total": "Trempage au total",
