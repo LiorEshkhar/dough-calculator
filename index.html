@@ -139,6 +139,7 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 <div class="row"><label for="langs">Language</label><select id="langs"><option value="">System</option><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option></select></div>
 <div class="row" style="padding:7px 0">Font<div class="three" id="fonts" role="group" aria-label="Font"><button data-font="sans" style="font-family:var(--sans)">Sans serif</button><button data-font="serif" style="font-family:var(--serif)">Serif</button></div></div>
 <div class="row" style="padding:7px 0">Icons<div class="three pics" id="packs" role="group" aria-label="Icon style"><button data-ip="soft" aria-label="Soft shapes"></button><button data-ip="line" aria-label="Lines"></button><button data-ip="tile" aria-label="Lines on a tile"></button></div></div>
+<div class="row"><label for="looks">Recipe page<small id="lookis" class="under"></small></label><select id="looks" aria-label="Recipe page"><option value="detailed">Detailed</option><option value="default">Default</option><option value="compact">Compact</option></select></div>
 <div class="row"><label for="plain">Flour for new recipes</label><select id="plain"></select></div>
 <div class="row">Night hours<span id="nights"><input type="time" id="nightA" aria-label="Night begins"><span>–</span><input type="time" id="nightB" aria-label="Night ends"></span></div>
 <button class="row sw" id="awaysw" role="switch" aria-checked="false"><span>Away on weekdays<small class="under">Keeps these hours free as well</small></span><i></i></button><div class="row" id="awayrow" hidden>Away<span id="aways"><input type="time" id="awayA" aria-label="Leaving home"><span>–</span><input type="time" id="awayB" aria-label="Back home"></span></div>
@@ -189,8 +190,31 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
  <div id="fbox"><label for="fe">Grams each</label><div class="st"><button data-s="fe,-10" aria-label="Less flour">−</button><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="fe"><button data-s="fe,10" aria-label="More flour">+</button></div></div></div>
 </section>
 <style>
-.f{display:grid;grid-template-columns:minmax(0,1fr) 62px 18px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.f input[type=range]{grid-column:1/4;width:100%;min-height:28px;accent-color:var(--acc)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 62px 18px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.f>input[type=range]{grid-column:1/-1;width:100%;min-height:28px;accent-color:var(--acc)}
 .f input[inputmode=decimal]{text-align:right;font-weight:600;padding:0 4px;min-height:36px;width:100%;font-variant-numeric:tabular-nums}
+/* The dough as one list of rows */
+#ed{list-style:none;margin:0;padding:0}#ed .f{grid-template-columns:minmax(0,1fr) auto}.pv{display:grid;grid-template-columns:62px 18px;align-items:center}.nmw{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;min-height:40px}
+.nm{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0;text-align:left;line-height:1.25;overflow-wrap:break-word;hyphens:auto}button.nm:active{transform:none}.ch{flex:none;width:12px;height:12px;color:var(--soft)}.nmw small{font-size:14px;line-height:1.3;color:var(--soft)}.nmw small:empty{display:none}.rm{display:none;min-height:36px;padding:0 8px;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}.nil .rm{display:block}.nil .pv{color:var(--soft)}
+.un{display:inline-flex;align-items:center}.un button{min-height:40px;min-width:32px;padding:0;color:var(--soft)}.un button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:20px;font-size:15px;color:var(--soft)}#ed>.gh:first-child{margin-top:0}.gh h2{font-size:15px;font-weight:600;color:var(--soft)}.gh b{font-weight:500}
+.addb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0}.addb svg{width:22px;height:22px;flex:none;margin-right:-3px;color:var(--acc)}#ed>.add{margin-top:10px;border-block:1px solid var(--line)}
+#ed .it.one{padding:3px 0}.one .pv,.one>input{display:none!important}
+.new{animation:fresh 1.2s var(--ease)}@keyframes fresh{0%,60%{background-color:color-mix(in srgb,var(--acc) 16%,transparent)}}
+.ask .pv{grid-template-columns:116px 18px;column-gap:4px}.ask>input,.ask .rm{display:none!important}
+#ed .it{padding:3px 0 4px;border:0}#ed .it>input{min-height:24px}#ed .new1{margin-top:8px}[data-look=detailed] #ed .new1{margin-top:0}[data-look=detailed] #ed .it:has(+.gh,+.new1){padding-bottom:12px;border-bottom:1px solid var(--line)}[data-look=detailed] #ed>.new1:not(.gh+*){margin-top:14px}
+/* Compact: the slider fills the row */
+[data-look=compact] #ed .it{position:relative;height:50px;margin:0 0 8px;padding:0 10px 0 16px;border:0;border-radius:14px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+[data-look=compact] .it>:not(input){position:relative;z-index:1;pointer-events:none}[data-look=compact] .it :is(button,.pv input){pointer-events:auto}[data-look=compact] .it>input{position:absolute;inset:0;grid-area:auto;width:100%;height:100%;min-height:0;margin:0;--ln:color-mix(in srgb,var(--acc) 45%,var(--surf));--fill:linear-gradient(90deg,light-dark(#dbe4c2,#465043) calc(11px + var(--p,0)*(100% - 22px)),transparent 0);border-radius:14px}
+[data-look=compact] .it>input::-webkit-slider-runnable-track{height:50px;border-radius:0}[data-look=compact] .it>input::-moz-range-track{height:50px;border-radius:0}
+[data-look=compact] .it>input::-webkit-slider-thumb{height:50px;margin:0;border:0;border-radius:0;box-shadow:none!important;background:linear-gradient(var(--ln) 0 0) 50%/var(--lw,2px) 100% no-repeat;transform:none!important}[data-look=compact] .it>input::-moz-range-thumb{width:22px;height:50px;border:0;border-radius:0;box-shadow:none!important;background:linear-gradient(var(--ln) 0 0) 50%/var(--lw,2px) 100% no-repeat;transform:none!important}
+[data-look=compact] .it>input:is(.arm,.hot,:focus-visible){--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}@media(hover:hover){[data-look=compact] .it>input:active{--ln:color-mix(in srgb,var(--acc) 45%,light-dark(#dbe4c2,#465043));--lw:6px}}[data-look=compact] .it>input:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}[data-look=compact] .nmw{flex-wrap:nowrap}[data-look=compact] .nmw small{white-space:nowrap}
+/* The sheet */
+#ing{width:min(440px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 24px));margin:auto;padding:20px 20px 16px;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006;overscroll-behavior:contain}#ing::backdrop{background:#0008}#ing[open]{animation:ask .24s var(--ease)}#ing[open]::backdrop{animation:askb .24s}
+@media(max-width:679px){#ing{width:100vw;max-width:none;max-height:min(82dvh,calc(var(--vh,100dvh) - 20px));margin:auto 0 var(--kb,0px);border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:22px}}
+#ingh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}#ingh h2{font-size:21px;font-weight:650;line-height:1.25;outline:0;overflow-wrap:anywhere}#ingh div{display:flex;flex:none;gap:4px}#ingrm{padding:0 6px;font-weight:600;color:light-dark(#a33b2a,#e08b7a)}#ingno{width:44px;padding:0;margin-right:-11px;display:grid;place-items:center;color:var(--soft)}
+#ing .find{margin:10px 0 4px}#ingl>p{margin:14px 0 4px;font-size:15px}#ing h3{margin:14px 0 2px;font-size:15px;font-weight:500;color:var(--soft)}#ing details>div{padding-bottom:10px}#ing details>div>h3:first-child{margin-top:4px}#ing details[open] summary{font-weight:600}
+.op{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:46px;padding:4px 0;border-radius:0;text-align:left}.op:active{transform:none}.op i{font-style:normal;font-size:15px;color:var(--soft);text-align:right}.op span{overflow-wrap:anywhere}details .op{padding-left:14px}details h3{padding-left:14px}
+.op.cat{min-height:52px;border-bottom:1px solid var(--line)}.op.cat::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}@media(hover:hover){.op:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc)}}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.pick select{width:100%;font-weight:600;text-align:right;text-align-last:right}button:disabled{opacity:.35;cursor:default}option{color:#2e1d15;background:#fff}
 details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc);transition:transform .36s var(--ease)}details[open] summary::after{transform:rotate(135deg)}details>:last-child{border:0}
 .ratio{display:flex;align-items:end;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.ratio>span,.ratio label{flex:1;text-align:center}.ratio button{flex:0 0 44px;padding:0;font-size:24px;line-height:1;color:var(--acc);border:1px solid var(--line)}.ratio i{display:block;font-style:normal;color:var(--soft)}.ratio b,.ratio input{display:block;width:100%;font-size:26px;font-weight:600;text-align:center;line-height:44px;padding:0}.ratio em{font-style:normal;font-size:24px;line-height:44px;color:var(--soft)}
@@ -198,25 +222,11 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 .tip{font-size:15px;padding:8px 0 14px}.tip button{min-height:32px;padding:0 4px;text-decoration:underline}
 .stp{border-bottom:1px solid var(--line);padding:6px 0}.stp>div{display:flex;align-items:center;gap:8px}.stp input{padding:0}.stp button{padding:0;flex:0 0 40px;color:var(--soft)}.stp .nm{flex:1;font-weight:600}.stp select{flex:1;font-weight:600;padding:0}
 .stp .sub{color:var(--soft);gap:18px;flex-wrap:wrap}.sub label{display:inline-flex;align-items:center;gap:8px}.sub input{min-height:38px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);border-radius:0;text-align:center;width:48px}.sub input[data-st]{width:84px}.sub input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--acc);border:0}
-.adds{display:flex;gap:22px;flex-wrap:wrap}.adds button{padding:0;color:var(--soft)}.mode{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:8px}.mode .seg{margin:0}
+.mode{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:8px}.mode .seg{margin:0}
 .was::placeholder{color:var(--soft);opacity:.55}.own{display:flex;gap:8px;padding:8px 0}.own input{flex:1;border-bottom:1px solid var(--line);border-radius:0}.own button{border:1px solid var(--line)}.f.ask{grid-template-columns:minmax(0,1fr) 116px 18px;column-gap:4px;padding:10px 0}.f.ask input{border:1.5px solid var(--soft);border-radius:10px;padding:0 10px}.f.ask input::placeholder{color:var(--soft);font-weight:400;font-size:15px;opacity:1}.fl{field-sizing:content;width:auto;max-width:100%;min-height:36px;margin-left:-4px;padding:0;text-overflow:ellipsis}.f .rm{flex:none}#mix .f>div{display:flex;align-items:center}#plainnote{padding:8px 0 14px;color:var(--soft);font-size:15px}#mixnote{padding:10px 0 14px;color:var(--soft);font-size:15px}
-.f .rm{min-height:36px;padding:0 10px;margin-left:4px;color:var(--soft)}.f label{overflow-wrap:anywhere}
-summary b{margin-left:auto;margin-right:14px;font-weight:600}
-.un{display:inline-flex;align-items:center;margin-left:8px}.un button{min-height:36px;min-width:36px;padding:0;color:var(--soft)}.un button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}.un span{margin-left:8px;color:var(--soft)}
+.f label{overflow-wrap:anywhere}
 </style>
-<section>
- <div class="pick"><label for="leaven">Leavening</label><select id="leaven"><option value="instant">Instant yeast</option><option value="active">Active dry yeast</option><option value="fresh">Fresh yeast</option><option value="starter">Sourdough starter</option><option value="powder">Baking powder</option><option value="soda">Baking soda</option></select></div>
- <div class="pick" id="prebox"><label for="pre">Preferment</label><select id="pre"><option value="none">None</option><option value="poolish">Poolish</option><option value="biga">Biga</option></select></div>
- <div id="fields"></div>
- <details><summary>Flour composition<b id="sum-mix"></b></summary><div id="mix"></div>
-  <div class="pick"><label for="mixpick">Add another flour</label><select id="mixpick"></select></div>
-  <form id="mixadd" class="own" hidden><input type="text" id="mixname" enterkeyhint="done" aria-label="Name of the flour" placeholder="Name of the flour" maxlength="40" autocomplete="off"><button>Done</button></form><p id="mixnote"></p></details>
- <details><summary>Additional leavening<b id="sum-add"></b></summary><div class="pick"><label for="leaven2">Type</label><select id="leaven2"><option value="instant">Instant yeast</option><option value="active">Active dry yeast</option><option value="fresh">Fresh yeast</option><option value="powder">Baking powder</option><option value="soda">Baking soda</option></select></div><div id="add2"></div></details>
- <details><summary>Enrichments<b id="sum-enr"></b></summary><div class="pick"><label for="liq">Liquid</label><select id="liq"><option value="water">Water</option><option value="milk">Milk</option></select></div><div id="enr"></div></details>
- <details><summary>Inclusions<b id="sum-inc"></b></summary><div id="inc"></div>
-  <form id="incadd" class="own"><input type="text" id="incname" enterkeyhint="done" aria-label="New inclusion for this recipe" placeholder="Add another, for this recipe" maxlength="40" autocomplete="off"><button>Add</button></form></details>
- <details><summary>Extra weight<b id="sum-more"></b></summary><div id="more"></div></details>
-</section>
+<section id="edsec"><ul id="ed"></ul></section>
 <section class="res" aria-label="Ingredients"><button id="round" role="switch" aria-checked="false"><span>Round amounts</span><i></i></button><ul id="out" class="amt"></ul><button class="untick" data-clear="o" hidden>Untick all</button><div id="end2" hidden><button data-end="done">Finished</button><button data-end="again">Start over</button></div><button id="take" hidden>Save as a recipe</button><button id="copy" class="cp">Copy recipe</button><button id="share" class="cp">Share recipe</button></section></div>
 <style>
 #startbox .seg{gap:22px;margin:0 0 4px}.when{display:grid;grid-template-columns:1fr 1fr;gap:16px}.when>*{width:100%;min-height:52px;font-size:20px;font-weight:600;padding:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}#incrow{padding:7px 0;min-height:58px}.chips{display:flex;gap:8px}.chips button{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;font-size:15px;border:1px solid var(--line);color:var(--soft)}.chips button::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:4px;opacity:.7}.chips [aria-pressed=true]{color:var(--ink);font-weight:600;background:light-dark(#e2e7cf,#3a413a);border-color:var(--acc)}.chips [aria-pressed=true]::before{opacity:1;border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 2.500px light-dark(#e2e7cf,#3a413a)}#tbox{margin-top:16px}#nightsw{min-height:62px}#nightsw small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
@@ -255,7 +265,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 </div>
 <div id="recend"><button id="twin">Make a copy</button><button id="del">Delete recipe</button></div></div></section></main>
 <nav id="nav" aria-label="Main" hidden><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Home</button><button data-go="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>Search</button><button class="plus" data-go="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>New</button><button data-go="mine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><span data-short="My recipes">My recipes</span></button></nav><p id="toast" role="status"></p>
-<button id="bar" tabindex="-1"><span class="sr">Go to the result</span><div id="barin"></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><button id="up" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.500l6-6 6 6"/></svg>Back to top</button><dialog id="rev" aria-labelledby="revt"><h2 id="revt" tabindex="-1" autofocus>From amounts</h2><p>Enter the weights of a recipe to get its percentages.</p><div id="revin"></div><div id="revres" role="status"></div><div class="two"><button id="revno">Close</button><button id="revyes">Add as recipe</button></div></dialog><dialog id="menu" aria-labelledby="menut"><h2 id="menut" tabindex="-1" autofocus></h2><button data-do="copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg>Make a copy</button><button class="bad" data-do="del"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Delete</button><button data-do="">Cancel</button></dialog><dialog id="pick" aria-labelledby="pickt"><h2 id="pickt" tabindex="-1" autofocus>Icon</h2><div id="pickgrid"></div><div class="two2"><button data-pick="">Automatic</button><button id="pickno">Close</button></div></dialog><dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd">This removes the recipe with its ingredients, schedule and baking steps.</p><div><button id="askno" autofocus>Cancel</button><button id="askyes">Delete</button></div></dialog><p id="say" class="sr" role="status"></p>
+<button id="bar" tabindex="-1"><span class="sr">Go to the result</span><div id="barin"></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><button id="up" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.500l6-6 6 6"/></svg>Back to top</button><dialog id="rev" aria-labelledby="revt"><h2 id="revt" tabindex="-1" autofocus>From amounts</h2><p>Enter the weights of a recipe to get its percentages.</p><div id="revin"></div><div id="revres" role="status"></div><div class="two"><button id="revno">Close</button><button id="revyes">Add as recipe</button></div></dialog><dialog id="menu" aria-labelledby="menut"><h2 id="menut" tabindex="-1" autofocus></h2><button data-do="copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg>Make a copy</button><button class="bad" data-do="del"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Delete</button><button data-do="">Cancel</button></dialog><dialog id="ing" aria-labelledby="ingt"><div id="ingh"><h2 id="ingt" tabindex="-1" autofocus></h2><div><button id="ingrm">Remove</button><button id="ingno" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></div><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="text" id="ingq" enterkeyhint="done" autocomplete="off" maxlength="40" aria-label="Search or type a name" placeholder="Search or type a name"></div><div id="ingl"></div></dialog><dialog id="pick" aria-labelledby="pickt"><h2 id="pickt" tabindex="-1" autofocus>Icon</h2><div id="pickgrid"></div><div class="two2"><button data-pick="">Automatic</button><button id="pickno">Close</button></div></dialog><dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd">This removes the recipe with its ingredients, schedule and baking steps.</p><div><button id="askno" autofocus>Cancel</button><button id="askyes">Delete</button></div></dialog><p id="say" class="sr" role="status"></p>
 
 <script>
 // If the app cannot start, say so instead of showing an empty page
@@ -272,7 +282,7 @@ summary b{margin-left:auto;margin-right:14px;font-weight:600}
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.10.1';
+const VERSION='0.11.0';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[],{tr,word,plain,other:inOther,locale:LOC}=window.doughLang;
 const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeast'},fresh:{f:3,name:'Fresh yeast'},powder:{f:1,name:'Baking powder',chem:5},soda:{f:1,name:'Baking soda',chem:1}};
@@ -281,7 +291,7 @@ const K={instant:{f:1,name:'Instant yeast'},active:{f:1.25,name:'Active dry yeas
 const ahead=()=>S.leaven!=='starter'&&!chem(S)&&S.pre!=='none'?S.pre==='poolish'?'Poolish':'Biga':'';
 const chem=s=>K[s.leaven]?.chem||0,byTemp=()=>S.tmode==='temp'&&!chem(S);
 // [key, label, min, max, step]; yeast is held as its instant-yeast equivalent
-const F=[['hyd','Hydration',10,150,1],['starter','Starter',1,60,1],['shyd','Starter hydration',50,125,5],['yeast','Yeast',0,2,.01],['chem','Baking powder',0,10,.1],['salt','Salt',0,4,.1],['prep','Flour in preferment',5,50,1]];
+const F=[['hyd','Hydration',0,150,1],['starter','Starter',1,60,1],['shyd','Starter hydration',50,125,5],['yeast','Yeast',0,2,.01],['chem','Baking powder',0,10,.1],['salt','Salt',0,4,.1],['prep','Flour in preferment',5,50,1]];
 // Fats and sweeteners, kept in the folded section
 const E=[['oil','Oil',0,20,.5],['butter','Butter',0,50,.5],['sugar','Sugar',0,30,.5],['honey','Honey',0,30,.5]];
 // Dough that stays behind in the bowl and on the hands: that much more of everything is mixed
@@ -305,7 +315,7 @@ const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000]
 // How far a recipe lets its dough go, against an ordinary rise: a no-knead dough far more, a bagel only rests
 R.rb=R.rp=[.05,6];
 const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],fflour:['white','half','whole'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['about','levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
-const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,rb:1,rp:1,fflour:'white',dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
+const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,liqs:[],inc:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,rb:1,rp:1,fflour:'white',dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
 // Only recipes are saved as defaults. The levain values, temperatures and start time stay on this device
 const LEV=['fflour','have','use','match','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round','bowl','plain'].includes(k));
 const lim=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d;
@@ -316,9 +326,18 @@ const bname=x=>x.k==='pre'?'Preheat':'Bake';
 const tidyBake=a=>(Array.isArray(a)?a.slice(0,30):[]).filter(x=>x&&['pre','bake'].includes(x.k)).map(x=>({k:x.k,n:typeof x.n==='string'?x.n.slice(0,60):bname(x),c:lim(x.c,30,550,230),m:lim(x.m,0,600,20),s:x.s===true}));
 // Inclusions are a list of {n: name, p: percent of flour}: the standard ones in use, then the recipe's own
 const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
-function tidy(a,list=INC){const own=[],std={};for(const x of Array.isArray(a)?a.slice(0,60):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;
-  const n=plain(x.n.trim().slice(0,40)),p=Math.min(100,Math.max(0,x.p)),k=list.find(i=>same(i,n));if(k)std[k]=p;else if(n&&!own.some(o=>same(o.n,n)))own.push({n,p})}
- return[...list.filter(k=>std[k]>0).map(n=>({n,p:std[n]})),...own]}
+function tidy(a,list=INC,zero){const own=[],std={};for(const x of Array.isArray(a)?a.slice(0,60):[]){if(!x||typeof x.n!=='string'||!Number.isFinite(x.p))continue;
+  const n=plain(x.n.trim().slice(0,40)),p=Math.min(100,Math.max(0,x.p)),k=list.find(i=>same(i,n));if(k)std[k]=p;else if(n&&(zero||p>0)&&!own.some(o=>same(o.n,n)))own.push({n,p})}
+ return[...list.filter(k=>zero?k in std:std[k]>0).map(n=>({n,p:std[n]})),...own]}
+/* What is in the dough, as one list. Every flour, liquid, leavening and other ingredient is one row with its percentage of the flour,
+   and only what the recipe uses is there. Liquids besides water are kept in liqs; the hydration is the sum of them all, with the water
+   in the starter or preferment, which is why the water is what the others leave of it */
+const LIQ=['Water','Beer','Buttermilk','Milk'],WETS={Beer:.93,Buttermilk:.9,Milk:.88},EGGS=['Eggs','Yoghurt'],trim=x=>+x.toFixed(4);
+const sumOf=l=>l.reduce((t,x)=>t+x.p,0),waterOf=s=>Math.max(0,trim(s.hyd-sumOf(s.liqs))),milky=s=>s.liqs.length===1&&s.liqs[0].n==='Milk'&&waterOf(s)<.01?'milk':'water';
+function tidyLiq(a){const l=[];for(const x of Array.isArray(a)?a.slice(0,8):[]){if(!x||typeof x.n!=='string'||!(x.p>0))continue;const n=plain(x.n.trim().slice(0,40));if(n&&!same(n,'Water')&&!l.some(y=>same(y.n,n)))l.push({n:LIQ.find(k=>same(k,n))||n,p:Math.min(150,x.p)})}return l}
+// Added in small amounts to strengthen the dough or help it rise: a usual share to start from, the end of the slider, its steps and the decimals
+const IMP=[['Acerola powder',.1,.5,.01,2],['Broad bean flour',1,2,.1,1],['Deactivated yeast',.2,2,.05,2],['Diastatic malt',.5,3,.1,1],['Lecithin',.3,2,.05,2],['Non-diastatic malt',2,5,.1,1],['Psyllium husk',2,10,.5,1],['Soy flour',.5,3,.1,1],['Vital wheat gluten',2,10,.5,1],['Vitamin C',.003,.02,.001,3]],impOf=n=>IMP.find(x=>x[0]===n),
+ ALSO={'Vitamin C':'ascorbic acid, Ascorbinsäure, acide ascorbique, acido ascorbico, ácido ascórbico'};
 const mixOf=s=>s.mix.length?s.mix:[{n:s.plain,p:100}],named=v=>({...v,mix:mixOf({plain:S.plain,...v})});
 // Flours keep their order and always come to 100%. What an older recipe left open was white flour
 const flourName=n=>{n=plain(n.trim().slice(0,40));return KNOWN.find(k=>same(k,n)||same(k,n+' flour'))||n};
@@ -329,7 +348,9 @@ const noRoom=e=>e?.name==='QuotaExceededError'||e?.code===22,NOKEEP='Your browse
 function clean(o,from=base){const s={...from};if(!o)return s;
  for(const k in R)if(Number.isFinite(o[k]))s[k]=Math.min(R[k][1],Math.max(R[k][0],o[k]));
  for(const k in OK)if(OK[k].includes(o[k]))s[k]=o[k];
- if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if(typeof o.icon==='string')s.icon=ICONS.some(i=>i.id===o.icon)?o.icon:'';for(const[k,n]of[['note',600],['how',3000],['src',60]])if(typeof o[k]==='string')s[k]=o[k].slice(0,n);if('pic'in o)s.pic=typeof o.pic==='string'&&o.pic.length<=24000&&/^data:image\/(webp|jpeg);base64,[\w+/=]+$/.test(o.pic)?o.pic:'';if('inc'in o)s.inc=tidy(o.inc);if('mix'in o)s.mix=tidyMix(o.mix);if(typeof o.plain==='string')s.plain=flourName(o.plain)||PLAIN;if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);if(s.leaven2===s.leaven)s.lev2=0;if(!s.lev2)s.leaven2=other(s.leaven);
+ if(typeof o.start==='string'&&/^(\d\d:\d\d)?$/.test(o.start))s.start=o.start;if(typeof o.name==='string')s.name=o.name;if(typeof o.icon==='string')s.icon=ICONS.some(i=>i.id===o.icon)?o.icon:'';for(const[k,n]of[['note',600],['how',3000],['src',60]])if(typeof o[k]==='string')s[k]=o[k].slice(0,n);if('pic'in o)s.pic=typeof o.pic==='string'&&o.pic.length<=24000&&/^data:image\/(webp|jpeg);base64,[\w+/=]+$/.test(o.pic)?o.pic:'';if('inc'in o)s.inc=tidy(o.inc);if('mix'in o)s.mix=tidyMix(o.mix);
+ // Recipes from before 0.11 had one liquid, water or milk
+ if('liqs'in o)s.liqs=tidyLiq(o.liqs);else if('hyd'in o||'liq'in o)s.liqs=o.liq==='milk'&&s.hyd>0?[{n:'Milk',p:s.hyd}]:[];{const t=sumOf(s.liqs);if(t>R.hyd[1])s.liqs=s.liqs.map(x=>({...x,p:x.p*R.hyd[1]/t}));if(s.hyd<sumOf(s.liqs)-.01)s.hyd=trim(sumOf(s.liqs));s.liq=milky(s)}if(typeof o.plain==='string')s.plain=flourName(o.plain)||PLAIN;if('bake'in o)s.bake=tidyBake(o.bake);if('steps'in o)s.steps=tidySteps(o.steps);s.n=Math.round(s.n);if(s.leaven2===s.leaven)s.lev2=0;if(!s.lev2)s.leaven2=other(s.leaven);
  // Before 0.10 recipes taken over from the library came with fixed times. Where nobody changed those, they follow the temperature now
  if(s.tmode==='own'&&!('rb'in o)&&s.steps.length){const sig=a=>JSON.stringify(a.map(x=>[x.n,x.t.replace('6–8 h','10–14 h'),x.x])),l=(window.DOUGH_LIBRARY||[]).find(l=>l.tmode==='temp'&&l.leaven!=='starter'&&sig(tidySteps(l.steps))===sig(s.steps));if(l){s.tmode='temp';s.rb=l.rb??1;s.rp=l.rp??1;s.steps=tidySteps(l.steps)}}
  // Test versions kept the rounding as a number
@@ -339,7 +360,7 @@ function clean(o,from=base){const s={...from};if(!o)return s;
 let S=clean(null),db=null,busy=false;
 const mk=(col,keys,nk)=>({col,keys,nk,D:[],cur:null,orig:null,ready:false}),dough=mk('defaults',SAVE,'name'),A=()=>dough;
 const pack=(X,s)=>Object.fromEntries(X.keys.map(k=>[k,s[k]]));
-const dirty=X=>!!X.orig&&X.keys.some(k=>k==='leaven2'&&!S.lev2&&!X.orig.lev2?false:typeof base[k]==='object'?JSON.stringify(S[k])!==JSON.stringify(X.orig[k]):S[k]!==X.orig[k]);
+const dirty=X=>!!X.orig&&X.keys.some(k=>k==='leaven2'&&!S.lev2&&!X.orig.lev2?false:k==='inc'?JSON.stringify(S.inc.filter(x=>x.p))!==JSON.stringify(X.orig.inc.filter(x=>x.p)):typeof base[k]==='object'?JSON.stringify(S[k])!==JSON.stringify(X.orig[k]):S[k]!==X.orig[k]);
 
 function calc(s){const sour=s.leaven==='starter',yp=sour?0:chem(s)?s.chem:s.yeast*K[s.leaven].f,inc=s.inc.reduce((t,x)=>t+x.p,0),enr=s.oil+s.butter+s.sugar+s.honey,sum=1+(s.hyd+s.salt+enr+inc+yp+s.lev2)/100;
  const fl=(s.mode==='flour'?s.n*s.fe:s.n*s.w/sum)*more(s),p=x=>fl*x/100,r={fl,total:fl*sum,each:fl*sum/s.n/more(s),salt:p(s.salt),enr:p(enr),inc:p(inc),y:p(yp),pf:0,pw:0,py:0};
@@ -372,7 +393,7 @@ function nice(s,r){if(r.over||!(r.fl>0))return r;const sour=s.leaven==='starter'
 const yf=()=>S.leaven==='starter'?1:K[S.leaven].f;
 const pct=x=>x>0?+(x*100).toFixed(1)+' %':'';
 // by: the value that decides the decimals, so digits stay put while a number rolls towards it
-const wt=(g,by)=>{const k=by??g,t=k<1?g.toFixed(2):k<20?g.toFixed(1):Math.round(g).toLocaleString('en');return(by==null&&k<20?+t:t)+' g'};
+const wt=(g,by)=>{const k=by??g,t=k<.1?g.toFixed(3):k<1?g.toFixed(2):k<20?g.toFixed(1):Math.round(g).toLocaleString('en');return(by==null&&k<20?+t:t)+' g'};
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),EASE='cubic-bezier(.22,.8,.26,1)';
 // Rolling numbers: every element glides from what it shows to its new target
 const rolling=new Set();let raf=0;
@@ -384,37 +405,35 @@ let done=new Map(),doneAt=0;
 const TICK='<i class="ck"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.500l2.700 2.700L10 3.500"/></svg></i>';
 // Keyed list: rows keep their element, new ones ease in, the others move aside
 function flow(box,items){const old=new Map([...box.children].map(e=>[e.dataset.k,e])),had=old.size,move=!calm.matches&&box.offsetParent,was=new Map();if(move)for(const e of box.children)was.set(e,e.offsetTop);
- let next=box.firstElementChild;for(const x of items){let e=old.get(x.k);if(!e){e=document.createElement('li');e.dataset.k=x.k;e.className=x.c;e.innerHTML=x.c==='r'?`<button class="rw" data-tick="${esc(x.k)}">${TICK}<span><span class="t"></span><small></small></span><b></b></button>`:x.c==='h'?'<h2></h2>':x.c==='tot'?'<span></span><b></b>':'<span></span>';if(had&&move){e.classList.add('in');e.addEventListener('animationend',()=>e.classList.remove('in'),{once:true})}}
+ let next=box.firstElementChild;for(const x of items){let e=old.get(x.k);if(!e){e=document.createElement('li');e.dataset.k=x.k;e.className=x.it?x.c+' f':x.c;e.innerHTML=x.it?rowHtml(x):x.c==='gh'?'<h2></h2><b></b>':x.c==='add'?`<button class="addb" data-add><span></span>${PLUSI}</button>`:x.c==='r'?`<button class="rw" data-tick="${esc(x.k)}">${TICK}<span><span class="t"></span><small></small></span><b></b></button>`:x.c==='h'?'<h2></h2>':x.c==='tot'?'<span></span><b></b>':'<span></span>';if(had&&move){e.classList.add('in');e.addEventListener('animationend',()=>e.classList.remove('in'),{once:true})}}
   old.delete(x.k);if(e!==next)box.insertBefore(e,next);else next=next.nextElementSibling;
-  const t=e.querySelector('.t')||e.querySelector('span,h2');if(x.c==='r'){const m=e.querySelector('small');if(m.textContent!==(x.p||''))m.textContent=x.p||'';const b=e.querySelector('b');if(x.e)b.dataset.e=x.e;else delete b.dataset.e}if(t.textContent!==x.n)t.textContent=x.n;if(x.g!=null)roll(e.querySelector('b'),x.g);
-  if(x.c==='r'){const d=done.get(x.k);if(d!=null&&Math.abs(d-x.g)>Math.max(.05,x.g*.005))done.delete(x.k);e.firstChild.setAttribute('aria-pressed',done.has(x.k))}}
+  if(x.it)rowFill(e,x);if(x.c==='gh'){const b=e.children[1],v=x.v||'';if(b.textContent!==v)b.textContent=v;}const t=e.querySelector('.t')||e.querySelector('span,h2');if(x.c==='r'){const m=e.querySelector('small');if(m.textContent!==(x.p||''))m.textContent=x.p||'';const b=e.querySelector('b');if(x.e)b.dataset.e=x.e;else delete b.dataset.e}if(t.textContent!==x.n)t.textContent=x.n;if(x.g!=null)roll(e.querySelector('b'),x.g);
+  if(x.c==='r'){const d=done.get(x.k);if(d!=null&&Math.abs(d-x.g)>Math.max(.05,x.g*.005))done.delete(x.k);e.firstChild.setAttribute('aria-pressed',done.has(x.k));e.classList.toggle('done',done.has(x.k))}}
  for(const e of old.values())e.remove();
  for(const[e,y]of was)if(e.isConnected&&e.offsetTop!==y)e.animate([{transform:`translateY(${y-e.offsetTop}px)`},{transform:'none'}],{duration:320,easing:EASE});
- const b=box.nextElementSibling;b.hidden=![...done.keys()].some(k=>k.startsWith(b.dataset.clear))}
+ const b=box.nextElementSibling;if(b?.dataset.clear)b.hidden=![...done.keys()].some(k=>k.startsWith(b.dataset.clear))}
 let sayT;const say2=t=>{clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent=t,900)};
 // The weighed flour, split into its kinds. With rounded amounts every kind but the largest goes to the roundest weight
 // within 1% of all the flour, and the largest takes what is left
 function flours(w){const a=mixOf(S).filter(x=>x.p>0).map(x=>({n:x.n,p:x.p,g:w.mf*x.p/100}));if(!w.ex||a.length<2)return a;const big=a.reduce((m,x)=>x.g>m.g?x:m);let left=w.mf;
  for(const x of a)if(x!==big){const g=x.g;for(const st of[100,50,10,5,1,.5]){const t=near(g,st);if(t>0&&Math.abs(t-g)<=Math.min(.01*w.mf,.15*g)+1e-9){x.g=t;break}}left-=x.g}big.g=left;return a}
 // Rows are [name, grams, note]. Rounded amounts carry the percentage they come to, after the chosen one where it moved
-function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex,f=x=>+x.toFixed(x<10?2:1),to=(was,now,n='')=>{if(!ex)return'';const p=f(was),q=f(now);return n+(p===q?'':p+'\u00a0→ ')+q+'\u00a0%'},of=g=>g/r.fl*100;
+function rows(r){const sour=S.leaven==='starter',y=K[S.leaven],a=[],b=[],ex=r.ex,f=x=>+x.toFixed(x<10?2:1),to=(was,now,n='')=>{if(!ex)return'';const tiny=was<.05,p=tiny?+was.toFixed(3):f(was),q=tiny?+now.toFixed(3):f(now);return n+(p===q?'':p+'\u00a0→ ')+q+'\u00a0%'},of=g=>g/r.fl*100;
  const yn=()=>to(chem(S)?S.chem:S.yeast*y.f,of(r.y));
  if(!sour&&!chem(S)&&S.pre!=='none'){a.push(['Flour',r.pf,'','pf'],['Water',r.pw,'','pw']);if(r.py)a.push([y.name,r.py,r.my>.004?'':yn()])}
  for(const x of flours(r))b.push([x.n,x.g,to(x.p,x.g/r.mf*100),'m:'+x.n]);
- b.push([S.liq==='milk'?'Milk':chem(S)?'Water or milk':'Water',r.mw,to(S.hyd,r.hyd,'Hydration '),'mw']);
- if(a.length)b.push([S.pre==='poolish'?'All the poolish':'All the biga',r.pf+r.pw+r.py,to(S.prep,of(r.pf),'Flour in it ')]);
+ liquids(r).forEach((x,i)=>b.push([x.n,x.g,i?'':to(S.hyd,r.hyd,'Hydration '),x.k]));
+ if(a.length)b.push([S.pre==='poolish'?'All the poolish':'All the biga',r.pf+r.pw+r.py,to(S.prep,of(r.pf),'Flour in it '),'','prep']);
  if(sour){const o=calc(S);b.push(['Starter',r.st,to(o.st/o.fl*100,of(r.st)),'st'])}else if(r.my>.004)b.push([y.name,r.my,yn(),'my']);
  if(S.lev2){const g=ex?ex.lev2:r.fl*S.lev2/100;b.push([K[S.leaven2].name,g,to(S.lev2,of(g)),'lev2'])}
  if(r.salt)b.push(['Salt',r.salt,to(S.salt,of(r.salt)),'salt']);
- for(const[k,n]of E)if(S[k]){const g=ex?ex[k]:r.fl*S[k]/100;b.push([n,g,to(S[k],of(g)),k])}for(const x of S.inc)if(x.p){const g=ex?ex['i:'+x.n]:r.fl*x.p/100;b.push([x.n,g,to(x.p,of(g)),'i:'+x.n])}return{a,b}}
+ for(const[k,n]of E)if(S[k]){const g=ex?ex[k]:r.fl*S[k]/100;b.push([n,g,to(S[k],of(g)),k])}for(const x of S.inc)if(x.p){const g=ex?ex['i:'+x.n]:r.fl*x.p/100;b.push([x.n,g,to(x.p,of(g)),'i:'+x.n])}
+ const at=new Map(ings().map((x,i)=>[x.k,i])),pos=x=>at.get(x[4]||{st:'starter',my:chem(S)?'chem':'yeast'}[x[3]]||x[3])??99;b.sort((x,y)=>pos(x)-pos(y));return{a,b}}
 
 const field=(f,u)=>`<div class="f" id="box-${f[0]}"><label for="${f[0]}">${f[1]}</label><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="${f[0]}"><span class="soft">${u}</span><input type="range" id="r-${f[0]}" aria-label="${f[1]} slider"></div>`;
-$('fields').innerHTML=F.map(f=>field(f,'%')).join('');$('plan').innerHTML=G.map(f=>field(f,{ftemp:'°C',want:'h',fh:'%'}[f[0]])).join('')+'<div class="pick"><label for="fflour">Flour of the feed</label><select id="fflour"><option value="white">White flour</option><option value="half">Half whole grain</option><option value="whole">Whole grain or rye</option></select></div>';
+$('plan').innerHTML=G.map(f=>field(f,{ftemp:'°C',want:'h',fh:'%'}[f[0]])).join('')+'<div class="pick"><label for="fflour">Flour of the feed</label><select id="fflour"><option value="white">White flour</option><option value="half">Half whole grain</option><option value="whole">Whole grain or rye</option></select></div>';
 $('tplan').innerHTML=H.map(f=>field(f,'°C')).join('');
-$('add2').innerHTML=M.map(f=>field(f,'%')).join('');
-$('enr').innerHTML=E.map(f=>field(f,'%')).join('');
-$('more').innerHTML=L.map(f=>field(f,'%')).join('')+'<div class="f ask"><label for="bowl">Container weight</label><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="bowl" placeholder="Type weight"><span class="soft">g</span></div>';
-{const l=$('box-starter').firstElementChild,w=document.createElement('div');l.before(w);w.append(l);w.insertAdjacentHTML('beforeend','<span class="un" role="group" aria-label="Starter unit"><button data-u="%" aria-label="Starter in percent">%</button><button data-u="g" aria-label="Starter in grams">g</button><span id="spct"></span></span>')}
+
 // The starter row edits either a percentage or a fixed weight
 const key=id=>id==='starter'&&S.sunit==='g'?'sg':id;
 
@@ -457,7 +476,7 @@ const tot=S.use+S.rest,s=q.f?tot/(1+q.f+q.w):0,short=q.f&&s>S.have+.05,row=(n,g,
    dough() is what the recipe does to that. Flour as above. Water: a stiff dough rises more slowly; the water in milk and eggs counts,
    the milk itself does not. Salt: hardly any effect up to 2%, then 15% more time per percent. Sugar: no effect up to 6%, then 3.5%
    more time per percent, and more so the less water there is. Fat: only a lot of it slows the dough a little. */
-const wet=()=>S.hyd*(S.liq==='milk'?.88:1)+S.inc.reduce((t,x)=>t+(/^(eggs?|eier|œufs|uova|huevos)$/i.test(x.n)?.75:/yog/i.test(x.n)?.85:0)*x.p,0);
+const wet=()=>S.hyd-S.liqs.reduce((t,x)=>t+(1-(WETS[x.n]??.9))*x.p,0)+S.inc.reduce((t,x)=>t+(/^(eggs?|eier|œufs|uova|huevos)$/i.test(x.n)?.75:/yog/i.test(x.n)?.85:0)*x.p,0);
 function riseK(){const w=Math.min(110,Math.max(40,wet())),su=Math.max(0,S.sugar+S.honey*.8-6),sa=S.salt-2;
  return grain()*2**((70-w)/100)*(1+(sa<0?.06:.15)*sa)*(1+.035*su*62/w)*(1+.004*Math.max(0,S.oil+S.butter-10))}
 const YD=3.78,YC=.47,yeastH=y=>YD*Math.log2(1+YC/y);
@@ -555,7 +574,7 @@ const YS=[.07,.1,.15,.2,.25,.3,.4,.5,.6,.8,1],pc=y=>+y.toFixed(2)+'\u00a0%';
 const quickSet=(free,end)=>{const sour=S.leaven==='starter',L=YS.filter(y=>sour?y>=.2:ahead()?y>=S.yeast:y>=S.yeast*1.3);return L.flatMap((y,i)=>{const o=quicker(y);return under(o,()=>combos(false,free,{end,c:(sour?200:150)+i*15,y})).map(x=>({...x,set:o}))})};
 /* A night on the counter: so little starter or yeast that the dough rises while everybody sleeps. Not for doughs with milk or eggs,
    which should not stand in the warm for so long, and not where the recipe's own way already takes that long */
-function slowSet(lead,free,o){if(chem(S)||!byTemp()&&S.leaven==='starter'||ryeShare()>=40||S.butter>=10||S.liq==='milk'||S.inc.some(x=>/egg|eier|œuf|uova|huevo|yog|yaourt/i.test(x.n)&&x.p)||!S.steps.length)return[];const sour=S.leaven==='starter',st=thaw(false).map(x=>/\bfold|falten|dehnen|rabat|pieghe|pliegue/i.test(x.n)&&x.x>2?{...x,x:2}:x).filter(x=>!/^warm up/i.test(x.n)),out=[];
+function slowSet(lead,free,o){if(chem(S)||!byTemp()&&S.leaven==='starter'||ryeShare()>=40||S.butter>=10||S.liqs.some(x=>x.p&&/milk|milch|lait|latte|latticello|leche|kefir/i.test(x.n))||S.inc.some(x=>/egg|eier|œuf|uova|huevo|yog|yaourt/i.test(x.n)&&x.p)||!S.steps.length)return[];const sour=S.leaven==='starter',st=thaw(false).map(x=>/\bfold|falten|dehnen|rabat|pieghe|pliegue/i.test(x.n)&&x.x>2?{...x,x:2}:x).filter(x=>!/^warm up/i.test(x.n)),out=[];
  // afterwards it proofs in the warm, or in the fridge until there is time to bake
  for(const steps of[st,under({steps:st,yeast:Math.max(S.yeast,.25)},()=>canChill()?chilled().steps:null)])if(steps)for(const q of sour?[1.5,2,2.5,3,4,5,6,8,10]:[.03,.05,.07,.1,.15]){if(q>=(sour?calc(S).st/calc(S).fl*100*.7:S.yeast*.7))continue;const set={...(sour?{starter:q,sunit:'%'}:{yeast:q,pre:'none'}),tmode:'temp',rb:1,rp:1,steps};under(set,()=>{const R=rises();if(!R||R.b<450||R.b>810)return;if(sour&&S.match)set.use=Math.max(1,Math.ceil(calc(S).st));under(set,()=>{for(const x of combos(lead&&sour,free,{...o,c:steps===st?75:85,q}))out.push({...x,set,q})})})}
  return out}
@@ -734,25 +753,111 @@ function baking(act){const sig=S.bake.map(x=>x.k).join();if(sig!==ovens||!$('bak
  $('copy3').hidden=!S.bake.length;$('addpre').hidden=S.bake.some(x=>x.k==='pre')}
 const setBake=(i,o)=>{S.bake=S.bake.map((x,j)=>j===i?{...x,...o}:x);render()};
 const setStep=(i,o)=>{S.steps=S.steps.map((x,j)=>j===i?{...x,...o}:x);render()};
-const drawn={};let plains='';
-// Presets and the recipe's own entries, for inclusions and for flours (whose names carry "mix:" in the page)
-function kinds(box,list,have,pre,max,step,act){const own=have.filter(x=>!list.includes(x.n)).map(x=>x.n),all=[...list,...own],sig=JSON.stringify(all);
- if(sig!==drawn[box]){drawn[box]=sig;$(box).innerHTML=all.map((n,i)=>`<div class="f"><div><label for="${box}-${i}">${esc(n)}</label>${i<list.length?'':`<button class="rm" data-x="${esc(pre+n)}" aria-label="Remove ${esc(n)}">Remove</button>`}</div><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="${box}-${i}" data-inc="${esc(pre+n)}"><span class="soft">%</span><input type="range" min="0" max="${max}" step="${step}" id="${box}r-${i}" data-inc="${esc(pre+n)}" aria-label="${esc(n)} slider"></div>`).join('')}
- all.forEach((n,i)=>{const p=have.find(x=>x.n===n)?.p??0;$(box+'r-'+i).value=p;if(act!==box+'-'+i)$(box+'-'+i).value=Math.round(p*10)/10})}
-function incl(act){kinds('inc',INC,S.inc,'',60,1,act);const mix=mixOf(S);mixDraw(mix,act);const on=mix.filter(x=>x.p>0);
- $('sum-mix').textContent=on.length===1?on[0].n:on.length+' flours';const mine=[...new Set([S.plain,...mix.map(x=>x.n)])].filter(n=>!KNOWN.includes(n)),q=FLOURS.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option value="${n}">${n}</option>`).join('')}</optgroup>`).join('')+(mine.length?`<optgroup label="Your own">${mine.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:'');if(q!==plains){plains=q;$('plain').innerHTML=q}$('plain').value=S.plain;
- $('mixnote').textContent=(mix.length>1?'Changing one flour adjusts the largest of the others, so they always add up to 100 %.':'')+(S.leaven==='starter'?' The flour in the starter is not counted here.':S.pre!=='none'&&!chem(S)?' The flour in the preferment is not counted here.':'')}
-/* The flours of a recipe. A single flour is just a choice; from two on each has its share. Every name is a menu, so one
-   flour can be swapped for another without touching the shares */
-const flourMenu=(names,now)=>FLOURS.map(([g,l])=>[g,l.filter(n=>n===now||!names.includes(n))]).filter(x=>x[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option value="${n}">${n}</option>`).join('')}</optgroup>`).join('')+(now&&!KNOWN.includes(now)?`<optgroup label="Your own"><option value="${esc(now)}">${esc(now)}</option></optgroup>`:'')+'<option value="+">Other…</option>';
-function mixDraw(mix,act){const names=mix.map(x=>x.n),sig=JSON.stringify(names);
- if(sig!==drawn.mix){drawn.mix=sig;$('mix').innerHTML=names.length<2?`<div class="pick"><label for="fl-0">Flour</label><select id="fl-0" data-fl="${esc(names[0])}">${flourMenu(names,names[0])}</select></div>`
-  :names.map((n,i)=>`<div class="f"><div><select class="fl" id="fl-${i}" data-fl="${esc(n)}" aria-label="Flour ${i+1}">${flourMenu(names,n)}</select><button class="rm" data-x="${esc('mix:'+n)}" aria-label="Remove ${esc(n)}">Remove</button></div><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="mix-${i}" data-inc="${esc('mix:'+n)}" aria-label="Share of ${esc(n)}"><span class="soft">%</span><input type="range" min="0" max="100" step="5" id="mixr-${i}" data-inc="${esc('mix:'+n)}" aria-label="${esc(n)} slider"></div>`).join('');
-  $('mixpick').innerHTML='<option value="">Choose</option>'+flourMenu(names)}
- mix.forEach((x,i)=>{if($('fl-'+i).value!==x.n)$('fl-'+i).value=x.n;if(names.length>1){$('mixr-'+i).value=x.p;if(act!=='mix-'+i)$('mix-'+i).value=Math.round(x.p*10)/10}})}
-function swapFlour(from,to){const m=mixOf(S);if(!to||m.some(x=>x.n!==from&&same(x.n,to)))return;bal=null;S.mix=m.map(x=>x.n===from?{...x,n:to}:x);render()}
-// A flour that is not in the list: its name is typed, either for a new share or in place of one that is there
-let typed=null;function askFlour(from){typed={from};$('mixadd').hidden=false;$('mixname').value='';$('mixname').focus()}
+let plains='';
+// The liquids of the weighed dough. The water in a starter or preferment counts as water; only a dough without any lets it count for the rest
+function liquids(w){const a=[],W=waterOf(S),q=S.liqs.filter(x=>x.p>0).map(x=>({n:x.n,k:'q:'+x.n,p:x.p,g:w.fl*x.p/100})),sum=q.reduce((t,x)=>t+x.g,0),left=w.mw-sum;
+ if(!q.length)return[{n:chem(S)?'Water or milk':'Water',k:'mw',p:W,g:w.mw}];
+ if(left<=.05||W<.01)for(const x of q)x.g*=w.mw/sum;else a.push({n:'Water',k:'mw',p:W,g:left});a.push(...q);if(!w.ex||a.length<2)return a;
+ // With rounded amounts all but the largest go to a round weight, and the largest takes what is left
+ const big=a.reduce((m,x)=>x.g>m.g?x:m);let rest=w.mw;for(const x of a)if(x!==big){const g=x.g;for(const st of[100,50,10,5,1,.5]){const t=near(g,st);if(t>0&&Math.abs(t-g)<=Math.min(.01*w.mf,.15*g)+1e-9){x.g=t;break}}rest-=x.g}big.g=rest;return a}
+function setLiq(w,l){S.liqs=l;S.hyd=Math.min(R.hyd[1],trim(w+sumOf(l)));S.liq=milky(S);render()}
+/* The rows. lo, hi and st are the slider, max is the most that can be typed. Rows stay at 0 until the recipe is opened again,
+   so a slider that reaches the end can come back. wide: liquids whose slider goes on beyond 100, because the recipe does */
+const kept=new Set(),wide=new Set();let keptOf;
+const KINDS=[['flour','Flour'],['liquid','Liquids'],['lev','Leavening'],['salt','Salt'],['imp','Dough improvers'],['rich','Enrichments'],['inc','Inclusions'],['extra','Extra weight']],SALT='Salt';
+const byName=(a,b)=>word(a).localeCompare(word(b)),rankOf=k=>KINDS.findIndex(x=>x[0]===k);
+function ings(){const a=[],sour=S.leaven==='starter',row=(k,kind,n,p,lo,hi,st,o)=>a.push({k,kind,n,p,lo,hi,st,max:hi,u:'%',d:1,...o}),on=k=>S[k]>0||kept.has(k),fl=mixOf(S),W=waterOf(S);
+ for(const x of fl)row('m:'+x.n,'flour',x.n,x.p,0,100,5,{one:fl.length<2});
+ const top=k=>p=>{if(p>100)wide.add(k);return wide.has(k)?R.hyd[1]:100};if(W>=.01||kept.has('mw'))row('mw','liquid',chem(S)&&!S.liqs.length?'Water or milk':'Water',W,0,top('mw')(W),1,{max:R.hyd[1]});for(const x of S.liqs)row('q:'+x.n,'liquid',x.n,x.p,0,top('q:'+x.n)(x.p),1,{max:R.hyd[1]});
+ if(sour){const g=S.sunit==='g';row('starter','lev','Starter',g?S.sg:S.starter,g?5:1,g?1000:60,g?5:1,{u:S.sunit,min:1,max:g?R.sg[1]:60});row('shyd','lev','Starter hydration',S.shyd,50,125,5,{fixed:1})}
+ else if(chem(S)){if(on('chem'))row('chem','lev',K[S.leaven].name,S.chem,0,10,.1)}
+ else{const f=yf();if(on('yeast'))row('yeast','lev',K[S.leaven].name,S.yeast*f,0,2*f,.01,{d:2});if(S.pre!=='none')row('prep','lev',S.pre==='poolish'?'Poolish':'Biga',S.prep,5,50,1,{note:'Share of the flour'})}
+ if(on('lev2')){const k=K[S.leaven2];row('lev2','lev',k.name,S.lev2,0,k.chem?10:S.leaven2==='fresh'?5:2,k.chem?.1:.05,{d:2,max:10})}
+ if(on('salt'))row('salt','salt',SALT,S.salt,0,4,.1);
+ for(const[k,n,lo,hi,st]of E)if(on(k))row(k,'rich',n,S[k],lo,hi,st);
+ const inc=x=>{const[,,hi=60,st=1,d=1]=impOf(x.n)||[];row('i:'+x.n,EGGS.includes(x.n)?'rich':hi===60?'inc':'imp',x.n,x.p,0,hi,st,{max:Math.min(100,hi*10),d})};S.inc.forEach(inc);
+ for(const[k,n,lo,hi,st]of L)if(on(k))row(k,'extra',n,S[k],lo,hi,st);if(on('bowl'))row('bowl','extra','Container weight',S.bowl,0,0,1,{u:'g',ask:1,max:R.bowl[1]});
+ // Sorted by kind and then by name; the hydration of the starter stays with the starter
+ a.sort((x,y)=>rankOf(x.kind)-rankOf(y.kind)||byName(x.n,y.n));const i=a.findIndex(x=>x.k==='shyd');if(i>=0){const[x]=a.splice(i,1);a.splice(a.findIndex(y=>y.k==='starter')+1,0,x)}return a}
+const ingAt=k=>ings().find(x=>x.k===k),ingNum=x=>+x.p.toFixed(x.d);
+function ingSet(k,v){const x=ingAt(k);if(!x||!Number.isFinite(v)||x.one)return;v=Math.min(x.max,Math.max(x.min??x.lo,v));if(!v)kept.add(k);
+ if(k.startsWith('m:'))return setMix(x.n,v);if(k.startsWith('i:')){S.inc=S.inc.map(y=>y.n===x.n?{...y,p:v}:y);return render()}
+ if(x.kind==='liquid'){const o=S.hyd-x.p;v=Math.min(v,R.hyd[1]-o);return k==='mw'?setLiq(v,S.liqs):setLiq(waterOf(S),S.liqs.map(y=>y.n===x.n?{...y,p:v}:y))}
+ set(key(k),k==='yeast'?v/yf():v)}
+// Takes a row out. What is left of the leavening moves up; without any, the yeast stays at 0
+function ingOut(k){const x=ingAt(k);if(!x)return;kept.delete(k);
+ if(k.startsWith('m:')){if(mixOf(S).length>1){const m=mixOf(S).map(y=>({...y})),gone=m.find(y=>y.n===x.n),rest=m.filter(y=>y!==gone);rest.reduce((a,y)=>y.p>a.p?y:a).p+=gone.p;S.mix=rest}}
+ else if(k.startsWith('i:'))S.inc=S.inc.filter(y=>y.n!==x.n);else if(x.kind==='liquid'){const l=k==='mw'?S.liqs:S.liqs.filter(y=>y.n!==x.n);S.hyd=trim((k==='mw'?0:waterOf(S))+sumOf(l));S.liqs=l;S.liq=milky(S)}
+ else if(k==='prep')S.pre='none';else if(k==='starter'||k==='yeast'||k==='chem'){S.pre='none';const l=S.leaven2,v=S.lev2;kept.delete('lev2');if(v>0){S.leaven=l;if(K[l].chem)S.chem=v;else S.yeast=v/K[l].f}else{S.leaven='instant';S.yeast=0}S.lev2=0;S.leaven2=other(S.leaven)}
+ else S[k]=0}
+const FIRST={salt:2,oil:3,butter:5,sugar:5,honey:3,loss:3};
+// Puts one in: p, or a usual amount to start from. A second liquid takes its share from the first, so the hydration stays
+function ingIn(kind,n,p){n=plain(String(n).trim().slice(0,40));if(!n)return'';
+ if(kind==='flour'){n=flourName(n);if(!mixOf(S).some(x=>same(x.n,n))){bal=null;setMix(n,p??10)}return'm:'+n}
+ if(kind==='liquid'){n=LIQ.find(x=>same(x,n))||n;const W=waterOf(S),big=S.liqs.reduce((m,x)=>x.p>(m?.p||0)?x:m,null);
+  if(n==='Water'){if(W>=.01)return'mw';const t=p??(big?Math.round(big.p/2):60);S.hyd=trim(sumOf(S.liqs)+(p!=null||!big?t:0));if(p==null&&big)S.liqs=S.liqs.map(x=>x===big?{...x,p:trim(x.p-t)}:x);S.liq=milky(S);return'mw'}
+  if(S.liqs.some(x=>same(x.n,n)))return'q:'+n;const from=W>=.01?W:big?.p||0,t=p??(from?Math.round(from/2):60);if(p!=null||!from)S.hyd=trim(S.hyd+t);else if(W<.01)S.liqs=S.liqs.map(x=>x===big?{...x,p:trim(x.p-t)}:x);S.liqs=[...S.liqs,{n,p:t}];S.liq=milky(S);return'q:'+n}
+ if(kind==='lev'){const id=n==='Poolish'?'poolish':n==='Biga'?'biga':LEAVENS.find(x=>same(x[1],n))?.[0];if(!id)return'';if(!K[id]&&id!=='starter'){S.pre=id;if(!S.yeast)S.yeast=.3;return'prep'}
+  const c=K[id]?.chem,main=S.leaven==='starter'||(chem(S)?S.chem:S.yeast)>0;
+  // The starter comes first, then yeast, then baking powder and soda: the first one decides how the dough rises
+  if(main){const now=S.leaven,v=now==='starter'?0:chem(S)?S.chem:S.yeast*yf(),up=id==='starter'||!c&&chem(S);if(!up){S.leaven2=id;S.lev2=c?1:.2*K[id].f;return'lev2'}S.leaven2=now;S.lev2=Math.min(10,trim(v))}
+  S.leaven=id;if(id==='starter')S.pre='none';else if(c)S.chem=c;else S.yeast=.3;return id==='starter'?'starter':c?'chem':'yeast'}
+ if(kind==='extra'){if(n==='Container weight'){kept.add('bowl');return'bowl'}S.loss=FIRST.loss;return'loss'}
+ const e=n===SALT?['salt']:E.find(x=>x[1]===n);if(e){S[e[0]]=Math.min(R[e[0]][1],p??FIRST[e[0]]);return e[0]}
+ if(!S.inc.some(x=>same(x.n,n)))S.inc=tidy([...S.inc,{n,p:p??impOf(n)?.[1]??10}],INC,true);return'i:'+(S.inc.find(x=>same(x.n,n))?.n||n)}
+// One for another, with the same share. From one yeast to another the strength stays, and each dough improver has its own amount
+function ingSwap(k,n){const x=ingAt(k),kind=x.kind;if(kind==='flour'){const m=mixOf(S);n=flourName(plain(n));if(!m.some(y=>same(y.n,n))){bal=null;S.mix=m.map(y=>y.n===x.n?{...y,n}:y)}return'm:'+n}
+ if(kind==='lev'){const id=LEAVENS.find(y=>same(y[1],n))?.[0]||n.toLowerCase();if(k==='prep')S.pre=id;else if(k==='lev2'){const a=K[S.leaven2],b=K[id];if(!a.chem&&!b.chem)S.lev2=Math.min(R.lev2[1],+(S.lev2/a.f*b.f).toFixed(3));S.leaven2=id}else{S.leaven=id;if(chem(S))S.chem=chem(S);else if(id!=='starter'&&!S.yeast)S.yeast=.3;if(!S.lev2)S.leaven2=other(id);return id==='starter'?'starter':chem(S)?'chem':'yeast'}return k}
+ const p=kind==='imp'?undefined:x.p;ingOut(k);return ingIn(kind,n,p)}
+// What else could go in, or stand in for the row k
+function ingMore(kind,k){const have=ings().map(x=>x.n),free=n=>!have.some(h=>same(h,n));
+ if(kind==='flour')return[...KNOWN,...KNOWN.includes(S.plain)?[]:[S.plain]].filter(free);if(kind==='liquid')return LIQ.filter(n=>free(n)&&!(n==='Water'&&have.includes('Water or milk'))).sort(byName);
+ if(kind==='lev'){const sour=S.leaven==='starter',names=LEAVENS.map(x=>x[1]).filter(n=>free(n)&&!(n==='Sourdough starter'&&sour));if(k==='prep')return S.pre==='poolish'?['Biga']:['Poolish'];if(k==='lev2')return names.filter(n=>n!=='Sourdough starter');if(k)return names;
+  const two=have.length&&ings().filter(x=>x.kind==='lev'&&!['shyd','prep'].includes(x.k)).length>1,pre=!sour&&!chem(S)&&S.pre==='none'?['Poolish','Biga']:[];
+  return[...two?[]:names.filter(n=>S.pre==='none'||n!=='Sourdough starter'),...pre].sort(byName)}
+ if(kind==='imp')return IMP.map(x=>x[0]).filter(free).sort(byName);if(kind==='extra')return k?[]:['Container weight',...L.map(x=>x[1])].filter(free);if(kind==='salt')return!k&&free(SALT)?[SALT]:[];if(kind==='rich')return[...E.map(x=>x[1]).concat(EGGS).filter(free).sort(byName)];return INC.filter(n=>!EGGS.includes(n)&&free(n)).sort(byName)}
+
+/* Drawing the rows, in the look picked in the settings. detailed: with the names of the categories; compact: the slider fills the row */
+const LOOKS={detailed:'With the names of the categories',default:'One plain list',compact:'The slider fills the row'};let look='';
+function setLook(v){look=v in LOOKS?v:'default';document.documentElement.dataset.look=look;$('looks').value=look;$('lookis').textContent=LOOKS[look];$('ed').innerHTML=''}
+setLook(store.get('dough-look'));$('looks').addEventListener('change',e=>{e.stopPropagation();setLook(e.target.value);store.set('dough-look',look);render()});
+const CHEV='<svg class="ch" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.500l3 3 3-3"/></svg>',PLUSI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
+const nameHtml=x=>`<div class="nmw">${x.fixed?'<span class="nm"><span class="t"></span></span>':`<button class="nm" data-nm="${esc(x.k)}" aria-haspopup="dialog"><span class="t"></span>${CHEV}</button>`}${x.k==='starter'?'<span class="un" role="group" aria-label="Starter unit"><button data-u="%" aria-label="Starter in percent">%</button><button data-u="g" aria-label="Starter in grams">g</button></span>':''}<button class="rm" data-drop="${esc(x.k)}">Remove</button><small></small></div>`;
+const valHtml=x=>`<span class="pv"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-p="${esc(x.k)}"><span class="soft"></span></span><input type="range" data-p="${esc(x.k)}">`;
+const rowHtml=x=>nameHtml(x.it)+valHtml(x.it);
+function rowFill(e,x){const it=x.it;if(e._k!==it.k){if(e._k)e.innerHTML=rowHtml(x);e._k=it.k}const n=e.querySelector('input[inputmode]'),r=e.querySelector('input[type=range]'),lab=(a,t)=>{if(a._l!==t){a._l=t;a.setAttribute('aria-label',t)}};
+ for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed]])e.classList.toggle(c,!!on);r.min=it.lo;r.max=it.hi;r.step=it.st;r.value=it.p;if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
+ const m=e.querySelector('small'),t=it.k==='starter'&&S.sunit==='g'?+(x.of).toFixed(1)+(look==='compact'?'\u00a0%':'% of flour'):it.note||'';if(m.textContent!==t)m.textContent=t}
+// With the names of the categories, salt goes without one, and several liquids show the hydration they add up to
+function edDraw(r){const a=ings(),of=r.st/r.fl*100,out=[];let was='';for(const it of a){const first=was&&was!==it.kind;if(look==='detailed'&&was!==it.kind&&it.kind!=='salt')out.push({k:'h:'+it.kind,c:'gh',n:KINDS[rankOf(it.kind)][1],v:it.kind==='liquid'&&S.liqs.length&&a.filter(x=>x.kind==='liquid').length>1?`Hydration ${+S.hyd.toFixed(1)} %`:''});
+  out.push({k:'e:'+it.k,c:'it',n:it.n,it,of,first});was=it.kind}flow($('ed'),[...out,{k:'e+',c:'add',n:'Add ingredient'}])}
+
+/* The sheet. For something new it lists the kinds, and each one unfolds to a list; for a row it lists what could stand in its place */
+let ingK=null;const rowOf=k=>document.querySelector(`#v-recipe input[data-p="${CSS.escape(k)}"]`)?.closest('li');
+const doughNow=()=>Object.fromEntries([...SAVE,'bowl'].map(k=>[k,S[k]])),whoNow=()=>dough.orig||guest||free;
+function ingOpen(k){document.activeElement?.blur?.();const x=k&&ingAt(k);if(k&&!x)return;ingK=k||null;$('ingt').textContent=x?x.n:'Add ingredient';$('ingrm').hidden=!x||x.kind==='flour'&&mixOf(S).length<2;$('ingq').value='';ingFind();$('ing').showModal();$('ing').scrollTop=0}
+function ingFind(){const t=$('ingq').value.trim(),q=fold(t),x=ingK&&ingAt(ingK),kinds=x?[x.kind]:KINDS.map(x=>x[0]),name=k=>KINDS[rankOf(k)][1];
+ const hit=n=>[n,word(n),...(ALSO[n]||'').split(', ').filter(Boolean)].some(t=>fold(t).split(/[\s-]+/).some(w=>w.startsWith(q))||fold(t).includes(q)&&q.length>2),op=(kind,n,more='')=>`<button class="op" data-ing="${kind}" data-n="${esc(n)}"><span>${esc(n)}</span>${more}</button>`;
+ // Flours are sorted by type, everything else by name
+ const list=kind=>{const l=ingMore(kind,ingK);if(kind!=='flour')return l.map(n=>op(kind,n)).join('');return[...FLOURS,['Your own',l.filter(n=>!KNOWN.includes(n))]].map(([g,a])=>[g,a.filter(n=>l.includes(n))]).filter(([,a])=>a.length).map(([g,a])=>`<h3>${g}</h3>`+a.map(n=>op(kind,n)).join('')).join('')};
+ let h='';if(q){const l=kinds.flatMap(k=>ingMore(k,ingK).filter(hit).map(n=>[k,n])),exact=l.some(([,n])=>[n,word(n)].some(t=>fold(t)===q)),own=[['flour','as a flour'],['liquid','as a liquid'],['inc','as an ingredient']].filter(([k])=>kinds.includes(k)||k==='inc'&&kinds.includes('rich'));
+  h=l.map(([k,n])=>op(k,n,kinds.length>1&&k!=='salt'?`<i>${name(k)}</i>`:'')).join('');
+  // Anything else can be typed: with several kinds open, the person says what it is
+  if(own.length&&!exact&&(!l.length||t.length>2))h+=`<p class="soft">${l.length?'Or add it under this name':'Not in the list. Add it under this name'}</p>`+own.map(([k,w])=>`<button class="op" data-ing="${k}" data-n="${esc(t)}"><span data-own>${esc(t)}</span>${own.length>1?`<i>${w}</i>`:''}</button>`).join('')}
+ else if(x)h=(ingMore(kinds[0],ingK).length?'<p class="soft">Swap for</p>':'')+list(kinds[0]);
+ else h=kinds.map(k=>!ingMore(k).length?'':k==='salt'?`<button class="op cat" data-ing="salt" data-n="${SALT}"><span>${SALT}</span></button>`:`<details name="ingc"><summary>${name(k)}</summary><div>${list(k)}</div></details>`).join('');
+ $('ingq').parentElement.hidden=kinds.every(k=>['lev','salt','imp','extra'].includes(k));$('ingl').innerHTML=h}
+// A list that unfolds below the edge comes into view, with its heading on top at the latest
+$('ing').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;setTimeout(()=>{if(!d.open)return;const b=$('ing'),q=d.getBoundingClientRect(),v=b.getBoundingClientRect(),over=Math.min(q.bottom-v.bottom+12,q.top-v.top-8);if(over>0)b.scrollBy({top:over,behavior:calm.matches?'auto':'smooth'})},calm.matches?0:380)},true);
+function ingDone(kind,n){const k=ingK;$('ing').close();const at=k?ingSwap(k,n):ingIn(kind,n);if(!at)return;render();const e=rowOf(at);if(!e)return;e.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});if(at==='bowl')e.querySelector('input').focus({preventScroll:true});if(!k&&!calm.matches)e.classList.add('new'),setTimeout(()=>e.classList.remove('new'),1200)}
+function ingDrop(k){const x=ingAt(k);if(!x)return;const was=doughNow(),who=whoNow();$('ing').open&&$('ing').close();document.activeElement?.blur?.();ingOut(k);render();if(x.p)note(`${x.n} removed.`,()=>{if(whoNow()===who){Object.assign(S,was);render()}})}
+$('ingq').addEventListener('input',e=>{e.stopPropagation();ingFind()});$('ingq').addEventListener('change',e=>e.stopPropagation());
+$('ingq').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();const l=$('ingl').querySelectorAll('[data-ing]');if(l.length===1||fold(l[0]?.firstChild.textContent||'')===fold(e.target.value.trim()))l[0].click();else e.target.blur()});
+$('ing').addEventListener('click',e=>{const b=e.target.closest('button');if(b){e.stopPropagation();if(b.dataset.ing)ingDone(b.dataset.ing,b.dataset.n);else if(b.id==='ingrm')ingDrop(ingK);else if(b.id==='ingno')$('ing').close();return}
+ const q=$('ing').getBoundingClientRect();if(e.target===$('ing')&&(e.clientX||e.clientY)&&(e.clientY<q.top||e.clientY>q.bottom||e.clientX<q.left||e.clientX>q.right))$('ing').close()});
+// On a phone the sheet sits on top of the keyboard
+if(window.visualViewport)for(const t of['resize','scroll'])visualViewport.addEventListener(t,()=>{const v=visualViewport;$('ing').style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.offsetTop-v.height))+'px');$('ing').style.setProperty('--vh',Math.round(v.height)+'px')});
+function incl(){const mix=mixOf(S),mine=[...new Set([S.plain,...mix.map(x=>x.n)])].filter(n=>!KNOWN.includes(n)),q=FLOURS.map(([g,l])=>`<optgroup label="${g}">${l.map(n=>`<option value="${n}">${n}</option>`).join('')}</optgroup>`).join('')+(mine.length?`<optgroup label="Your own">${mine.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:'');if(q!==plains){plains=q;$('plain').innerHTML=q}$('plain').value=S.plain}
 // Slim bar for phones: the first amounts, shown while their panel is out of sight
 function barDraw(x){const b=$('barin');x=x.slice(0,4);while(b.children.length>x.length)b.lastChild.remove();while(b.children.length<x.length){const e=document.createElement('span');e.append(document.createElement('i'),document.createElement('b'));e.firstChild.style.fontStyle='normal';b.append(e)}
  x.forEach((v,i)=>{const e=b.children[i];e.firstChild.textContent=v.n;const t=e.lastChild;if(v.s==null)roll(t,v.g);else{rolling.delete(t);t._now=t._to=null;t.textContent=v.s}});say2((S.view==='levain'&&!ahead()?$('ans').textContent+'. ':'')+x.map(v=>v.n+' '+(v.s??wt(v.g))).join(', '))}
@@ -783,10 +888,6 @@ function setMix(n,p){if(bal?.n!==n||bal.out!==S.mix)bal={n,from:mixOf(S).some(x=
  const m=bal.from.map(x=>({...x})),me=m.find(x=>x.n===n),rest=m.filter(x=>x!==me).sort((a,b)=>b.p-a.p);if(!rest.length){render();return}
  {let d=p-me.p;me.p=p;if(d<0)rest[0].p-=d;else for(const x of rest){const t=Math.min(x.p,d);x.p-=t;d-=t}}
  bal.out=S.mix=m;render()}
-function dropMix(n){if(S.mix.length<2)return;const m=S.mix.map(x=>({...x})),gone=m.find(x=>x.n===n),rest=m.filter(x=>x!==gone);rest.reduce((a,x)=>x.p>a.p?x:a).p+=gone.p;S.mix=rest;render()}
-function setInc(n,p){if(!Number.isFinite(p))return;p=Math.min(100,Math.max(0,p));
- if(n.startsWith('mix:')){setMix(n.slice(4),p);return}
- S.inc=tidy(S.inc.some(x=>x.n===n)?S.inc.map(x=>x.n===n?{n,p}:x):[...S.inc,{n,p}]);render()}
 const val=id=>{const k=key(id);return k==='yeast'?+(S[k]*yf()).toFixed(2):k==='lev2'?+S.lev2.toFixed(2):Math.round(S[k]*10)/10};
 // The g sits right behind the number, however long it is
 const grams=()=>{for(const x of document.querySelectorAll('.gr input'))x.parentElement.style.setProperty('--n',x.value.replace('.','').length+(x.value.includes('.')?.45:0))};
@@ -796,27 +897,24 @@ function render(){if(!views().includes(S.view))S.view='recipe';const r=calc(S),w
  // The levain makes what the recipe needs, until someone types their own amount
  if(S.match&&sour)S.use=Math.min(R.use[1],Math.max(R.use[0],Math.ceil(w.st-.05)));$('match').setAttribute('aria-checked',S.match);$('match').firstChild.textContent=free?'Match the dough':'Match the recipe';
  // With a single piece its weight is the total, so only several pieces are spelled out
- const less=w.ex&&S.mode==='pieces'?Math.round(w.total)-Math.round(r.total):0,own=S.loss&&w.ex&&S.mode==='pieces',each=own?S.w:w.each,left=w.total-each*S.n,sub=[S.n>1&&`${S.n} × ${wt(each)}`,S.loss&&`${left<1?wt(left):Math.round(left)+' g'} extra`,w.pf&&`${wt(w.fl)} flour in all`,!own&&less&&`${Math.abs(less)} g ${less<0?'less':'more'} than set`].filter(Boolean).join(', ');
+ const less=w.ex&&S.mode==='pieces'?Math.round(w.total)-Math.round(r.total):0,own=S.loss&&w.ex&&S.mode==='pieces',each=own?S.w:w.each,left=w.total-each*S.n,sub=[`Hydration ${+(w.hyd??S.hyd).toFixed(1)} %`,S.n>1&&`${S.n} × ${wt(each)}`,S.loss&&`${left<1?wt(left):Math.round(left)+' g'} extra`,w.pf&&`${wt(w.fl)} flour in all`,!own&&less&&`${Math.abs(less)} g ${less<0?'less':'more'} than set`].filter(Boolean).join(', ');
  const li=p=>x=>({k:p+(x[3]?.startsWith('m:')?x[3]:x[0]),c:'r',n:x[0],g:x[1],p:x[2]||'',e:r.over?'':x[3]||''});
- preDraw(a,w,li);flow($('out'),[...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(S.bowl?[{k:'o#bowl',c:'tot',n:`With ${wt(S.bowl)} container`,g:w.total+S.bowl}]:[]),...(oops?[{k:'o#oops',c:'warn',n:oops}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
- for(const[k,,lo,hi,st]of[...F,...M,...E,...L,...G,...H]){const m=k==='yeast'?yf():1,x=$('r-'+k);x.min=lo*m;x.max=hi*m;x.step=st;x.value=S[k]*m;if(key(k)==='sg'){x.min=5;x.max=1000;x.step=5;x.value=S.sg}if(act!==k)$(k).value=val(k)}
+ preDraw(a,w,li);{const o=dough.orig||guest||free;if(o!==keptOf){keptOf=o;kept.clear();wide.clear()}}edDraw(r);flow($('out'),[...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(S.bowl?[{k:'o#bowl',c:'tot',n:`With ${wt(S.bowl)} container`,g:w.total+S.bowl}]:[]),...(oops?[{k:'o#oops',c:'warn',n:oops}]:[]),...(r.over?[{k:'o#over',c:'warn',n:'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
+ for(const[k,,lo,hi,st]of[...G,...H]){const x=$('r-'+k);x.min=lo;x.max=hi;x.step=st;x.value=S[k];if(act!==k)$(k).value=val(k)}
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
  grams();
- if(act!=='bowl')$('bowl').value=S.bowl?val('bowl'):'';
- for(const k of['leaven','pre','leaven2','liq','fflour'])$(k).value=S[k];for(const o of $('leaven2').options)o.hidden=o.disabled=o.value===S.leaven;
- {const x=$('r-lev2'),c=K[S.leaven2].chem;x.max=c?10:S.leaven2==='fresh'?5:2;x.step=c?.1:.05;x.value=S.lev2}$('sum-add').textContent=S.lev2?`${+S.lev2.toFixed(2)} % ${K[S.leaven2].name.toLowerCase()}`:'';
+
+ $('fflour').value=S.fflour;
  if(S.view==='recipe')barDraw([{n:'Flour',g:w.mf},...b.filter(x=>!x[3]?.startsWith('m:')).map(x=>({n:x[0],g:x[1]}))].filter((x,i)=>i||x.g));
- for(const x of['round','round2'])$(x).setAttribute('aria-checked',S.round);incl(act);$('sum-enr').textContent=[S.liq==='milk'&&'Milk',pct(r.enr/r.fl)].filter(Boolean).join(' + ');$('sum-inc').textContent=pct(r.inc/r.fl);$('sum-more').textContent=[S.loss&&pct(S.loss/100),S.bowl&&wt(S.bowl)].filter(Boolean).join(' + ');steps(act);baking(act);aboutDraw(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+ for(const x of['round','round2'])$(x).setAttribute('aria-checked',S.round);incl();steps(act);baking(act);aboutDraw(act);feedDraw(r,act);lineDraw();for(const v of OK.view)$('v-'+v).hidden=S.view!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
  const X=A();if($('name').value!==word(S[X.nk])&&(act!=='name'||$('name').value!==S[X.nk]))$('name').value=word(S[X.nk]);$('name').placeholder='New dough';
  // The free calculator has no name, schedule or baking steps, and nothing to finish
  {const V=views(),v=$('topbar').firstElementChild;v.style.setProperty('--c',V.length);$('pill').style.setProperty('--i',V.indexOf(S.view));for(const b of v.querySelectorAll('[data-v]'))b.hidden=!V.includes(b.dataset.v);$('topbar').hidden=V.length<2;
   v.querySelector('[data-v=levain]').textContent=$('pill').querySelectorAll('i')[1].textContent=ahead()||'Levain';
   v.querySelector('[data-v=recipe]').textContent=$('pill').querySelectorAll('i')[2].textContent=free?'Dough':'Recipe';[...$('pill').querySelectorAll('i')].forEach((x,i)=>x.hidden=!V.includes(OK.view[i]));$('name').hidden=$('icon').hidden=!!free;put2($('icon'),drawIcon(iconOf(S)));$('freet').classList.toggle('sr',!free);$('freet').textContent=free?'Baker’s percentages':S.name.trim()||'Untitled'}
  if(S.view==='levain'&&!ahead())jarDraw();document.querySelectorAll('input[type=range]').forEach(e=>{e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min))});barShow();
- $('box-starter').querySelector('span.soft').textContent=S.sunit;$('spct').textContent=sour&&S.sunit==='g'?+(r.st/r.fl*100).toFixed(1)+'% of flour':'';
  document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.sunit));
- const hide={chem:!chem(S),yeast:sour||!!chem(S),starter:!sour,shyd:!sour,prep:sour||!!chem(S)||S.pre==='none'};$('box-chem').querySelector('label').textContent=K[S.leaven]?.name||'';for(const k in hide)$('box-'+k).hidden=hide[k];
- $('prebox').hidden=sour||!!chem(S);$('wbox').hidden=S.mode!=='pieces';$('fbox').hidden=S.mode==='pieces';
+ $('wbox').hidden=S.mode!=='pieces';$('fbox').hidden=S.mode==='pieces';
  $('by-pieces').setAttribute('aria-pressed',S.mode==='pieces');$('by-flour').setAttribute('aria-pressed',S.mode==='flour');
  const ch=dirty(X),mine=!!X.cur;$('save').hidden=!ch&&!saved;$('undo').hidden=!ch;if(ch&&saved)unsave();$('fresh').hidden=!free||JSON.stringify(pack(X,S))===JSON.stringify(anew())&&!done.size;$('act').hidden=$('save').hidden&&$('undo').hidden&&$('fresh').hidden;
  $('shared').hidden=!guest;if(guest)$('from').textContent=guest.label;$('take').hidden=!free;$('recend').hidden=!mine;
@@ -882,12 +980,13 @@ $('howedit').onclick=()=>{howOpen=!howOpen;if(howOpen){if(!howOf(S))S.how=ownHow
 /* Tapping a weight in the recipe edits it. All the other weights stay as they are, and the percentages, the dough size
    and the piece weight follow. A poolish or biga keeps its own flour to water ratio. */
 let oops='',oopsT;
-function amend(k,g){const w=shown(),ex=w.ex,sour=S.leaven==='starter',W=S.shyd/100,K1=S.pre==='poolish'?1:.5,a={mf:w.mf,mw:w.mw,pf:w.pf,pw:w.pw,y:w.y,st:w.st,salt:w.salt};
+function amend(k,g){const w=shown(),ex=w.ex,sour=S.leaven==='starter',W=S.shyd/100,K1=S.pre==='poolish'?1:.5,lq=liquids(w),a={mf:w.mf,mw:w.mw,pf:w.pf,pw:w.pw,y:w.y,st:w.st,salt:w.salt};
  for(const[e]of EX(S))a[e]=S[e]?ex?ex[e]:w.fl*S[e]/100:0;const inc=S.inc.map(x=>({n:x.n,g:x.p?ex?ex['i:'+x.n]:w.fl*x.p/100:0}));
- const mx=flours(w);if(k.startsWith('m:')){for(const x of mx)if('m:'+x.n===k)x.g=g;a.mf=mx.reduce((t,x)=>t+x.g,0)}
+ const mx=flours(w);if(k.startsWith('m:')){for(const x of mx)if('m:'+x.n===k)x.g=g;a.mf=mx.reduce((t,x)=>t+x.g,0)}else if(k==='mw'||k.startsWith('q:')){for(const x of lq)if(x.k===k)x.g=g;a.mw=sumOf(lq.map(x=>({p:x.g})))}
  else if(k==='my')a.y=w.py+g;else if(k==='pf'||k==='pw'){a.pf=k==='pf'?g:g/K1;a.pw=a.pf*K1}else if(k.startsWith('i:')){for(const x of inc)if('i:'+x.n===k)x.g=g}else a[k]=g;
  if(k==='st'){a.pf=g/(1+W);a.pw=g-a.pf}
  const T=a.mf+a.pf,p=x=>x/T*100,total=T+a.mw+a.pw+a.salt+(sour?0:a.y)+EX(S).reduce((t,[e])=>t+a[e],0)+inc.reduce((t,x)=>t+x.g,0),o={round:false,hyd:p(a.mw+a.pw),salt:p(a.salt),inc:inc.map(x=>({n:x.n,p:p(x.g)}))};if(a.mf>0&&S.mix.length)o.mix=S.mix.map(x=>({n:x.n,p:(mx.find(y=>y.n===x.n)?.g||0)/a.mf*100}));
+ {const wg=lq.find(x=>x.k==='mw')?.g||0,rest=a.mw-wg;o.liqs=S.liqs.map(x=>{const g=lq.find(y=>y.k==='q:'+x.n)?.g||0;return{n:x.n,p:wg>0||!rest?p(g):g/rest*o.hyd}})}
  for(const[e]of EX(S))o[e]=p(a[e]);if(S.mode==='flour')o.fe=T/S.n/more(S);else o.w=total/S.n/more(S);
  if(sour){if(S.sunit==='g')o.sg=a.st;else o.starter=p(a.st)}else if(chem(S))o.chem=p(a.y);else{o.yeast=p(a.y)/yf();if(S.pre!=='none')o.prep=p(a.pf)}
  // Nothing is changed quietly: a weight that leads outside the limits is turned down with the reason
@@ -928,7 +1027,6 @@ function reverse(v){const X=EX(v),g=x=>x>0?x:0,F=v.flour.reduce((t,x)=>t+g(x),0)
  return{o,rows,total,T,F,n,bad:g(v.water)?bad:'Now add the water.'}}
 // From A to Z, in the language of the app
 const LEAVENS=[['starter','Sourdough starter'],['instant','Instant yeast'],['active','Active dry yeast'],['fresh','Fresh yeast'],['powder','Baking powder'],['soda','Baking soda']].sort((a,b)=>word(a[1]).localeCompare(word(b[1])));
-for(const k of['leaven','leaven2'])$(k).append(...LEAVENS.map(x=>$(k).querySelector(`[value=${x[0]}]`)).filter(Boolean));
 function revBuild(){const v=rev,ch=K[v.leaven]?.chem,num=(k,l,x,u='g',ph='0')=>`<div class="rv"><label for="rv-${k}">${l}</label><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rv-${k}" data-rv="${k}" value="${x??''}" placeholder="${ph}"><span class="soft">${u}</span></div>`,opt=(a,s)=>a.map(([k,t])=>`<option value="${k}"${k===s?' selected':''}>${t}</option>`).join('');
  $('revin').innerHTML=v.flour.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="done" id="rv-fn.${i}" data-rv="fn.${i}" list="rvfl" aria-label="Name of flour ${i+1}" placeholder="${i?'Which flour':esc(S.plain)}" maxlength="40" autocomplete="off" value="${esc(v.fn[i]||'')}"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rv-flour.${i}" data-rv="flour.${i}" aria-label="Amount of flour ${i+1}" value="${x??''}" placeholder="0"><span class="soft">g</span></div>`).join('')+num('water',ch?'Water or milk':'Water',v.water)
  +`<div class="rv"><select data-rv="leaven" aria-label="Leavening">${opt(LEAVENS,v.leaven)}</select><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rv-lv" data-rv="lv" aria-label="Amount of leavening" value="${v.lv??''}" placeholder="0"><span class="soft">g</span></div>`
@@ -937,7 +1035,7 @@ function revBuild(){const v=rev,ch=K[v.leaven]?.chem,num=(k,l,x,u='g',ph='0')=>`
  +(v.leaven!=='starter'&&!ch?`<div class="rv wide"><label for="rv-pre">Preferment</label><select id="rv-pre" data-rv="pre">${opt([['none','None'],['poolish','Poolish'],['biga','Biga']],v.pre)}</select></div>`+(v.pre!=='none'?num('pf','Flour in it',v.pf)+'<p class="soft">Count its flour, water and yeast in the amounts above too.</p>':''):'')
  +(v.rich?E.map(([k,l])=>num(k,l,v[k])).join(''):'')
  +v.inc.map((x,i)=>`<div class="rv"><input type="text" enterkeyhint="done" id="rv-in.${i}" data-rv="in.${i}" list="rvinc" aria-label="Name of inclusion ${i+1}" placeholder="Inclusion" maxlength="40" autocomplete="off" value="${esc(x.n)}"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="rv-ig.${i}" data-rv="ig.${i}" aria-label="Amount of inclusion ${i+1}" value="${x.g??''}" placeholder="0"><span class="soft">g</span></div>`).join('')
- +`<datalist id="rvfl">${KNOWN.map(x=>`<option value="${word(x)}">`).join('')}</datalist><datalist id="rvinc">${INC.map(x=>`<option value="${word(x)}">`).join('')}</datalist><button class="rvadd" data-more="flour">Flour</button>${v.more?'':'<button class="rvadd" data-more="lev">Leavening</button>'}${v.rich?'':'<button class="rvadd" data-more="rich">Oil, butter, sugar</button>'}<button class="rvadd" data-more="inc">Inclusion</button>`
+ +`<datalist id="rvfl">${KNOWN.map(x=>`<option value="${word(x)}">`).join('')}</datalist><datalist id="rvinc">${[...INC,...IMP.map(x=>x[0])].map(x=>`<option value="${word(x)}">`).join('')}</datalist><button class="rvadd" data-more="flour">Flour</button>${v.more?'':'<button class="rvadd" data-more="lev">Leavening</button>'}${v.rich?'':'<button class="rvadd" data-more="rich">Oil, butter, sugar</button>'}<button class="rvadd" data-more="inc">Inclusion</button>`
  +num('n','Pieces',v.n,'','1')+`<div class="rv wide"><label for="rv-name">Name</label><input type="text" enterkeyhint="done" id="rv-name" data-rv="name" placeholder="New dough" maxlength="50" autocomplete="off" value="${esc(v.name)}"></div>`;revDraw()}
 function revDraw(){try{sessionStorage.setItem('dough-rev',JSON.stringify(rev))}catch{}const q=reverse(rev);$('revyes').disabled=!q||!!q.bad;$('revres').innerHTML=q?q.rows.map(([a,b])=>`<div><span>${esc(a)}</span><b>${b}</b></div>`).join('')+`<p>${q.n>1?`${q.n} × ${wt(q.total/q.n)}, `:''}${wt(q.total)} of dough${q.T>q.F?`, ${wt(q.T)} flour with the starter's`:''}</p>${q.bad?`<p><strong>${esc(q.bad)}</strong></p>`:''}`:''}
 async function revAdd(){const q=reverse(rev);if(!q||q.bad)return;const v=pack(dough,clean({...base,...q.o}));$('rev').close();const id=await create(v,`Added ${v.name}. Now you can adjust it.`);if(!id)return;rev=blank();try{sessionStorage.removeItem('dough-rev')}catch{}S.round=false;go('rec',{id},'stay')}
@@ -950,17 +1048,15 @@ async function revAdd(){const q=reverse(rev);if(!q||q.bad)return;const v=pack(do
   const q=R.getBoundingClientRect();if(e.target===R&&(e.clientX||e.clientY)&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))R.close()})}
 function set(k,v){if(!Number.isFinite(v))return;if(k==='n')v=Math.round(v);S[k]=Math.min(R[k][1],Math.max(R[k][0],v));render()}
 const num=(k,v)=>k==='yeast'?v/yf():v;
-document.addEventListener('input',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.inc;if(q){if(x!==''&&+x>=0&&+x<=100)setInc(q,+x);return}
- const w=e.target.dataset;if(id==='bowl'&&x==='')return set('bowl',0);if(id==='start'){setStart(x);return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:plain(x)});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
+document.addEventListener('input',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.p;if(q&&e.target.dataset.p.length>1&&e.target.closest('#v-recipe')){const y=ingAt(q);if(y&&x!==''&&x!=='0.'&&(e.target.type==='range'||+x>=(y.min??y.lo)&&+x<=y.max))ingSet(q,+x);return}
+ const w=e.target.dataset;if(id==='start'){setStart(x);return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:plain(x)});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
  if(w.bn)return setBake(+w.bn,{n:plain(x)});if(w.b==='s')return setBake(+w.i,{s:e.target.checked});if(w.b){const[lo,hi]=w.b==='c'?[30,550]:[0,600];if(x!==''&&+x>=lo&&+x<=hi)setBake(+w.i,{[w.b]:Math.round(+x)});return}if(id.startsWith('r-'))set(key(id.slice(2)),num(id.slice(2),+x));
  else if(id==='name'){S[A().nk]=x===word(A().orig?.name??'')?A().orig.name:x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v>=R[k][0]&&v<=R[k][1]){if(id==='use')S.match=false;set(k,v)}}});
-document.addEventListener('change',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.inc;if(q){if(x!=='')setInc(q,+x);return}
+document.addEventListener('change',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.p;if(q&&e.target.closest('#v-recipe')){if((x!==''&&x!=='0.'||q==='bowl')&&e.target.type!=='range'){ingSet(q,+x);const y=ingAt(q);if(y&&(y.p||!y.ask))e.target.value=ingNum(y)}return}
  
  if(id==='start'){setStart(x);return}if(id==='day'){const u=U(),d=new Date(midnight());d.setDate(d.getDate()+ +x);const y=S.start||nowT();u.dx=midnight(d.getTime());setStart(y,true);return}if(id==='nightA'||id==='nightB'){if(/^\d\d:\d\d/.test(x)){nightly[id==='nightA'?0:1]=x.slice(0,5);store.set('dough-night',nightly)}return}if(id==='awayA'||id==='awayB'){if(/^\d\d:\d\d/.test(x)){away[id==='awayA'?'a':'b']=x.slice(0,5);store.set('dough-away',away)}return}if(e.target.dataset.sr){setStep(+e.target.dataset.sr,{r:x});return}
- if(['leaven','pre','liq','fflour'].includes(id)){S[id]=x;if(id==='leaven'){if(chem(S))S.chem=chem(S);if(S.leaven2===x)S.lev2=0;if(!S.lev2)S.leaven2=other(x)}render()}
- // From one yeast to another the strength stays, as it does for the main leavening
- if(id==='leaven2'){const a=K[S.leaven2],b=K[x];if(!a.chem&&!b.chem)S.lev2=Math.min(R.lev2[1],+(S.lev2/a.f*b.f).toFixed(3));S.leaven2=x;render()}
+ if(id==='fflour'){S[id]=x;render()}
  else if(R[id]&&x!==''){const k=key(id),v=num(id,+x);if(v<R[k][0]||v>R[k][1])set(k,v);$(id).value=val(id)}});
 /* Number fields are text fields with the number keyboard, because Android shows the Done key only on those. So the app
    itself keeps out everything that is not a number, and takes a comma as the decimal point */
@@ -971,14 +1067,9 @@ addEventListener('input',e=>{const x=e.target;if(x.inputMode!=='decimal')return;
  if((COMMA?v.replace('.',','):v)!==raw){const p=tidy(raw.slice(0,x.selectionStart)).length;x.value=v;x.setSelectionRange(p,p)}},true);
 addEventListener('keydown',e=>{const x=e.target,d=e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0;if(!d||x.inputMode!=='decimal')return;e.preventDefault();
  x.value=+Math.max(0,+(x.value||x._was?.[0]||0)+d).toFixed(2);x.dispatchEvent(new Event('input',{bubbles:true}))});
-document.addEventListener('focusout',e=>{if(R[e.target.id]||e.target.dataset.inc||e.target.dataset.b||e.target.dataset.sx)setTimeout(render)});
+document.addEventListener('focusout',e=>{if(R[e.target.id]||e.target.dataset.p&&e.target.closest('#v-recipe')||e.target.dataset.b||e.target.dataset.sx)setTimeout(render)});
 // Only the untouched calculator and new recipe follow the new default
 $('plain').addEventListener('change',e=>{const old=S.plain,just=m=>!m?.length||m.length===1&&m[0].n===old;S.plain=e.target.value;for(const k in frees)if(just(frees[k].v?.mix))frees[k].v.mix=[{n:S.plain,p:100}];if(free&&just(S.mix))S.mix=[{n:S.plain,p:100}];render();lists()});
-$('mixpick').addEventListener('change',e=>{const n=e.target.value;e.target.value='';if(n==='+')askFlour();else if(n){$('mixadd').hidden=true;setInc('mix:'+n,10)}});
-$('mix').addEventListener('change',e=>{const from=e.target.dataset.fl,to=e.target.value;if(from==null)return;if(to==='+'){e.target.value=from;askFlour(from)}else{$('mixadd').hidden=true;swapFlour(from,to)}});
-$('mixadd').addEventListener('submit',e=>{e.preventDefault();const n=flourName($('mixname').value),from=typed?.from;$('mixadd').hidden=true;$('mixname').blur();if(!n)return;if(from)swapFlour(from,n);else if(!mixOf(S).some(x=>same(x.n,n)))setInc('mix:'+n,10)});
-$('incadd').addEventListener('submit',e=>{e.preventDefault();const n=plain($('incname').value.trim());if(!n)return;if(![...INC,...S.inc.map(x=>x.n)].some(x=>same(x,n)))setInc(n,10);$('incname').value='';
- const el=[...document.querySelectorAll('#inc input[inputmode=decimal]')].find(x=>same(x.dataset.inc,n));el?.focus();if(el)mark(el)});
 /* Typing in a field: tapping it marks the old value, so typing replaces it. On touchscreens marked text would bring up
    the phone's Cut and Copy bar, so there the old value turns pale and gives way instead; a second tap brings it back
    for editing, and leaving the field without typing keeps it. Enter, a tap anywhere else
@@ -990,7 +1081,7 @@ $('incadd').addEventListener('submit',e=>{e.preventDefault();const n=plain($('in
  document.addEventListener('click',e=>{const x=e.target;if(x===fresh)mark(x);else unmark(x);fresh=null;
   // A label only names its field; just the value itself opens it
   const l=x.closest?.('label');if(l?.control&&l.control!==x&&l.control.type!=='checkbox')e.preventDefault()});
- document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a.tagName==='TEXTAREA'||a!==typing()||/^(inc|mix)name$/.test(a.id)&&a.value.trim())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
+ document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a.tagName==='TEXTAREA'||a!==typing())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
  let px=0,py=0;document.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
  document.addEventListener('pointerup',e=>{const a=typing();if(a&&e.target!==a&&!e.target.closest?.('input,select')&&Math.hypot(e.clientX-px,e.clientY-py)<10)a.blur()});
  // Going back on a phone hides the keyboard but keeps the field open: when the visible page grows again, leave it
@@ -1001,19 +1092,24 @@ function bump(d){if(d.f){const f=S.feed+ +d.f,w=S.fwater+ +d.f;if(f>=.5&&f<=50&&
 // A new view starts at its top. Where the title was already scrolled away it stays away, so nothing jumps
 const viewTop=()=>Math.min(scrollY,$('page').offsetTop-$('topbar').offsetHeight);
 const goView=v=>{const y=viewTop();S.view=v;render();scrollTo(0,y);lastY=y};
-// On touchscreens a slider moves only after its circle was held for 0.1 s, so scrolling cannot change it
+/* On touchscreens a slider follows the finger as soon as its circle is pushed sideways. A press alone changes nothing, and a
+   finger that moves up or down scrolls the page, so there is no need to hold it first */
 let held=null;const coarse=matchMedia('(pointer:coarse)');
 // The slider under a touch: anywhere along its track, with onKnob telling whether the circle itself was hit
-function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[type=range]');if(!x||el.closest('button,input,select'))return null;const q=x.getBoundingClientRect();if(cy<q.top-8||cy>q.bottom+8)return null;
- const k=q.left+11+(x.value-x.min)/(x.max-x.min)*(q.width-22);return{x,q,k,onKnob:Math.abs(cx-k)<=28}}
-{let h=null,tipEl=null;const drop=()=>{if(!h)return;clearTimeout(h.t);h.x.classList.remove('arm','hot');h=held=null};
- const hint=h=>{tipEl?.remove();const e=tipEl=document.createElement('span');e.className='tip2';e.textContent='Hold, then slide';e.style.left=Math.min(innerWidth-75,Math.max(75,h.k))+'px';e.style.top=h.q.top-8+'px';document.body.append(e);setTimeout(()=>e.remove(),1400)};
+function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[type=range]');if(!x||!x.offsetParent)return null;const q=x.getBoundingClientRect();if(cy<q.top-8||cy>q.bottom+8)return null;
+ const k=q.left+11+(x.value-x.min)/(x.max-x.min)*(q.width-22),onKnob=Math.abs(cx-k)<=28;
+ // Where the slider fills the row, the name and the number lie on top of it: near the handle they still belong to it
+ if(el.closest('button,input,select')&&!(look==='compact'&&onKnob&&el!==document.activeElement))return null;return{x,q,k,onKnob}}
+{let h=null,mute=0;const drop=()=>{if(!h)return;h.x.classList.remove('arm','hot');if(held)mute=Date.now();h=held=null};
+ const grab=x=>{held=h;h.sx=x;h.v=+h.x.value;h.x.classList.replace('arm','hot');document.activeElement?.blur()};
  addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(e.target,t.clientX,t.clientY);if(!a?.onKnob)return;
-  h={...a,sx:t.clientX,sy:t.clientY};h.x.classList.add('arm');h.t=setTimeout(()=>{held=h;h.v=+h.x.value;h.x.classList.replace('arm','hot');document.activeElement?.blur();navigator.vibrate?.(12)},100)},{passive:true});
+  h={...a,sx:t.clientX,sy:t.clientY};h.x.classList.add('arm')},{passive:true});
  addEventListener('touchmove',e=>{if(!h)return;const t=e.touches[0],dx=t.clientX-h.sx,dy=t.clientY-h.sy;
-  if(!held){if(e.touches.length>1||Math.hypot(dx,dy)>9){if(Math.abs(dx)>Math.abs(dy))hint(h);drop()}return}
-  if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,lo+Math.round((h.v+dx/(h.q.width-22)*(hi-lo)-lo)/st)*st));
+  if(!held){const ax=Math.abs(dx),ay=Math.abs(dy);if(e.touches.length>1||ay>8&&ay>=ax){drop();return}if(ax<4||ax<=ay)return;grab(t.clientX)}
+  if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,lo+Math.round((h.v+(t.clientX-h.sx)/(h.q.width-22)*(hi-lo)-lo)/st)*st));
   if(Math.abs(v-x.value)>st/2){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
+ // A drag that began on a name must not open it afterwards
+ addEventListener('click',e=>{if(Date.now()-mute<350&&e.target.closest('.f'))e.preventDefault(),e.stopPropagation()},true);
  for(const t of['touchend','touchcancel'])addEventListener(t,drop);
  document.addEventListener('contextmenu',e=>{if(h)e.preventDefault()})}
 // Swipe left or right anywhere but on a slider. The neighbouring view is copied beside this one, both follow the finger,
@@ -1028,7 +1124,7 @@ function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[typ
   $('pill').style.transition=ms?t:'none';const n=views().length-1;pill(Math.max(-.06,Math.min(n+.06,g.i-dx/W)))};
  const clean=()=>{for(const st of g.side.values())st.remove();page.style.transition=page.style.transform='';$('pill').style.transition='none';const to=g.to;g.off();g=null;if(to)goView(to);pill(views().indexOf(S.view));void $('pill').offsetWidth;$('pill').style.transition='';barShow()};
  const start=e=>{const t=e.touches[0],x=e.target;if(g?.out){clearTimeout(g.out);clean()}else if(g)return;
-  if(e.touches.length>1||!x.closest?.('#p-calc')||x.closest('input[type=range],[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;const sl=sliderAt(x,t.clientX,t.clientY);if(sl)return;
+  if(e.touches.length>1||!x.closest?.('#p-calc')||x.closest('input[type=range],[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;const sl=sliderAt(x,t.clientX,t.clientY);if(sl&&(look!=='compact'||sl.onKnob))return;
   // Listening on the touched element itself: it keeps getting the moves even if a redraw replaces it
   const off=()=>{x.removeEventListener('touchmove',move);x.removeEventListener('touchend',up);x.removeEventListener('touchcancel',up)};
   g={x:t.clientX,y:t.clientY,on:0,dx:0,i:views().indexOf(S.view),side:new Map(),log:[],off};x.addEventListener('touchmove',move,{passive:true});x.addEventListener('touchend',up);x.addEventListener('touchcancel',up)};
@@ -1043,17 +1139,18 @@ function sliderAt(el,cx,cy){const x=el.closest?.('.f')?.querySelector('input[typ
   const go=e.type==='touchend'&&v&&(Math.abs(sp)>.3?Math.sign(sp)===-k:Math.abs(g.dx)>W*.35);if(go)g.to=v;if(calm.matches){g.out=1;clean();return}
   const end=go?-k*W:0,left=Math.abs(end-g.dx),ms=Math.round(Math.min(340,Math.max(160,left/Math.max(.9,Math.abs(sp))*1.3)));place(end,ms);g.out=setTimeout(clean,ms+20)};
  addEventListener('touchstart',start,{passive:true})}
-// Double click or double tap on a value, its name or its slider: enrichments and inclusions go back to 0,
-// everything else to what the recipe has saved, or to the starting value where recipes save nothing (levain, temperatures)
-const doubled=x=>{if(x.closest?.('button,select,summary'))return null;const f=x.closest?.('.f')?.querySelector('input[type=range]');return f||(x.matches?.('input[inputmode=decimal]')&&R[x.id]?x:null)};
-function initial(k){if(k==='loss'||E.some(e=>e[0]===k))return 0;const o=dough.orig||guest?.from||(free?anew():null);if(!o)return base[k];const r=calc({...S,...o});
+// Double click or double tap on a value or its slider goes back to what the recipe has saved, or to the starting value where recipes save nothing (levain, temperatures)
+const doubled=x=>{if(x.closest?.('button,select'))return null;const f=x.closest?.('.f')?.querySelector('input[type=range]');return f||(x.matches?.('input[inputmode=decimal]')&&(R[x.id]||x.dataset.p)?x:null)};
+function initial(k){if(k==='loss')return 0;const o=dough.orig||guest?.from||(free?anew():null);if(!o)return base[k];const r=calc({...S,...o});
  // Where the recipe is saved the other way (grams or percent, piece weight or flour), the same amount in today's terms
  if(k==='sg'&&o.sunit!=='g')return Math.round(o.leaven==='starter'?r.st:base.sg);if(k==='starter'&&o.sunit==='g'&&o.leaven==='starter')return+(r.st/r.fl*100).toFixed(1);
  if(k==='w'&&o.mode==='flour')return Math.round(r.each);if(k==='fe'&&o.mode!=='flour')return Math.round(r.fl/o.n/more({...S,...o})*10)/10;
  if(k==='chem'&&o.leaven!==S.leaven)return chem(S);return o[k]??base[k]}
-function reset(x,touch){const inc=x.dataset.inc,id=x.type==='range'&&!inc?x.id.slice(2):x.id;const back=inc?.startsWith('mix:')?(dough.orig&&mixOf({...S,...dough.orig}).find(y=>'mix:'+y.n===inc)?.p)??0:0;if(inc)setInc(inc,back);else{if(id==='use')S.match=true;set(key(id),initial(key(id)))}
+// The share a row starts from: what the recipe has saved, or the usual amount for something new
+function ingFirst(k){const x=ingAt(k),o=dough.orig||guest?.from||(free?anew():null);if(['starter','yeast','chem','prep','shyd'].includes(k))return initial(key(k))*(k==='yeast'?yf():1);const y=o&&under(o,()=>ingAt(k));return y?y.p:FIRST[k]??impOf(x.n)?.[1]??(x.kind==='inc'||x.kind==='rich'?10:x.p)}
+function reset(x,touch){const p=x.dataset.p,id=x.type==='range'?x.id.slice(2):x.id;if(p)ingSet(p,ingFirst(p));else{if(id==='use')S.match=true;set(key(id),initial(key(id)))}
  // The field may be open: show the new value there too. A finger leaves it, a mouse can type on
- const a=document.activeElement;if(a?.inputMode==='decimal'&&(inc?a.dataset.inc===inc:a.id===id)){a.value=inc?back:val(id);delete a._was;if(touch)a.blur();else a.select()}}
+ const a=document.activeElement;if(a?.inputMode==='decimal'&&(p?a.dataset.p===p:a.id===id)){a.value=p?ingNum(ingAt(p)):val(id);delete a._was;if(touch)a.blur();else a.select()}}
 let tapAt=0,tapOn=null,twice=null;
 document.addEventListener('pointerdown',e=>{const x=e.target;twice=null;
  // On phones a tapped slider or button does not take the focus, and a focused field would keep showing its old number
@@ -1074,8 +1171,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.peak){if(+d.peak){const h=S.fmode==='all'?S.fh/100:S.fwater/S.feed;S.fmode='time';S.feed=+d.peak;S.fwater=+(d.peak*h).toFixed(2);store.set('dough-feed',lent=+d.peak)}else S.fmode='all';b.blur();goView('levain');return}
  if(b.id==='nightsw'){const u=U();u.off?delete u.off:u.off=1;if(!begun(u))delete u.fix;render();return}
  if(b.id==='unplan'){const u=U(),was=Object.fromEntries(PLAN.map(k=>[k,u[k]])),id=dough.cur;clearAt(u);render();note('Plan cleared.',()=>{for(const k of PLAN)if(k!=='was')was[k]===undefined?delete u[k]:u[k]=was[k];if(dough.cur===id){S.start=u.start??nowT();render()}lists()});return}
- if(d.tick){const k=d.tick;if(done.has(k))done.delete(k);else{done.set(k,b.lastChild._to);doneAt=Date.now()}render();if(done.has(k))ticked(b);if(guest&&done.has(k))keep();else if(done.has(k)&&k[0]!=='f'&&k[0]!=='p')overdue();return}
- if(d.clear){wipe(d.clear);render();return}
+ if(d.tick){const k=d.tick;if(done.has(k))done.delete(k);else{done.set(k,b.closest('li').querySelector('b')._to);doneAt=Date.now()}render();if(done.has(k))ticked(b);if(guest&&done.has(k))keep();else if(done.has(k)&&k[0]!=='f'&&k[0]!=='p')overdue();return}
+ if('nm'in d){const li=b.closest('li');if(li.classList.contains('done'))li.querySelector('[data-tick]').click();else ingOpen(d.nm);return}if('add'in d){ingOpen();return}if(d.drop){ingDrop(d.drop);return}
+  if(d.clear){wipe(d.clear);render();return}
  if(b.id==='round'||b.id==='round2'){S.round=!S.round;render();return}if(b.id==='match'){S.match=!S.match;render();return}
  if(d.go){visit(d.go);return}if('back'in d){leave();return}if(d.base){startFrom(d.base);return}if(d.open){go('rec',{id:d.open});return}if(d.menu){picked=dough.D.find(x=>x.id===d.menu);if(picked){$('menut').textContent=picked.v.name||'Untitled';$('menu').showModal()}return}
  if('do'in d){$('menu').close();if(d.do==='del')askDel(picked);else if(d.do==='copy')listTwin(picked);return}if(b.id==='go'){const t=top();t?go('rec',{id:t.id}):go('new');return}
@@ -1094,7 +1192,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.rm){S[d.k]=S[d.k].filter((_,i)=>i!==+d.rm);render()}
  else if(d.up){const a=[...S[d.k]],i=+d.up;[a[i-1],a[i]]=[a[i],a[i-1]];S[d.k]=a;render()}
  else if(d.f||d.s)bump(d);
- else if(d.x){if(d.x.startsWith('mix:'))dropMix(d.x.slice(4));else{S.inc=S.inc.filter(x=>x.n!==d.x);render()}}
  else if(d.u&&d.u!==S.sunit){const r=calc(S);S.sunit=d.u;if(d.u==='g')set('sg',Math.round(r.st));else set('starter',+(r.st/r.fl*100).toFixed(1))}
  else if(b.id==='revopen'){revBuild();$('rev').showModal();$('rev').scrollTop=0}else if(b.id==='save')save();else if(b.id==='del')askDel(dough.D.find(x=>x.id===dough.cur))
  else if(b.id==='askno')$('ask').close();else if(b.id==='askyes'){$('ask').close();del()}
@@ -1146,7 +1243,7 @@ let uses=store.get('dough-uses')||{},frees=store.get('dough-free')||{},free=null
 const FREE=pack(dough,clean({n:1,w:860,hyd:70,salt:2,leaven:'starter',starter:20,name:'Dough'})),anew=()=>named(FREE);
 const use=id=>uses[id]||={},baking2=u=>!!u?.c&&u.c[0]+u.c[2]>0,views=()=>[...free?[]:['about'],...S.leaven==='starter'||ahead()?['levain']:[],'recipe',...free?[]:['schedule','baking']];
 const midnight=(t=Date.now())=>new Date(t).setHours(0,0,0,0);
-function remember(){const cnt=id=>{const r=[...$(id).querySelectorAll('.rw')];return[r.filter(x=>x.getAttribute('aria-pressed')==='true').length,r.length]};
+function remember(){const cnt=id=>{const r=[...$(id).querySelectorAll('[data-tick]')].filter(x=>!x.closest('.nil'));return[r.filter(x=>x.getAttribute('aria-pressed')==='true').length,r.length]};
  if(free)frees[free]={v:pack(dough,S),done:[...done]};
  else if(dough.cur){const u=use(dough.cur);u.c=[...cnt('out'),...cnt(ahead()?'preout':'feedout')];u.done=[...done];u.view=S.view;if(dirty(dough))u.draft=pack(dough,S);else delete u.draft;if(baking2(u))u.began??=Date.now();else delete u.began;
   const dry=()=>{for(const k of['start','day','auto','lead','fix'])delete u[k]};
@@ -1250,7 +1347,7 @@ const kindOf=v=>/pizza|focaccia|pita|naan|flat|tortilla|wrap|pinsa/i.test(v.name
 // Everything a recipe can be found by, in lower case and without accents: only what is really in it, so nothing at 0 %.
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/[-–]/g,' ');
 const words=v=>{const L=[v.name,...named(v).mix.filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),...EX(v).filter(([k])=>v[k]>0).map(x=>x[1])];return fold([...L.map(inOther),v.note,v.name,v.leaven==='starter'?'sourdough starter sauerteig':K[v.leaven].name,...named(v).mix.filter(x=>x.p>0).map(x=>x.n),...v.inc.filter(x=>x.p>0).map(x=>x.n),
- ...EX(v).filter(([k])=>v[k]>0).map(x=>x[1]),v.leaven!=='starter'&&!K[v.leaven].chem&&v.pre!=='none'?v.pre:'',v.liq==='milk'?'milk':'',{Bread:'bread brot',Flat:'flatbread fladen',Sweet:'sweet süß'}[kindOf(v)],v.leaven==='starter'?'':'hefe',v.liq==='milk'?'milch':''].join(' '))};
+ ...EX(v).filter(([k])=>v[k]>0).map(x=>x[1]),v.leaven!=='starter'&&!K[v.leaven].chem&&v.pre!=='none'?v.pre:'',...(v.liqs||[]).filter(x=>x.p>0).flatMap(x=>[x.n,inOther(x.n)]),{Bread:'bread brot',Flat:'flatbread fladen',Sweet:'sweet süß'}[kindOf(v)],v.leaven==='starter'?'':'hefe',].join(' '))};
 // Another name for the same thing: the words that pick the icons group them, so braid also finds Zopf. Plain bread is too general for that
 const group=t=>{const i=ICONS.find(i=>i.words?.test(t));return i&&i.id!=='loaf'?[i.id,i.like]:[]};
 // Slips of the finger: one letter wrong, missing, doubled or swapped, two in a long word
