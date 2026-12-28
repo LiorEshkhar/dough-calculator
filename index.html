@@ -119,8 +119,9 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 .sw i{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:1.5px solid var(--soft);transition:background-color .25s,border-color .25s}.sw i::after{content:"";position:absolute;left:3.5px;top:3.5px;width:16px;height:16px;border-radius:50%;background:var(--soft);transition:transform .3s var(--ease),background-color .25s}.sw[aria-checked=true] i{background:var(--acc);border-color:var(--acc)}.sw[aria-checked=true] i::after{transform:translateX(18px);background:light-dark(#fff,#191c1a)}
 #ver{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;min-height:44px;margin-top:30px;font-size:15px;color:var(--soft)}#ver button{padding:0;font-weight:600;color:var(--acc)}#accin{margin-top:18px}.main{width:100%;background:var(--btn);color:var(--bti);font-weight:600}#accgo{margin-top:14px}#accon{display:flex;gap:14px;align-items:center;margin-top:18px}#accon p{font-size:15px;color:var(--soft);overflow-wrap:anywhere}#accon b{display:block;font-size:19px;font-weight:600;color:var(--ink)}#accon span{display:block}.ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--bti);font-weight:600;display:grid!important;place-items:center}#accmsg{margin-top:12px;font-weight:600}#accmsg:empty{display:none}#accwipe{padding:14px 0}#accwipe p{margin-bottom:12px;font-size:15px;color:var(--soft)}#accyes{width:100%;background:light-dark(#a33b2a,#a84a3a);color:#fff;font-weight:600}
 /* The calculator's own heading */
-#name{flex:1;width:100%;min-height:44px;padding:2px 0;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.2;border-bottom:1px solid transparent;border-radius:0;text-overflow:ellipsis}#name:hover,#name:focus{border-color:var(--line);outline:0}#name:focus{border-color:var(--acc)}
-#act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}#act button{border:1px solid var(--line)}#save{background:var(--btn);color:var(--bti);font-weight:600;border-color:transparent!important}
+#name{flex:1;width:100%;display:block;min-height:44px;padding:6px 0;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.18;border-bottom:1px solid transparent;border-radius:0;resize:none;field-sizing:content;overflow:hidden}#name.long{padding:2px 0}#name:hover,#name:focus{border-color:var(--line);outline:0}#name:focus{border-color:var(--acc)}
+/* Saving floats above the page, so nothing moves when it comes or goes */
+#act{position:fixed;z-index:5;bottom:10px;left:50%;display:flex;gap:4px;padding:6px;border-radius:18px;background:var(--surf);box-shadow:0 6px 24px #0004;opacity:0;visibility:hidden;transform:translate(-50%,30px);transition:transform .3s var(--ease),opacity .18s,visibility 0s .18s}#act.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}#act button{padding:0 16px;border-radius:12px;white-space:nowrap}#save{background:var(--btn);color:var(--bti);font-weight:600}@media(max-width:679px){#act.high{transform:translate(-50%,-36px)}#act.on.high{transform:translate(-50%,-66px)}body:has(#act.on.high) #toast{bottom:146px}}
 #take{width:100%;margin-top:18px;font-weight:600;background:light-dark(#504b3a,#c9d5a8);color:light-dark(#fff,#191c1a)}#recend{display:flex;gap:22px;margin-top:32px;padding-top:8px;border-top:1px solid var(--line)}#recend button{padding:0;font-size:15px;color:var(--soft)}
 </style>
 <header id="brand"><img src="icons/jar.svg" alt="">Dough calculator<div><button id="signin" data-go="set" hidden>Sign in</button><button id="gear" data-go="set" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 3h3.400l.5 2.500 1.700 1 2.400-.8 1.700 2.900-1.900 1.700v2l1.900 1.700-1.700 2.900-2.400-.8-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.8L4 14l1.900-1.700v-2L4 8.600l1.700-2.900 2.400.8 1.700-1z" transform="translate(0 .7)"/><circle cx="12" cy="12" r="2.800"/></svg></button></div></header>
@@ -153,9 +154,9 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 <section class="pg deep" id="p-times" hidden><div class="hbar"><button data-back aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Schedule</h1></div>
 <div class="row">Night hours<span id="nights"><input type="time" id="nightA" aria-label="Night begins"><span>–</span><input type="time" id="nightB" aria-label="Night ends"></span></div>
 <button class="row sw" id="awaysw" role="switch" aria-checked="false"><span>Away on weekdays<small class="under">Keeps these hours free as well</small></span><i></i></button><div class="row" id="awayrow" hidden>Away<span id="aways"><input type="time" id="awayA" aria-label="Leaving home"><span>–</span><input type="time" id="awayB" aria-label="Back home"></span></div></section>
-<section id="p-calc" class="deep" hidden><div class="hbar"><button data-back aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="icon" aria-label="Change the icon"></button><input id="name" enterkeyhint="done" aria-label="Name of this recipe" maxlength="50" autocomplete="off" spellcheck="false"><h1 id="freet" class="sr"></h1><button id="gear2" data-go="set" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 3h3.400l.5 2.500 1.700 1 2.400-.8 1.700 2.900-1.900 1.700v2l1.900 1.700-1.700 2.900-2.400-.8-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.8L4 14l1.900-1.700v-2L4 8.600l1.700-2.900 2.400.8 1.700-1z" transform="translate(0 .7)"/><circle cx="12" cy="12" r="2.800"/></svg></button></div>
+<section id="p-calc" class="deep" hidden><div class="hbar"><button data-back aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="icon" aria-label="Change the icon"></button><textarea id="name" rows="1" enterkeyhint="done" aria-label="Name of this recipe" maxlength="50" autocomplete="off" spellcheck="false"></textarea><h1 id="freet" class="sr"></h1><button id="gear2" data-go="dough" aria-label="Recipe settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 3h3.400l.5 2.500 1.700 1 2.400-.8 1.700 2.900-1.900 1.700v2l1.900 1.700-1.700 2.900-2.400-.8-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.8L4 14l1.900-1.700v-2L4 8.600l1.700-2.900 2.400.8 1.700-1z" transform="translate(0 .7)"/><circle cx="12" cy="12" r="2.800"/></svg></button></div>
 <div class="topbar" id="topbar"><div class="view" role="group" aria-label="View"><span class="pill" id="pill" aria-hidden="true"><span><i>About</i><i>Levain</i><i>Recipe</i><i>Schedule</i><i>Baking</i></span></span><button data-v="about">About</button><button data-v="levain">Levain</button><button data-v="recipe">Recipe</button><button data-v="schedule">Schedule</button><button data-v="baking">Baking</button></div></div>
-<div id="page"><div id="act" hidden><button id="save">Save changes</button><button id="undo">Undo changes</button><button id="fresh" hidden>Reset</button></div><div id="shared" hidden><span id="from"></span><button id="keep">Add to my recipes</button></div>
+<div id="page"><div id="shared" hidden><span id="from"></span><button id="keep">Add to my recipes</button></div>
 
 <style>
 .grid{display:grid;gap:32px;margin-top:18px}
@@ -217,11 +218,11 @@ main{max-width:1080px;margin:auto;padding:0 max(4vw,18px) 110px}.pg{max-width:62
 [data-look=compact] .f.it,[data-look=compact] #plan .pick{height:48px;margin-bottom:6px;border-radius:14px;background:light-dark(#e8ecd7,#222724);overflow:hidden}
 [data-look=compact] .it>input{--fl:light-dark(#d9e2bf,#3d463b);--gr:transparent;border-radius:14px}[data-look=compact] .it>input::-webkit-slider-runnable-track{background:var(--fl);clip-path:inset(0 calc(100% - calc(11px + var(--p,0)*(100% - 22px))) 0 0 round 14px)}[data-look=compact] .it>input::-moz-range-track{background:var(--fl);clip-path:inset(0 calc(100% - calc(11px + var(--p,0)*(100% - 22px))) 0 0 round 14px)}[data-look=compact] .it>input::-webkit-slider-thumb{background:var(--gr);clip-path:inset(14px 15px 14px 3px round 2px)}[data-look=compact] .it>input::-moz-range-thumb{background:var(--gr);clip-path:inset(14px 15px 14px 3px round 2px)}[data-look=compact] .it>input:is(.arm,.hot,:focus-visible){--fl:light-dark(#c9d5a8,#4d5847);--gr:var(--acc)}@media(hover:hover){[data-look=compact] .it>input:active{--fl:light-dark(#c9d5a8,#4d5847);--gr:var(--acc)}}[data-look=compact] .it>input:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 /* Card: the rows share one card, and the line under each one is its slider */
-[data-look=card] :is(.f.it,#plan .pick){height:50px;background:light-dark(#fafbf2,#222724)}[data-look=card] :is(.f.it,#plan .pick):not(:is(.it,.pick)+*){height:54px;padding-top:4px;border-radius:18px 18px 0 0}[data-look=card] :is(.f.it,#plan .pick):not(:has(+:is(.it,.pick))){height:66px;padding-bottom:16px;border-radius:0 0 18px 18px}[data-look=card] :is(.f.it,#plan .pick):not(:is(.it,.pick)+*):not(:has(+:is(.it,.pick))){height:70px;border-radius:18px}[data-look=card] #plan .pick:last-child{height:66px;padding-block:8px 4px}[data-look=card] .f.it.one:has(+.it){height:46px;padding-bottom:4px}[data-look=card] .f.it.ask:not(:has(+.it)){padding-block:10px 8px}
+[data-look=card] :is(.f.it,#plan .pick){height:50px;background:light-dark(#e8ecd7,#222724)}[data-look=card] :is(.f.it,#plan .pick):not(:is(.it,.pick)+*){height:54px;padding-top:4px;border-radius:18px 18px 0 0}[data-look=card] :is(.f.it,#plan .pick):not(:has(+:is(.it,.pick))){height:66px;padding-bottom:16px;border-radius:0 0 18px 18px}[data-look=card] :is(.f.it,#plan .pick):not(:is(.it,.pick)+*):not(:has(+:is(.it,.pick))){height:70px;border-radius:18px}[data-look=card] #plan .pick:last-child{height:66px;padding-block:8px 4px}[data-look=card] .f.it.one:has(+.it){height:46px;padding-bottom:4px}[data-look=card] .f.it.ask:not(:has(+.it)){padding-block:10px 8px}
 [data-look=card] .it>input{inset:auto 16px -12px;width:calc(100% - 32px)}[data-look=card] .it:not(:has(+:is(.it,.pick)))>input{bottom:4px}
 /* Lines: the same slider right on the page */
 [data-look=lines] .f.it,[data-look=lines] #plan .pick{height:50px;margin-bottom:4px;padding:0 0 8px}[data-look=lines] .it>input{inset:auto 0 -6px}
-:is([data-look=card],[data-look=lines]) .it>input{--ds:9px;--dot:light-dark(#76826a,#b7c298);--w:2px;height:50px}[data-look=lines] .it>input{height:54px;--ds:11px;--dot:var(--acc);--w:3px}:is([data-look=card],[data-look=lines]) .it>input::-webkit-slider-runnable-track{background:linear-gradient(90deg,light-dark(#95a084,#8f9a7a) calc(11px + var(--p,0)*(100% - 22px)),light-dark(#dadecc,#363d37) 0) 0 calc(100% - 12px + var(--w)/2)/100% var(--w) no-repeat}:is([data-look=card],[data-look=lines]) .it>input::-moz-range-track{background:linear-gradient(90deg,light-dark(#95a084,#8f9a7a) calc(11px + var(--p,0)*(100% - 22px)),light-dark(#dadecc,#363d37) 0) 0 calc(100% - 12px + var(--w)/2)/100% var(--w) no-repeat}:is([data-look=card],[data-look=lines]) .it>input::-webkit-slider-thumb{background:radial-gradient(circle closest-side,var(--dot) calc(100% - .6px),transparent) 50% calc(100% - 12px + var(--ds)/2)/var(--ds) var(--ds) no-repeat}:is([data-look=card],[data-look=lines]) .it>input::-moz-range-thumb{background:radial-gradient(circle closest-side,var(--dot) calc(100% - .6px),transparent) 50% calc(100% - 12px + var(--ds)/2)/var(--ds) var(--ds) no-repeat}:is([data-look=card],[data-look=lines]) .it>input:is(.arm,.hot,:focus-visible){--ds:22px;--dot:var(--acc)}@media(hover:hover){:is([data-look=card],[data-look=lines]) .it>input:active{--ds:22px;--dot:var(--acc)}}
+:is([data-look=card],[data-look=lines]) .it>input{--ds:9px;--dot:light-dark(#76826a,#b7c298);--w:2px;height:50px}[data-look=lines] .it>input{height:54px;--ds:11px;--dot:var(--acc);--w:3px}:is([data-look=card],[data-look=lines]) .it>input::-webkit-slider-runnable-track{background:linear-gradient(90deg,light-dark(#95a084,#8f9a7a) calc(11px + var(--p,0)*(100% - 22px)),light-dark(#d0d6be,#363d37) 0) 0 calc(100% - 12px + var(--w)/2)/100% var(--w) no-repeat}:is([data-look=card],[data-look=lines]) .it>input::-moz-range-track{background:linear-gradient(90deg,light-dark(#95a084,#8f9a7a) calc(11px + var(--p,0)*(100% - 22px)),light-dark(#d0d6be,#363d37) 0) 0 calc(100% - 12px + var(--w)/2)/100% var(--w) no-repeat}:is([data-look=card],[data-look=lines]) .it>input::-webkit-slider-thumb{background:radial-gradient(circle closest-side,var(--dot) calc(100% - .6px),transparent) 50% calc(100% - 12px + var(--ds)/2)/var(--ds) var(--ds) no-repeat}:is([data-look=card],[data-look=lines]) .it>input::-moz-range-thumb{background:radial-gradient(circle closest-side,var(--dot) calc(100% - .6px),transparent) 50% calc(100% - 12px + var(--ds)/2)/var(--ds) var(--ds) no-repeat}:is([data-look=card],[data-look=lines]) .it>input:is(.arm,.hot,:focus-visible){--ds:22px;--dot:var(--acc)}@media(hover:hover){:is([data-look=card],[data-look=lines]) .it>input:active{--ds:22px;--dot:var(--acc)}}
 #plan .pick{margin-top:10px;border-block:1px solid var(--line)}
 /* The sheet */
 #ing{width:min(440px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 24px));margin:auto;padding:20px 20px 16px;border:1px solid var(--line);border-radius:20px;background:var(--surf);color:var(--ink);box-shadow:0 18px 60px #0006;overscroll-behavior:contain}#ing::backdrop{background:#0008}#ing[open]{animation:ask .24s var(--ease)}#ing[open]::backdrop{animation:askb .24s}
@@ -286,6 +287,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 </div>
 <div id="recend"><button id="twin">Make a copy</button><button id="del">Delete recipe</button></div></div></section></main>
 <nav id="nav" aria-label="Main" hidden><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Home</button><button data-go="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>Search</button><button class="plus" data-go="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>New</button><button data-go="mine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><span data-short="My recipes">My recipes</span></button></nav><p id="toast" role="status"></p>
+<div id="act"><button id="undo">Undo changes</button><button id="save">Save changes</button><button id="fresh" hidden>Reset</button></div>
 <button id="bar" tabindex="-1"><span class="sr">Go to the result</span><div id="barin"></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><button id="up" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.500l6-6 6 6"/></svg>Back to top</button><dialog id="rev" aria-labelledby="revt"><h2 id="revt" tabindex="-1" autofocus>From amounts</h2><p>Enter the weights of a recipe to get its percentages.</p><div id="revin"></div><div id="revres" role="status"></div><div class="two"><button id="revno">Close</button><button id="revyes">Add as recipe</button></div></dialog><dialog id="menu" aria-labelledby="menut"><h2 id="menut" tabindex="-1" autofocus></h2><button data-do="copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg>Make a copy</button><button class="bad" data-do="del"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>Delete</button><button data-do="">Cancel</button></dialog><dialog id="ing" aria-labelledby="ingt"><div id="ingh"><h2 id="ingt" tabindex="-1" autofocus></h2><div><button id="ingrm">Remove</button><button id="ingno" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></div><div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="text" id="ingq" enterkeyhint="done" autocomplete="off" maxlength="40" aria-label="Search or type a name" placeholder="Search or type a name"></div><div id="ingl"></div><button id="ingadd" hidden></button></dialog><dialog id="pick" aria-labelledby="pickt"><h2 id="pickt" tabindex="-1" autofocus>Icon</h2><div id="pickgrid"></div><div class="two2"><button data-pick="">Automatic</button><button id="pickno">Close</button></div></dialog><dialog id="ask" aria-labelledby="askt" aria-describedby="askd"><h2 id="askt"></h2><p id="askd">This removes the recipe with its ingredients, schedule and baking steps.</p><div><button id="askno" autofocus>Cancel</button><button id="askyes">Delete</button></div></dialog><p id="say" class="sr" role="status"></p>
 
 <script>
@@ -302,7 +304,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.12.5';
+const VERSION='0.12.6';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[];
 // The app is in English only for now. German, French, Italian and Spanish are on the branch "languages"; these are the places they hook into
@@ -334,6 +336,8 @@ const FLOURS=[['Wheat',['Strong bread flour','Very strong bread flour','All-purp
  PLAIN='Strong bread flour',WHITE='White flour',KNOWN=FLOURS.flatMap(x=>x[1]);
 const INC=['Olives','Dried tomatoes','Walnuts','Raisins','Dates','Chocolate','Eggs'];
 const R={feed:[.5,50],fwater:[.2,60],use:[1,20000],have:[0,20000],rest:[0,20000],sg:[1,20000],n:[1,100],w:[20,5000],fe:[5,50000],bowl:[0,20000]};[...F,...M,...E,...L,...G,...H].forEach(f=>R[f[0]]=[f[2],f[3]]);
+// Where a slider can go on beyond its usual end, this is as far as it goes
+for(const[k,x]of Object.entries({starter:100,shyd:200,yeast:4,chem:15,salt:6,prep:80,oil:50,butter:100,sugar:60,honey:60,loss:20,fh:200}))R[k][1]=x;
 // How far a recipe lets its dough go, against an ordinary rise: a no-knead dough far more, a bagel only rests
 R.rb=R.rp=[.05,6];
 const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],feedfl:['auto','white','half','whole'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['about','levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
@@ -834,23 +838,34 @@ function liquids(w){const a=[],W=waterOf(S),q=S.liqs.filter(x=>x.p>0).map(x=>({n
  const big=a.reduce((m,x)=>x.g>m.g?x:m);let rest=w.mw;for(const x of a)if(x!==big){const g=x.g;for(const st of[100,50,10,5,1,.5]){const t=near(g,st);if(t>0&&Math.abs(t-g)<=Math.min(.01*w.mf,.15*g)+1e-9){x.g=t;break}}rest-=x.g}big.g=rest;return a}
 function setLiq(w,l){S.liqs=l;S.hyd=Math.min(R.hyd[1],trim(w+sumOf(l)));S.liq=milky(S);render()}
 /* The rows. lo, hi and st are the slider, max is the most that can be typed. Rows stay at 0 until the recipe is opened again,
-   so a slider that reaches the end can come back. wide: liquids whose slider goes on beyond 100, because the recipe does */
-const kept=new Set(),wide=new Set();let keptOf;
+   so a slider that reaches the end can come back */
+const kept=new Set();let keptOf;
+/* A slider that reaches its end gets a longer scale, and the shorter one again once the value is clearly below that end. While a
+   finger or the mouse holds it the scale only stretches as far as needed, so nothing shifts under it; it settles afterwards */
+const scales=new Map();let grip=null,sudden=false;
+const longer=(s,max)=>{const x=s*1.3,t=10**Math.floor(Math.log10(x)),u=t*(x/t<2?.1:.5);return Math.min(max,+(Math.ceil(x/u-1e-9)*u).toFixed(4))};
+function scaleOf(k,p,hi,max){if(hi>=max)return hi;const L=[hi];while(L.at(-1)<max)L.push(longer(L.at(-1),max));let i=Math.max(0,L.indexOf(scales.get(k)??hi));if(grip===k)return Math.max(L[i],p);
+ while(i<L.length-1&&p>=L[i])i++;while(i&&p<L[i-1]*.9)i--;scales.set(k,L[i]);return L[i]}
+function scaleTo(r,to,p,cap){const from=Math.max(+r.max||0,p),had=r._to,put=x=>{r.max=x;r.value=p;r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min))};r._cap=cap;r._p=p;if(had===to&&r._raf){r.max=from;r.value=p;return}
+ cancelAnimationFrame(r._raf);r._raf=0;r._to=to;if(had==null||had===to||grip||sudden||calm.matches||!r.offsetParent){put(to);return}
+ const t0=performance.now(),go=t=>{const k=Math.min(1,Math.max(0,(t-t0)/280)),q=1-(1-k)**3;p=r._p;put(Math.max(p,from+(to-from)*q));r._raf=k<1?requestAnimationFrame(go):0};put(from);r._raf=requestAnimationFrame(go)}
+addEventListener('pointerdown',e=>{if(e.target.type==='range')grip=e.target.dataset.p||e.target.id.slice(2)},true);
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(grip&&!held){grip=null;render()}});
 const KINDS=[['flour','Flour'],['liquid','Liquids'],['lev','Leavening'],['salt','Salt'],['imp','Dough improvers'],['rich','Enrichments'],['soak','Soaker'],['inc','Inclusions'],['extra','Extra weight']],SALT='Salt';
 // What the less common words mean, by their names in the sheet. Where a language already names the category by its examples, they are not said twice
 const EG={lev:'starter, yeast, baking powder',imp:'malt, gluten, vitamin C',rich:'oil, butter, sugar, eggs',soak:'seeds and grains soaked in water',inc:'nuts, dried fruit, olives',extra:'container, extra dough'},egOf=k=>EG[k]&&word(EG[k])!==word(KINDS[rankOf(k)][1])?` <small>${EG[k]}</small>`:'';
 const byName=(a,b)=>word(a).localeCompare(word(b)),rankOf=k=>KINDS.findIndex(x=>x[0]===k);
 function ings(){const a=[],sour=S.leaven==='starter',row=(k,kind,n,p,lo,hi,st,o)=>a.push({k,kind,n,p,lo,hi,st,max:hi,u:'%',d:1,...o}),on=k=>S[k]>0||kept.has(k),fl=mixOf(S),W=waterOf(S),kS=soakSum(S);
  for(const x of fl)row('m:'+x.n,'flour',x.n,x.p,0,100,5,{one:fl.length<2});
- const top=k=>p=>{if(p>100)wide.add(k);return wide.has(k)?R.hyd[1]:100};if(W>=.01||kept.has('mw'))row('mw','liquid',chem(S)&&!S.liqs.length?'Water or milk':'Water',W,0,top('mw')(W),1,{max:R.hyd[1],note:kS.abs>=.05?`Plus ${+kS.abs.toFixed(1)} % for the soaker`:''});for(const x of S.liqs)row('q:'+x.n,'liquid',x.n,x.p,0,top('q:'+x.n)(x.p),1,{max:R.hyd[1]});
- if(sour){const g=S.sunit==='g';row('starter','lev','Starter',g?S.sg:S.starter,g?5:1,g?1000:60,g?5:1,{u:S.sunit,min:1,max:g?R.sg[1]:60});row('shyd','lev','Starter hydration',S.shyd,50,125,5,{fixed:1})}
- else if(chem(S)){if(on('chem'))row('chem','lev',K[S.leaven].name,S.chem,0,10,.1)}
- else{const f=yf();if(on('yeast'))row('yeast','lev',K[S.leaven].name,S.yeast*f,0,2*f,.01,{d:2});if(S.pre!=='none')row('prep','lev',S.pre==='poolish'?'Poolish':'Biga',S.prep,5,50,1,{note:'Share of the flour'})}
+ if(W>=.01||kept.has('mw'))row('mw','liquid',chem(S)&&!S.liqs.length?'Water or milk':'Water',W,0,100,1,{max:R.hyd[1],note:kS.abs>=.05?`Plus ${+kS.abs.toFixed(1)} % for the soaker`:''});for(const x of S.liqs)row('q:'+x.n,'liquid',x.n,x.p,0,100,1,{max:R.hyd[1]});
+ if(sour){const g=S.sunit==='g';row('starter','lev','Starter',g?S.sg:S.starter,g?5:1,g?1000:60,g?5:1,{u:S.sunit,min:1,max:g?R.sg[1]:R.starter[1]});row('shyd','lev','Starter hydration',S.shyd,50,125,5,{fixed:1,max:R.shyd[1]})}
+ else if(chem(S)){if(on('chem'))row('chem','lev',K[S.leaven].name,S.chem,0,10,.1,{max:R.chem[1]})}
+ else{const f=yf();if(on('yeast'))row('yeast','lev',K[S.leaven].name,S.yeast*f,0,2*f,.01,{d:2,max:R.yeast[1]*f});if(S.pre!=='none')row('prep','lev',S.pre==='poolish'?'Poolish':'Biga',S.prep,5,50,1,{note:'Share of the flour',max:R.prep[1]})}
  if(on('lev2')){const k=K[S.leaven2];row('lev2','lev',k.name,S.lev2,0,k.chem?10:S.leaven2==='fresh'?5:2,k.chem?.1:.05,{d:2,max:10})}
- if(on('salt'))row('salt','salt',SALT,S.salt,0,4,.1,{note:kS.dry?'On flour and soaker':''});
- for(const[k,n,lo,hi,st]of E)if(on(k))row(k,'rich',n,S[k],lo,hi,st);
+ if(on('salt'))row('salt','salt',SALT,S.salt,0,4,.1,{max:R.salt[1],note:kS.dry?'On flour and soaker':''});
+ for(const[k,n,lo,hi,st]of E)if(on(k))row(k,'rich',n,S[k],lo,hi,st,{max:R[k][1]});
  const inc=x=>{const[,,hi=60,st=1,d=1]=impOf(x.n)||[];row('i:'+x.n,EGGS.includes(x.n)?'rich':hi===60?'inc':'imp',x.n,x.p,0,hi,st,{max:Math.min(100,hi*10),d,note:!x.p?'':floury(x.n)?'Counts as flour':drinkOf(x.n)?`Absorbs ~${Math.round(drinkOf(x.n)*x.p)} % water`:''})};S.inc.forEach(inc);for(const x of S.soak)row('s:'+x.n,'soak',x.n,x.p,0,50,1,{max:100,note:SOAKNAME[x.t]});
- for(const[k,n,lo,hi,st]of L)if(on(k))row(k,'extra',n,S[k],lo,hi,st);if(on('bowl'))row('bowl','extra','Container weight',S.bowl,0,0,1,{u:'g',ask:1,max:R.bowl[1]});
+ for(const[k,n,lo,hi,st]of L)if(on(k))row(k,'extra',n,S[k],lo,hi,st,{max:R[k][1]});if(on('bowl'))row('bowl','extra','Container weight',S.bowl,0,0,1,{u:'g',ask:1,max:R.bowl[1]});
  // Sorted by kind and then by name; the hydration of the starter stays with the starter
  a.sort((x,y)=>rankOf(x.kind)-rankOf(y.kind)||byName(x.n,y.n));const i=a.findIndex(x=>x.k==='shyd');if(i>=0){const[x]=a.splice(i,1);a.splice(a.findIndex(y=>y.k==='starter')+1,0,x)}return a}
 const ingAt=k=>ings().find(x=>x.k===k),ingNum=x=>+x.p.toFixed(x.d);
@@ -901,7 +916,7 @@ const nameHtml=x=>`<div class="nmw">${x.fixed?'<span class="nm"><span class="t">
 const valHtml=x=>`<span class="pv"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-p="${esc(x.k)}"><span class="soft"></span></span><input type="range" data-p="${esc(x.k)}">`;
 const rowHtml=x=>nameHtml(x.it)+valHtml(x.it);
 function rowFill(e,x){const it=x.it;if(e._k!==it.k){if(e._k)e.innerHTML=rowHtml(x);e._k=it.k}const n=e.querySelector('input[inputmode]'),r=e.querySelector('input[type=range]'),lab=(a,t)=>{if(a._l!==t){a._l=t;a.setAttribute('aria-label',t)}};
- for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed],['noted',it.note]])e.classList.toggle(c,!!on);r.min=it.lo;r.max=it.hi;r.step=it.st;r.value=it.p;if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
+ for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed],['noted',it.note]])e.classList.toggle(c,!!on);r.min=it.lo;r.step=it.st;scaleTo(r,scaleOf(it.k,it.p,it.hi,it.max),it.p,it.max);if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
  const m=e.querySelector('small'),t=it.k==='starter'&&S.sunit==='g'?+(x.of).toFixed(1)+(slim()?'\u00a0%':'% of flour'):it.note||'';if(m.textContent!==t)m.textContent=t}
 // With the names of the categories, salt goes without one, and several liquids show the hydration they add up to
 function edDraw(r,sk){const a=ings(),on=a.filter(x=>x.kind==='soak'&&x.p>0),all=on.length>1?`${+sumOf(on).toFixed(1)} %, ${wt(sk.reduce((t,x)=>t+x.dry,0))} dry`:'',of=r.st/r.fl*100,out=[];let was='';for(const it of a){const first=was&&was!==it.kind;if(look==='detailed'&&was!==it.kind&&it.kind!=='salt')out.push({k:'h:'+it.kind,c:'gh',n:KINDS[rankOf(it.kind)][1],v:it.kind==='liquid'&&S.liqs.length&&a.filter(x=>x.kind==='liquid').length>1?`Hydration ${+S.hyd.toFixed(1)} %`:it.kind==='soak'?all:''});
@@ -953,9 +968,9 @@ function barDraw(x){const b=$('barin');x=x.slice(0,4);while(b.children.length>x.
 // On phones Levain and Recipe have the result below the controls, Schedule and Baking above them.
 // The bar stands in for the result while it is out of sight; its arrow points to where the result is
 const resNow=()=>[...document.querySelectorAll(`#v-${S.view} .res`)].find(x=>!x.hidden);
-function barShow(){if($('p-calc').hidden)return;if(S.view==='about'){$('bar').classList.remove('up');$('bar').tabIndex=-1;$('up').classList.remove('up');return}const q=resNow().getBoundingClientRect(),above=q.bottom<260,up=$('barin').children.length>0&&(above||q.top>innerHeight-150);$('bar').classList.toggle('up',up);if(up)$('bar').classList.toggle('over',above);$('bar').tabIndex=up?0:-1;
+function barShow(){if($('p-calc').hidden)return;if(S.view==='about'){$('bar').classList.remove('up');$('act').classList.remove('high');$('bar').tabIndex=-1;$('up').classList.remove('up');return}const q=resNow().getBoundingClientRect(),above=q.bottom<260,up=$('barin').children.length>0&&(above||q.top>innerHeight-150);$('bar').classList.toggle('up',up);$('act').classList.toggle('high',up);if(up)$('bar').classList.toggle('over',above);$('bar').tabIndex=up?0:-1;
  // At the end of the page, with the result in sight, the same spot offers the way back up
- const end=!up&&scrollY>200&&document.documentElement.scrollHeight-innerHeight-scrollY<60;$('up').classList.toggle('up',end);$('up').tabIndex=end?0:-1}
+ const end=!up&&!$('act').classList.contains('on')&&scrollY>200&&document.documentElement.scrollHeight-innerHeight-scrollY<60;$('up').classList.toggle('up',end);$('up').tabIndex=end?0:-1}
 // The category bar slips away while scrolling down and returns as soon as you scroll up
 let lastY=scrollY,barF=0;function topShow(){const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),d=y-lastY,b=$('topbar').classList;if(y<$('page').offsetTop){b.remove('away');lastY=y;return}if(Math.abs(d)<6)return;b.toggle('away',d>0);lastY=y}
 for(const t of['scroll','resize'])addEventListener(t,()=>{barF||=requestAnimationFrame(()=>{barF=0;barShow();topShow()})},{passive:true});
@@ -988,10 +1003,10 @@ function render(){if(!views().includes(S.view))S.view='recipe';const r=calc(S),w
  // With a single piece its weight is the total, so only several pieces are spelled out
  const less=w.ex&&S.mode==='pieces'?Math.round(w.total)-Math.round(r.total):0,own=S.loss&&w.ex&&S.mode==='pieces',each=own?S.w:w.each,left=w.total-each*S.n,sub=[`Hydration ${+(w.hyd??S.hyd).toFixed(1)} %`,S.n>1&&`${S.n} × ${wt(each)}`,S.loss&&`${left<1?wt(left):Math.round(left)+' g'} extra`,(w.pf||w.sf>0)&&`${wt(w.fl)} flour in all`,!own&&less&&`${Math.abs(less)} g ${less<0?'less':'more'} than set`].filter(Boolean).join(', ');
  const li=p=>x=>({k:p+(x[3]?.startsWith('m:')?x[3]:x[0]),c:'r',n:x[0],g:x[1],p:x[2]||'',e:r.over?'':x[3]||''});
- preDraw(a,w,li);{const o=dough.orig||guest||free;if(o!==keptOf){keptOf=o;kept.clear();wide.clear()}}edDraw(r,k);
+ preDraw(a,w,li);{const o=dough.orig||guest||free;sudden=o!==keptOf;if(sudden){keptOf=o;kept.clear();scales.clear()}}edDraw(r,k);sudden=false;
  flow($('soakout'),k.length?[...k.flatMap(x=>[{k:'oh:'+x.t,c:'h',n:SOAKNAME[x.t]},...x.l.map(y=>({k:'os:'+y.n,c:'r',n:y.n,g:y.g,p:'',e:r.over?'':y.k})),{k:'os:w:'+x.t,c:'r',n:'Water',g:x.water,p:'',e:''},{k:'ot:'+x.t,c:'tot',n:'Total',g:x.g},{k:'od:'+x.t,c:'s soft',n:soakDry(x,w)},{k:'on:'+x.t,c:'s soft',n:SOAKSAY[x.t]}]),{k:'on#',c:'s soft',n:`The water of the soaker is already accounted for: the dough stays at ${+(w.hyd??S.hyd).toFixed(1)} % hydration.`}]:[]);
  flow($('out'),[...k.length?[{k:'oh#',c:'h',n:'Dough'}]:[],...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(S.bowl?[{k:'o#bowl',c:'tot',n:`With ${wt(S.bowl)} container`,g:w.total+S.bowl}]:[]),...(oops?[{k:'o#oops',c:'warn',n:oops}]:[]),...(r.over?[{k:'o#over',c:'warn',n:w.sf>0?'The soaker, with the starter or preferment, takes more flour or water than this dough has. Use less flour in the soaker, or set how much water it takes up.':'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
- for(const[k,,lo,hi,st]of[...G,...H]){const x=$('r-'+k);x.min=lo;x.max=hi;x.step=st;x.value=S[k];if(act!==k)$(k).value=val(k)}
+ for(const[k,,lo,hi,st]of[...G,...H]){const x=$('r-'+k);x.min=lo;x.step=st;scaleTo(x,scaleOf(k,S[k],hi,R[k][1]),S[k],R[k][1]);if(act!==k)$(k).value=val(k)}
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
  grams();
 
@@ -1007,7 +1022,9 @@ function render(){if(!views().includes(S.view))S.view='recipe';const r=calc(S),w
  document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.sunit));
  $('wbox').hidden=S.mode!=='pieces';$('fbox').hidden=S.mode==='pieces';
  $('by-pieces').setAttribute('aria-pressed',S.mode==='pieces');$('by-flour').setAttribute('aria-pressed',S.mode==='flour');
- const ch=dirty(X),mine=!!X.cur;$('save').hidden=!ch&&!saved;$('undo').hidden=!ch;if(ch&&saved)unsave();$('fresh').hidden=!free||JSON.stringify(pack(X,S))===JSON.stringify(anew())&&!done.size;$('act').hidden=$('save').hidden&&$('undo').hidden&&$('fresh').hidden;
+ const ch=dirty(X),mine=!!X.cur;if(ch&&saved)unsave();const fr=!!free&&!(JSON.stringify(pack(X,S))===JSON.stringify(anew())&&!done.size),on=ch||saved||fr;
+ // Nothing comes or goes while a slider is held, and what goes keeps its words until it is gone
+ if(!grip){if(on){$('save').hidden=!ch&&!saved;$('undo').hidden=!ch;$('fresh').hidden=!fr;if(!saved&&$('save').classList.contains('ok')){$('save').classList.remove('ok');$('save').textContent='Save changes'}}$('act').classList.toggle('on',on&&!$('p-calc').hidden)}
  $('shared').hidden=!guest;if(guest)$('from').textContent=guest.label;$('take').hidden=!free;$('recend').hidden=!mine;
  // In a recipe, Finished and Start over take the place of Untick all
  if(mine)document.querySelector('[data-clear=o]').hidden=true;$('end2').hidden=!mine||!document.querySelector('.amt [aria-pressed=true]');
@@ -1034,7 +1051,7 @@ async function write(X,fn,done){if(busy)return false;if(!X.ready){note('Your rec
 const ref=(X,id)=>db.collection(X.col).doc(id);
 const put=(X,id,v,at)=>ref(X,id).set({...pack(X,v),at});
 let saved=false,saveT;
-function unsave(){saved=false;clearTimeout(saveT);$('save').classList.remove('ok');$('save').textContent='Save changes'}
+function unsave(){saved=false;clearTimeout(saveT)}
 function showSaved(){clearTimeout(saveT);saved=true;$('save').classList.add('ok');$('save').innerHTML='<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>Saved';saveT=setTimeout(()=>{unsave();render()},1500)}
 async function save(){const X=A(),d=X.D.find(x=>x.id===X.cur),n=S.name.trim();if(!n){note('Give it a name first.');$('name').focus();return}
  const was=S[X.nk],v=named(pack(X,{...S,[X.nk]:n})),id=X.cur;if(await write(X,()=>put(X,id,v,d?.at??Date.now()),'')&&X.cur===id){showSaved();if(S[X.nk]===was)S[X.nk]=n;X.orig=v;render()}}
@@ -1167,14 +1184,14 @@ $('plain').addEventListener('change',e=>{const old=S.plain,just=m=>!m?.length||m
    the phone's Cut and Copy bar, so there the old value turns pale and gives way instead; a second tap brings it back
    for editing, and leaving the field without typing keeps it. Enter, a tap anywhere else
    and closing the phone's keyboard all leave it again */
-{const typing=()=>{const a=document.activeElement;return a?.matches?.('input:not([type=range],[type=checkbox],[type=file])')?a:null};
+{const typing=()=>{const a=document.activeElement;return a?.matches?.('#name,input:not([type=range],[type=checkbox],[type=file])')?a:null};
  let fresh=null;const marks=x=>x.inputMode==='decimal'||!!x.dataset?.st;
  document.addEventListener('focusin',e=>{fresh=null;if(marks(e.target)&&!e.target.readOnly){fresh=e.target;mark(fresh)}});
  document.addEventListener('focusout',e=>unmark(e.target));
  document.addEventListener('click',e=>{const x=e.target;if(x===fresh)mark(x);else unmark(x);fresh=null;
   // A label only names its field; just the value itself opens it
   const l=x.closest?.('label');if(l?.control&&l.control!==x&&l.control.type!=='checkbox')e.preventDefault()});
- document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a.tagName==='TEXTAREA'||a!==typing())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
+ document.addEventListener('keydown',e=>{const a=e.target;if(e.key!=='Enter'||e.isComposing||a!==typing())return;e.preventDefault();a.blur();if(a.id==='name'&&dirty(A()))save()});
  let px=0,py=0;document.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
  document.addEventListener('pointerup',e=>{const a=typing();if(a&&e.target!==a&&!e.target.closest?.('input,select')&&Math.hypot(e.clientX-px,e.clientY-py)<10)a.blur()});
  // Going back on a phone hides the keyboard but keeps the field open: when the visible page grows again, leave it
@@ -1188,22 +1205,23 @@ const goView=v=>{const y=viewTop();asked=null;S.view=v;render();scrollTo(0,y);la
 /* On touchscreens a slider follows the finger as soon as its circle is pushed sideways. A press alone changes nothing, and a
    finger that moves up or down scrolls the page, so there is no need to hold it first */
 let held=null;const coarse=matchMedia('(pointer:coarse)');
-// The slider under a touch: anywhere along its track, with onKnob telling whether the circle itself was hit
+// The slider under a touch: anywhere along its track, with onKnob telling whether the handle itself was hit. The handle moves at once.
+// Anywhere else the finger has to rest for a moment first, so nothing moves by accident; the value then goes on from where it is
 function sliderAt(el,cx,cy){let f=el.closest?.('.f,.pick,.et,.add');
  // A thin line lies where two rows meet: just below it is still the slider of the row above
  if(slim()&&look!=='compact'){const y=f?.previousElementSibling?.querySelector('input[type=range]');if(y?.offsetParent&&cy<y.getBoundingClientRect().bottom)f=y.closest('.f')}
  const x=f?.querySelector('input[type=range]');if(!x||!x.offsetParent)return null;const q=x.getBoundingClientRect();if(cy<q.top-8||cy>q.bottom+8)return null;
  const k=q.left+11+(x.value-x.min)/(x.max-x.min)*(q.width-22),onKnob=Math.abs(cx-k)<=28;
- // Where the slider takes up the row, the name and the number lie on top of it: near the handle they still belong to it
- if(el.closest('button,input,select')&&!(slim()&&onKnob&&el!==document.activeElement))return null;return{x,q,k,onKnob}}
-{let h=null,mute=0;const drop=()=>{if(!h)return;h.x.classList.remove('arm','hot');if(held)mute=Date.now();h=held=null};
- const grab=x=>{held=h;h.sx=x;h.v=+h.x.value;h.x.classList.replace('arm','hot');document.activeElement?.blur()};
- addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(e.target,t.clientX,t.clientY);if(!a?.onKnob)return;
-  h={...a,sx:t.clientX,sy:t.clientY};h.x.classList.add('arm')},{passive:true});
+ // Where the slider takes up the row, the name and the number lie on top of it: near the handle they still belong to it at once, elsewhere after a rest
+ const c=el.closest('button,input,select');if(c&&!(slim()&&el!==document.activeElement&&(onKnob||c.matches('.nm,.pv input'))))return null;return{x,q,k,onKnob}}
+{let h=null,mute=0;const drop=()=>{if(!h)return;clearTimeout(h.rest);h.x.classList.remove('arm','hot');const was=held;if(was)mute=Date.now();h=held=null;if(was){grip=null;render()}};
+ const grab=x=>{held=h;grip=h.x.dataset.p||h.x.id.slice(2);h.sx=x;h.v=+h.x.value;h.span=h.x.max-h.x.min;h.x.classList.replace('arm','hot');document.activeElement?.blur()};
+ addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(e.target,t.clientX,t.clientY);if(!a)return;
+  const arm=()=>{h.rest=0;h.x.classList.add('arm')};h={...a,sx:t.clientX,sy:t.clientY};if(a.onKnob)arm();else h.rest=setTimeout(arm,250)},{passive:true});
  addEventListener('touchmove',e=>{if(!h)return;const t=e.touches[0],dx=t.clientX-h.sx,dy=t.clientY-h.sy;
-  if(!held){const ax=Math.abs(dx),ay=Math.abs(dy);if(e.touches.length>1||ay>8&&ay>=ax){drop();return}if(ax<4||ax<=ay)return;grab(t.clientX)}
-  if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,lo+Math.round((h.v+(t.clientX-h.sx)/(h.q.width-22)*(hi-lo)-lo)/st)*st));
-  if(Math.abs(v-x.value)>st/2){x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
+  if(!held){const ax=Math.abs(dx),ay=Math.abs(dy);if(h.rest){if(ax>6||ay>6||e.touches.length>1)drop();return}if(e.touches.length>1||ay>8&&ay>=ax){drop();return}if(ax<4||ax<=ay)return;grab(t.clientX)}
+  if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=x._cap??+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,+(lo+Math.round((h.v+(t.clientX-h.sx)/(h.q.width-22)*h.span-lo)/st)*st).toFixed(4)));
+  if(Math.abs(v-x.value)>st/2){if(v>x.max)x.max=v;x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
  // A drag that began on a name must not open it afterwards
  addEventListener('click',e=>{if(Date.now()-mute<350&&e.target.closest('.f'))e.preventDefault(),e.stopPropagation()},true);
  for(const t of['touchend','touchcancel'])addEventListener(t,drop);
@@ -1220,11 +1238,11 @@ function sliderAt(el,cx,cy){let f=el.closest?.('.f,.pick,.et,.add');
   $('pill').style.transition=ms?t:'none';const n=views().length-1;pill(Math.max(-.06,Math.min(n+.06,g.i-dx/W)))};
  const clean=()=>{for(const st of g.side.values())st.remove();page.style.transition=page.style.transform='';$('pill').style.transition='none';const to=g.to;g.off();g=null;if(to)goView(to);pill(views().indexOf(S.view));void $('pill').offsetWidth;$('pill').style.transition='';barShow()};
  const start=e=>{const t=e.touches[0],x=e.target;if(g?.out){clearTimeout(g.out);clean()}else if(g)return;
-  if(e.touches.length>1||!x.closest?.('#p-calc')||x.closest('input[type=range],[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select')||t.clientX<20||t.clientX>innerWidth-20)return;const sl=sliderAt(x,t.clientX,t.clientY);if(sl&&(look!=='compact'||sl.onKnob))return;
+  if(e.touches.length>1||!x.closest?.('#p-calc')||x.closest('input[type=range],[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select,textarea')||t.clientX<20||t.clientX>innerWidth-20)return;const sl=sliderAt(x,t.clientX,t.clientY);if(sl&&(!slim()||sl.onKnob))return;
   // Listening on the touched element itself: it keeps getting the moves even if a redraw replaces it
   const off=()=>{x.removeEventListener('touchmove',move);x.removeEventListener('touchend',up);x.removeEventListener('touchcancel',up)};
   g={x:t.clientX,y:t.clientY,on:0,dx:0,i:views().indexOf(S.view),side:new Map(),log:[],off};x.addEventListener('touchmove',move,{passive:true});x.addEventListener('touchend',up);x.addEventListener('touchcancel',up)};
- const move=e=>{if(!g||g.out)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+ const move=e=>{if(!g||g.out)return;if(held){g.off();g=null;return}const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
   if(!g.on){if(e.touches.length>1||Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){g.off();g=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.4)return;
    g.on=1;g.x=t.clientX;document.activeElement?.blur();$('bar').classList.remove('up');$('up').classList.remove('up');$('topbar').classList.remove('away')}
   let d=t.clientX-g.x;const k=d<0?1:-1,v=views()[g.i+k];g.log.push([e.timeStamp,t.clientX]);if(g.log.length>6)g.log.shift();
@@ -1367,7 +1385,7 @@ function show(st,y=0,v){leaving=false;asked=null;if(st.p==='scratch')st={...st,p
  here=st;const box=IN[st.p]||st.p,tab=TABS.includes(box);for(const p of PAGES)$('p-'+p).hidden=p!==box;$('brand').hidden=$('nav').hidden=!tab;
  for(const b of $('nav').children)b.dataset.go===st.p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  if(st.p==='rec')load(dough,dough.D.find(d=>d.id===st.id));else if(st.p==='calc')loadFree();else if(st.p==='guest')render();if(v&&box==='calc'&&S.view!==v&&views().includes(v)){S.view=v;render()}
- if(box!=='calc')for(const id of['bar','up'])$(id).classList.remove('up');lists();tint();stamp();if(box==='set')checkVersion();{const e=[...$('p-'+box).querySelectorAll('h1')].find(e=>!e.hidden),t=box==='home'?'':e?.textContent.trim();document.title=(t?tr(t)+' – ':'')+tr('Dough calculator');if(e&&!first){e.tabIndex=-1;e.focus({preventScroll:true})}first=false}$('topbar').classList.remove('away');scrollTo(0,y);lastY=y;dispatchEvent(new CustomEvent('dough-page',{detail:st.p}))}
+ if(box!=='calc'){for(const id of['bar','up'])$(id).classList.remove('up');$('act').classList.remove('on')}lists();tint();stamp();if(box==='set')checkVersion();{const e=[...$('p-'+box).querySelectorAll('h1')].find(e=>!e.hidden),t=box==='home'?'':e?.textContent.trim();document.title=(t?tr(t)+' – ':'')+tr('Dough calculator');if(e&&!first){e.tabIndex=-1;e.focus({preventScroll:true})}first=false}$('topbar').classList.remove('away');scrollTo(0,y);lastY=y;dispatchEvent(new CustomEvent('dough-page',{detail:st.p}))}
 // how: a new step, or 'stay' to replace the current one
 function go(p,x={},how,url){const s={i:here.i+(how?0:1),p,...x};if(p==='new')skipNew=false;if(!how){ys[here.i]=scrollY;vs[here.i]=IN[here.p]?S.view:0}history[how?'replaceState':'pushState'](s,'',url);show(s)}
 let leaving=false;const leave=()=>{if(leaving)return;if(here.i>0){leaving=true;history.back()}else go('home',{},'stay')};
@@ -1480,9 +1498,11 @@ function finish(id,how){const u=use(id),d=dough.D.find(d=>d.id===id),mine=()=>do
  u.at=Date.now();put({draft});if(how==='again')here.p==='rec'?scrollTo(0,0):go('rec',{id});else if(here.p==='rec')leave();
  note(how==='again'?'Everything unticked.':`${d.v.name} finished.`,()=>put(was))}
 async function create(v,msg){v=named(v);const X=dough,r=X.ready&&db.collection(X.col).doc(),at=Date.now();if(!r||!await write(X,()=>r.set({...v,at}),msg))return null;if(!X.D.some(d=>d.id===r.id))X.D.push({id:r.id,at,v});return r.id}
-// A long name gets smaller letters before it is cut off
-function fitName(){const e=$('name'),k=e.value+innerWidth+document.documentElement.dataset.font;if(e._k===k||e===document.activeElement||!e.clientWidth)return;e._k=k;e.style.fontSize='';if(e.scrollWidth>e.clientWidth)e.style.fontSize=Math.max(18,Math.floor(52*e.clientWidth/e.scrollWidth)/2)+'px'}
+// A long name goes on in the next line, and Enter still means done
+function fitName(){const e=$('name'),k=e.value+innerWidth+document.documentElement.dataset.font;if(e._k===k||!e.clientWidth)return;e._k=k;e.classList.remove('long');e.style.height='';const own=!CSS.supports('field-sizing','content');if((own?e.scrollHeight:e.offsetHeight)>50)e.classList.add('long');if(own)e.style.height=e.scrollHeight+1+'px'}
 document.fonts?.ready.then(()=>{$('name')._k='';fitName()});addEventListener('resize',()=>fitName());
+$('name').addEventListener('input',e=>{const x=e.target;if(/\n/.test(x.value))x.value=x.value.replace(/\s*\n\s*/g,' ').trim();fitName()});
+$('name').addEventListener('beforeinput',e=>{if(e.inputType!=='insertLineBreak'&&e.inputType!=='insertParagraph')return;e.preventDefault();e.target.blur();if(dirty(A()))save()});
 const naming=()=>{$('name').focus();mark($('name'))};
 // A dough in baker's percentages becomes a recipe of its own
 async function take(){const k=free,id=await create({...pack(dough,S),name:'New dough'},'Added to My recipes. Give it a name.');if(!id)return;delete frees[k];skipNew=true;go('rec',{id},'stay');naming()}
