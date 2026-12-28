@@ -37,6 +37,11 @@ button,input,select,textarea{font:inherit;color:inherit;background:none;border:0
 html{-webkit-tap-highlight-color:transparent}::selection{background:light-dark(#646f58,#c9d5a8);color:light-dark(#fff,#191c1a)}button{cursor:pointer;padding:0 14px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Opening a recipe from a list, see travel() */
+.pg.still,#p-calc.still,html.travel #bar,html.travel #act{animation:none;transition:none}
+::view-transition{background:var(--bg);pointer-events:none}::view-transition-group(*){animation:none}::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal}
+::view-transition-group(r-icon),::view-transition-group(r-name){transform-origin:0 0;z-index:3}::view-transition-old(r-icon){display:none}::view-transition-old(r-name){width:auto;height:auto;max-width:none}
+::view-transition-group(r-bar),::view-transition-group(r-act){z-index:2}::view-transition-group(r-note){z-index:4}
 </style><script>try{const t=localStorage.getItem('dough-theme');if(t==='light'||t==='dark')document.documentElement.dataset.pick=t;if(localStorage.getItem('dough-font')==='serif')document.documentElement.dataset.font='serif'}catch{}</script></head><body><main>
 <style>
 .view{background:var(--surf);display:grid;grid-template-columns:repeat(var(--c,4),1fr);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;max-width:480px}.view button{padding:0;font-size:15px}.view[style*="--c: 5"],.view[style*="--c:5"]{--fs:14px}.view[style*="--c: 5"] button,.view[style*="--c:5"] button,.view[style*="--c: 5"] .pill>span,.view[style*="--c:5"] .pill>span{font-size:14px}@media(max-width:350px){.view[style*="--c: 5"] button,.view[style*="--c:5"] button,.view[style*="--c: 5"] .pill>span,.view[style*="--c:5"] .pill>span{font-size:12.5px}}.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;padding:10px 0;margin:4px 0 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);transition:transform .32s var(--ease)}.topbar.away:not(:focus-within){transform:translateY(-105%)}.view button{border-radius:9px;color:var(--soft);position:relative}
@@ -304,7 +309,7 @@ details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex
 <script>
 {
 // Shown in the settings. Goes up with every update
-const VERSION='0.12.6';
+const VERSION='0.12.7';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICONS=window.DOUGH_ICONS||[];
 // The app is in English only for now. German, French, Italian and Spanish are on the branch "languages"; these are the places they hook into
@@ -341,7 +346,7 @@ for(const[k,x]of Object.entries({starter:100,shyd:200,yeast:4,chem:15,salt:6,pre
 // How far a recipe lets its dough go, against an ordinary rise: a no-knead dough far more, a bagel only rests
 R.rb=R.rp=[.05,6];
 const OK={match:[true,false],liq:['water','milk'],sunit:['%','g'],fmode:['all','ratio','time'],tmode:['own','temp'],feedfl:['auto','white','half','whole'],round:[false,true],leaven2:['instant','active','fresh','powder','soda'],view:['about','levain','recipe','schedule','baking'],mode:['pieces','flour'],pre:['none','poolish','biga'],leaven:['instant','active','fresh','starter','powder','soda']};
-const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,liqs:[],inc:[],soak:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:30,rest:20,fmode:'all',view:'recipe',tmode:'temp',round:false,rb:1,rp:1,feedfl:'auto',dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
+const base={mode:'pieces',n:4,w:260,fe:250,hyd:65,salt:2.5,oil:0,butter:0,sugar:0,honey:0,loss:0,bowl:0,lev2:0,leaven2:'powder',mix:[],plain:PLAIN,liqs:[],inc:[],soak:[],steps:[],bake:[],feed:5,ftemp:22,want:10,fwater:5,fh:100,use:100,match:true,have:10,rest:10,fmode:'all',view:'recipe',tmode:'temp',round:false,rb:1,rp:1,feedfl:'auto',dtemp:24,start:'09:00',note:'',how:'',pic:'',src:'',yeast:.3,chem:5,leaven:'instant',pre:'none',starter:20,sunit:'%',sg:100,shyd:100,prep:30,liq:'water',name:'New dough',icon:''};
 // Only recipes are saved as defaults. The levain values, temperatures and start time stay on this device
 const LEV=['feedfl','have','use','match','rest','fmode','want','fh','feed','fwater'],SAVE=Object.keys(base).filter(k=>!LEV.includes(k)&&!['ftemp','view','dtemp','start','round','bowl','plain'].includes(k));
 const lim=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d;
@@ -455,7 +460,8 @@ const wt=(g,by)=>{const k=by??g,t=k<.1?g.toFixed(3):k<1?g.toFixed(2):k<20?g.toFi
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),EASE='cubic-bezier(.22,.8,.26,1)';
 // Rolling numbers: every element glides from what it shows to its new target
 const rolling=new Set();let raf=0;
-function roll(e,g){if(e._to===g)return;const from=e._now;e._to=g;if(from==null||calm.matches||document.hidden||!e.offsetParent){e._now=g;rolling.delete(e);e.textContent=wt(g);return}
+// While a recipe opens its weights are simply there; they only roll when something changes
+let opening=false;function roll(e,g){if(e._to===g&&!opening)return;const from=e._now;e._to=g;if(from==null||opening||calm.matches||document.hidden||!e.offsetParent){e._now=g;rolling.delete(e);e.textContent=wt(g);return}
  e._from=from;e._t=performance.now();rolling.add(e);if(!raf)raf=requestAnimationFrame(tick)}
 function tick(t){for(const e of rolling){const k=Math.min(1,Math.max(0,(t-e._t)/320)),q=1-(1-k)**3;e._now=e._from+(e._to-e._from)*q;e.textContent=wt(e._now,e._to);if(k===1){e._now=e._to;e.textContent=wt(e._to);rolling.delete(e)}}raf=rolling.size?requestAnimationFrame(tick):0}
 // Ticked-off rows, with the weight they were ticked at: a row whose amount changes is no longer weighed
@@ -579,7 +585,9 @@ let gu={},ways=[];const U=()=>dough.cur?use(dough.cur):gu,PLAN=['start','day','e
 const chosen=u=>!!u.start&&!!u.day&&!u.auto,begun=u=>!!u.auto||baking2(u),timeOf=u=>u.start&&u.day?new Date(u.day).setHours(...u.start.split(':').map(Number)):slot();
 const leads=()=>S.leaven==='starter'||!!ahead(),leadOf=u=>leads()&&(u.lead??store.get('dough-lead')!==false);
 // Without the baking, a plan ends when the dough is ready to bake
-const bakeOf=u=>S.bake.length>0&&(u.bake??store.get('dough-bake')!==false),scoped=(u,f)=>bakeOf(u)||!S.bake.length?f():under({bake:[]},f);
+const bakeOf=u=>S.bake.length>0&&(u.bake??store.get('dough-bake')!==false),
+// A plan has one temperature, its own, also for the starter or the preferment: the one on the Levain page is for that page
+scoped=(u,f)=>under({ftemp:S.dtemp,...bakeOf(u)?{}:{bake:[]}},f);
 const doneName=()=>S.bake.length||/cook|fry|bake|kochen|frittier|backen|cuire|frire|cuocere|friggere|cocer|freír|hornear/i.test(S.steps.at(-1)?.n)?'Ready':chem(S)?'Ready to cook':'Ready to bake';
 // The steps of the recipe in S, with the shortest and longest time each may take
 const WHOLE=()=>allFlour().filter(x=>/whole|vollkorn|int[eé]gral|complet|spelt|dinkel|[ée]peautre|farro|espelta|rye|roggen|seigle|segale|centeno|emmer|einkorn/i.test(x.n)).reduce((t,x)=>t+x.p,0)>=50;
@@ -605,9 +613,9 @@ let lent=store.get('dough-feed');
 const enough=()=>S.leaven==='starter'&&(S.have>=S.use+S.rest-.5||S.have>=S.use&&S.have*1.5>S.use+S.rest);
 function leadList(fed){if(!leads())return[null];if(ahead()){const n=`Mix the ${ahead().toLowerCase()}`;const T=q15(ripe()*60),[a,b]=ripeTo(),tip=`${a}–${b} h is best at ${S.ftemp} °C, an hour or two either way is fine`,L=[];for(let m=q15(Math.max(90,T*.7));m<=T*1.4+30;m+=15)L.push({n,m,c:Math.abs(m-T)/T*42+(m<a*60||m>b*60?10:0),tip});return L}
  const p=plan(),h=p.h||1,need=S.use+S.rest;if(enough())return[null];const all=S.have>0&&need>S.have+.5?(need/S.have-1)/(1+h):0,gone=f=>Math.max(0,S.have-need/(1+f*(1+h))),F=[];
- const add=f=>{const t=peak(f,h,S.ftemp);if(t>=1.5&&t<=24&&!F.some(x=>Math.abs(x.f-f)<.05))F.push({f,w:f*h,pk:q15(t*60),disc:gone(f),all:f===all,cur:!!p.f&&Math.abs(p.f-f)<.05})};
+ const add=f=>{const t=peak(f,h,S.ftemp);if(t>=1.5&&t<=24&&!F.some(x=>Math.abs(x.f-f)<.05))F.push({f,w:f*h,pk:q15(t*60),disc:gone(f),all:f===all,own:!!p.f&&Math.abs(p.f-f)<.05})};
  const own=S.fmode!=='all'&&!!p.f&&!(Math.abs(p.f-lent)<.05);if(fed&&p.f)add(p.f);else{if(all)add(all);if(p.f&&p.f>all-.05)add(p.f);for(const f of RATIOS)if(f>all+.05)add(f)}if(!F.length){const f=[10,8,6,5,4,3,2,1.5].find(f=>peak(f,h,S.ftemp)<=16)??1.5;F.push({f,w:f*h,pk:q15(peak(f,h,S.ftemp)*60),disc:0,few:Math.ceil(need/(1+f*(1+h)))})}
- const best=new Map();for(const x of F)for(let w=-1;w<=WAIT+(fed?6:0);w+=.25){const m=x.pk+w*60,c=(own&&!fed?x.cur?0:40+x.disc*4:x.disc*4)+(w<0?-w*15:Math.min(w,4)*4+Math.max(0,w-4)*8);if(m>0&&!(best.get(m)?.c<=c))best.set(m,{...x,m,c,n:'Feed the starter'})}
+ const best=new Map();for(const x of F)for(let w=-1;w<=WAIT+(fed?6:0);w+=.25){const m=x.pk+w*60,c=(own&&!fed?x.own?0:40+x.disc*4:x.disc*4)+(w<0?-w*15:Math.min(w,4)*4+Math.max(0,w-4)*8);if(m>0&&!(best.get(m)?.c<=c))best.set(m,{...x,m,c,n:'Feed the starter'})}
  return[...best.values()]}
 // What to say about the feed, in clock times once it has to wait
 const feedNote=(x,t)=>{const l=x.ld;if(l.few)return S.have>0?`${wt(S.have)} of starter is too little for one feed. Build it up to ${l.few} g first`:`Needs about ${l.few} g of ripe starter`;const r=`1 : ${dec(l.f)} : ${dec(l.w)}${l.disc>=1?`, discarding ${Math.round(l.disc)} g`:''}`;return l.m<l.pk?`${r}, good to use a little before its peak`:l.m-l.pk<30?`${r}, peaks in about ${hh(l.pk/60)}`:`${r}, peaks around ${hm(Math.round((t+l.pk*MIN)/18e5)*18e5)} and is still good at ${hm(t+l.m*MIN)}`};
@@ -757,7 +765,7 @@ function choose(u,x,end){unquick(u);delete u.fix;delete u.cold;if(x.moved)setAt(
 function rescue(u,p){return scoped(u,()=>{const L=[],end=p.mode==='end',free=p.free,W=waysOf(u,p.lead,free),C=[...W('as'),...W('warm'),...W('chill')];
  if(end){for(const[way,name]of[[-1,'Make it earlier'],[1,'Make it later']]){const t=!(way<0&&p.late)&&nearTo(C,p.t,free,way,way<0?96:576);if(t)L.push({name,note:`Ready ${small(when(t))}`,go:()=>setAt(u,t)})}}
  else for(let k=1;k<=288;k++){const x=p.t+k*9e5;if(!taken(x)&&works(C,'start',x,free,p.t)){L.push({name:'Begin later',note:`${when(x)}, with the night free`,go:()=>setAt(u,x)});break}}
- if(p.lead&&S.leaven==='starter'&&!enough()){const F=waysOf(u,false,free),b=[...options(u,false,p.mode,p.t,free)][0];if(b&&!b.set)L.push({name:'Use a starter that is already fed',note:end?`Begin ${small(when(b.s))}`:`Ready ${small(when(b.end))}`,go:()=>{u.lead=false;delete u.way}})}
+ if(p.lead&&S.leaven==='starter'&&!enough()){const F=waysOf(u,false,free),b=[...options(u,false,p.mode,p.t,free)][0];if(b&&!b.set&&!(b.moved>36e5))L.push({name:'Use a starter that is already fed',note:end?`Begin ${small(when(b.s))}`:`Ready ${small(when(b.end))}`,go:()=>{u.lead=false;delete u.way}})}
  if(!p.late){const n=solve(W('as'),p.mode,p.t,false)?.work.length&&under({},()=>{const b=solve(W('as'),p.mode,p.t,false);return b.work.filter((o,i)=>(i||end)&&taken(b.s+o*MIN)).length+(!end&&taken(b.end)?1:0)});L.push({name:'Plan it anyway',note:n===1?'With one step at a bad time':`With ${n} steps at a bad time`,go:()=>{u.off=1}})}
  return L})}
 // The changed version belongs to this bake only: the recipe keeps what is saved until someone saves the change
@@ -797,12 +805,12 @@ function planDraw(){const u=U();if(u.was&&dough.cur&&!dirty(dough)){delete u.was
  if(!end&&!begun(u)&&p.s-p.t>=9e5)h+=`<div class="with"><span>Begins at ${hm(p.s)}, ${p.moved&&p.s-p.t<=36e5?'so the time you want free stays free':'so nothing is discarded'}</span></div>`;
  let d=null;const li=(t,x)=>{const n=daysTo(t);let o='';if(n!==d){o=`${d===null?'':'</ul>'}<h3>${dayName(t)}</h3><ul class="tl">`;d=n}return o+x};
  for(const x of p.rows){const t=p.s+x.o*MIN,ni=!x.rest&&p.to>=SHORT&&(x.kids||[x.o]).some(o=>isNight(ofDay(p.s+o*MIN))),name=esc(x.n),label=ni?name.replace(/\S+$/,w=>`<i>${w}${MOON}</i>`):name,tag=x.kids?`every ${dur(x.every)}`:x.lead||!x.m?'':dur(near5(x.flex?q15(x.m):x.m)),body=`<b>${hm(t)}</b><span>${label}</span><small>${tag}</small>${x.tip||x.ld?.pk?`<em>${esc(x.ld?.pk?feedNote(x,p.s):x.tip)}</em>`:''}`;
-  h+=li(t,x.kids?`<li class="folds${foldsOpen?' open':''}"><button data-folds aria-expanded="${foldsOpen}">${body}</button></li>`+(foldsOpen?x.kids.map((o,i)=>`<li class="kid${i===x.kids.length-1?' last':''}"><b>${hm(p.s+o*MIN)}</b><span>${esc(x.one)} ${i+1}</span></li>`).join(''):''):`<li>${body}${x.flex&&p.v.items[p.v.w]?`<div class="adj"><button data-chill="-1" aria-label="Less time in the fridge">−</button><button data-chill="1" aria-label="More time in the fridge">+</button></div>`:''}${x.ld&&S.leaven==='starter'&&!x.ld.cur?`<button class="setlev" data-peak="${x.ld.all?0:x.ld.f}">Use this on the Levain page</button>`:''}</li>`)}
+  h+=li(t,x.kids?`<li class="folds${foldsOpen?' open':''}"><button data-folds aria-expanded="${foldsOpen}">${body}</button></li>`+(foldsOpen?x.kids.map((o,i)=>`<li class="kid${i===x.kids.length-1?' last':''}"><b>${hm(p.s+o*MIN)}</b><span>${esc(x.one)} ${i+1}</span></li>`).join(''):''):`<li>${body}${x.flex&&p.v.items[p.v.w]?`<div class="adj"><button data-chill="-1" aria-label="Less time in the fridge">−</button><button data-chill="1" aria-label="More time in the fridge">+</button></div>`:''}${x.ld&&S.leaven==='starter'&&!(Math.abs(plan().f-x.ld.f)<.05)?`<button class="setlev" data-peak="${x.ld.all?0:x.ld.f}">Use this on the Levain page</button>`:''}</li>`)}
  h+=li(p.end,`<li class="end"><b>${hm(p.end)}</b><span>${p.v.done}</span><small></small></li>`)+'</ul>';
  // The other ways wait behind a question at the end: first comes the plan itself
  if(!begun(u)){const O=p.others??=others(u,p),open=asked===u;if(O.length)h+=`<button class="altq" data-ask aria-expanded="${open}">Want a different schedule?${GOES}</button>${open?list(O):''}`}
  put2($('line'),h);if(S.view==='schedule'){const nx=moments(p).filter(x=>x.t>Date.now()),a=nx.length?nx.slice(0,2):[];barDraw([...a,...(a.at(-1)?.end?[]:[{n:p.v.done,t:p.end}])].map(x=>({n:x.n===p.v.mix?'Mix':x.n,s:hm(x.t)})))}}
-function lineDraw(){const R=times(),temp=byTemp();$('tmoderow').hidden=!!chem(S);$('tbox').hidden=!temp||!S.steps.some(x=>role(x)!=='fix');$('addusual').hidden=S.steps.length>0;
+function lineDraw(){const R=times(),temp=byTemp();$('tmoderow').hidden=!!chem(S);{const n=ahead(),lead=leadOf(U())&&(n||!enough())&&(S.steps.length||S.bake.length)?(n||'Starter'):'',dough=temp&&S.steps.some(x=>role(x)!=='fix'),t=!lead?'Dough temperature':dough?`Dough and ${lead.toLowerCase()} temperature`:`${lead} temperature`;$('tbox').hidden=!dough&&!lead;const l=$('box-dtemp').querySelector('label');if(l.textContent!==t){l.textContent=t;$('r-dtemp').setAttribute('aria-label',t+' slider')}}$('addusual').hidden=S.steps.length>0;
  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.tmode));
  $('tnote').textContent=!temp?'':!R.R?'This recipe has no yeast, so there is no rise to estimate.':`${R.over?' The folds take longer than the bulk fermentation needs here.':''}`;$('tnote').hidden=!$('tnote').textContent;if(S.view==='schedule')planDraw()}
 function planText(){const p=planNow(U());let d=null;const o=[S.name];for(const x of moments(p)){const n=daysTo(x.t);if(n!==d){o.push('',new Date(five(x.t)).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'}));d=n}o.push(`${hm(x.t)}  ${x.n}${x.m?` (${dur(near5(x.m))})`:''}${x.tip?`, ${x.tip}`:''}`)}return o.join('\n')}
@@ -846,10 +854,21 @@ const scales=new Map();let grip=null,sudden=false;
 const longer=(s,max)=>{const x=s*1.3,t=10**Math.floor(Math.log10(x)),u=t*(x/t<2?.1:.5);return Math.min(max,+(Math.ceil(x/u-1e-9)*u).toFixed(4))};
 function scaleOf(k,p,hi,max){if(hi>=max)return hi;const L=[hi];while(L.at(-1)<max)L.push(longer(L.at(-1),max));let i=Math.max(0,L.indexOf(scales.get(k)??hi));if(grip===k)return Math.max(L[i],p);
  while(i<L.length-1&&p>=L[i])i++;while(i&&p<L[i-1]*.9)i--;scales.set(k,L[i]);return L[i]}
-function scaleTo(r,to,p,cap){const from=Math.max(+r.max||0,p),had=r._to,put=x=>{r.max=x;r.value=p;r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min))};r._cap=cap;r._p=p;if(had===to&&r._raf){r.max=from;r.value=p;return}
- cancelAnimationFrame(r._raf);r._raf=0;r._to=to;if(had==null||had===to||grip||sudden||calm.matches||!r.offsetParent){put(to);return}
- const t0=performance.now(),go=t=>{const k=Math.min(1,Math.max(0,(t-t0)/280)),q=1-(1-k)**3;p=r._p;put(Math.max(p,from+(to-from)*q));r._raf=k<1?requestAnimationFrame(go):0};put(from);r._raf=requestAnimationFrame(go)}
-addEventListener('pointerdown',e=>{if(e.target.type==='range')grip=e.target.dataset.p||e.target.id.slice(2)},true);
+/* The handle follows the finger or the mouse smoothly, while the number goes up in its steps; r._raw is where the handle really is.
+   Once it is let go it glides to the step, together with a scale that has become longer or shorter */
+const onStep=(r,x)=>{const lo=+r.min,st=r._st,v=lo+Math.round((x-lo)/st)*st;return+Math.min(r._cap,Math.max(lo,v)).toFixed(4)};
+function showAt(r,x,max,step){r.step=step;r.max=max;r.value=x;r.style.setProperty('--p',(x-r.min)/(max-r.min))}
+// Taken hold of, also in the middle of a glide: it stays where it is
+function hold(r){cancelAnimationFrame(r._raf);r._raf=0;r.step='any';r._raw=+r.value}
+function scaleTo(r,k,to,p,cap,st){r._cap=cap;r._st=st;const was=r._end,raw=r._raw;
+ if(grip===k){cancelAnimationFrame(r._raf);r._raf=0;r._end=[to,p];const x=raw??p;showAt(r,x,Math.max(to,x),'any');return}
+ if(r._raf&&was[0]===to&&was[1]===p)return;
+ cancelAnimationFrame(r._raf);r._raf=0;r._raw=null;r._end=[to,p];const longer=was&&Math.abs(r.max-to)>1e-9;
+ if(!was||sudden||calm.matches||!r.offsetParent||!longer&&(raw==null||Math.abs(raw-p)<1e-9)){showAt(r,p,to,st);return}
+ const x0=raw??p,m0=Math.max(+r.max,x0),t0=performance.now(),T=longer?280:180,go=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T)),q=1-(1-k)**3,x=x0+(p-x0)*q;if(k<1){showAt(r,x,Math.max(x,m0+(to-m0)*q),'any');r._raf=requestAnimationFrame(go)}else{r._raf=0;showAt(r,p,to,st)}};
+ showAt(r,x0,m0,'any');r._raf=requestAnimationFrame(go)}
+addEventListener('pointerdown',e=>{const r=e.target;if(r.type!=='range')return;grip=r.dataset.p||r.id.slice(2);hold(r)},true);
+addEventListener('input',e=>{if(grip&&e.target.type==='range'&&!held)e.target._raw=+e.target.value},true);
 for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(grip&&!held){grip=null;render()}});
 const KINDS=[['flour','Flour'],['liquid','Liquids'],['lev','Leavening'],['salt','Salt'],['imp','Dough improvers'],['rich','Enrichments'],['soak','Soaker'],['inc','Inclusions'],['extra','Extra weight']],SALT='Salt';
 // What the less common words mean, by their names in the sheet. Where a language already names the category by its examples, they are not said twice
@@ -916,7 +935,7 @@ const nameHtml=x=>`<div class="nmw">${x.fixed?'<span class="nm"><span class="t">
 const valHtml=x=>`<span class="pv"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-p="${esc(x.k)}"><span class="soft"></span></span><input type="range" data-p="${esc(x.k)}">`;
 const rowHtml=x=>nameHtml(x.it)+valHtml(x.it);
 function rowFill(e,x){const it=x.it;if(e._k!==it.k){if(e._k)e.innerHTML=rowHtml(x);e._k=it.k}const n=e.querySelector('input[inputmode]'),r=e.querySelector('input[type=range]'),lab=(a,t)=>{if(a._l!==t){a._l=t;a.setAttribute('aria-label',t)}};
- for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed],['noted',it.note]])e.classList.toggle(c,!!on);r.min=it.lo;r.step=it.st;scaleTo(r,scaleOf(it.k,it.p,it.hi,it.max),it.p,it.max);if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
+ for(const[c,on]of[['one',it.one],['ask',it.ask],['new1',x.first],['nil',!it.one&&!it.p&&!it.fixed],['noted',it.note]])e.classList.toggle(c,!!on);r.min=it.lo;scaleTo(r,it.k,scaleOf(it.k,it.p,it.hi,it.max),it.p,it.max,it.st);if(it.ask)n.placeholder='Type weight';if(document.activeElement!==n)n.value=it.ask&&!it.p?'':ingNum(it);n.nextElementSibling.textContent=it.u;lab(n,it.n);lab(r,it.n+' slider');
  const m=e.querySelector('small'),t=it.k==='starter'&&S.sunit==='g'?+(x.of).toFixed(1)+(slim()?'\u00a0%':'% of flour'):it.note||'';if(m.textContent!==t)m.textContent=t}
 // With the names of the categories, salt goes without one, and several liquids show the hydration they add up to
 function edDraw(r,sk){const a=ings(),on=a.filter(x=>x.kind==='soak'&&x.p>0),all=on.length>1?`${+sumOf(on).toFixed(1)} %, ${wt(sk.reduce((t,x)=>t+x.dry,0))} dry`:'',of=r.st/r.fl*100,out=[];let was='';for(const it of a){const first=was&&was!==it.kind;if(look==='detailed'&&was!==it.kind&&it.kind!=='salt')out.push({k:'h:'+it.kind,c:'gh',n:KINDS[rankOf(it.kind)][1],v:it.kind==='liquid'&&S.liqs.length&&a.filter(x=>x.kind==='liquid').length>1?`Hydration ${+S.hyd.toFixed(1)} %`:it.kind==='soak'?all:''});
@@ -1006,7 +1025,7 @@ function render(){if(!views().includes(S.view))S.view='recipe';const r=calc(S),w
  preDraw(a,w,li);{const o=dough.orig||guest||free;sudden=o!==keptOf;if(sudden){keptOf=o;kept.clear();scales.clear()}}edDraw(r,k);sudden=false;
  flow($('soakout'),k.length?[...k.flatMap(x=>[{k:'oh:'+x.t,c:'h',n:SOAKNAME[x.t]},...x.l.map(y=>({k:'os:'+y.n,c:'r',n:y.n,g:y.g,p:'',e:r.over?'':y.k})),{k:'os:w:'+x.t,c:'r',n:'Water',g:x.water,p:'',e:''},{k:'ot:'+x.t,c:'tot',n:'Total',g:x.g},{k:'od:'+x.t,c:'s soft',n:soakDry(x,w)},{k:'on:'+x.t,c:'s soft',n:SOAKSAY[x.t]}]),{k:'on#',c:'s soft',n:`The water of the soaker is already accounted for: the dough stays at ${+(w.hyd??S.hyd).toFixed(1)} % hydration.`}]:[]);
  flow($('out'),[...k.length?[{k:'oh#',c:'h',n:'Dough'}]:[],...b.map(li('ob:')),{k:'o#tot',c:'tot',n:'Total',g:w.total},...(sub?[{k:'o#sub',c:'s soft',n:sub}]:[]),...(S.bowl?[{k:'o#bowl',c:'tot',n:`With ${wt(S.bowl)} container`,g:w.total+S.bowl}]:[]),...(oops?[{k:'o#oops',c:'warn',n:oops}]:[]),...(r.over?[{k:'o#over',c:'warn',n:w.sf>0?'The soaker, with the starter or preferment, takes more flour or water than this dough has. Use less flour in the soaker, or set how much water it takes up.':'The starter or preferment holds more flour or water than this dough needs. Use less of it or make more dough.'}]:[])]);
- for(const[k,,lo,hi,st]of[...G,...H]){const x=$('r-'+k);x.min=lo;x.step=st;scaleTo(x,scaleOf(k,S[k],hi,R[k][1]),S[k],R[k][1]);if(act!==k)$(k).value=val(k)}
+ for(const[k,,lo,hi,st]of[...G,...H]){const x=$('r-'+k);x.min=lo;scaleTo(x,k,scaleOf(k,S[k],hi,R[k][1]),S[k],R[k][1],st);if(act!==k)$(k).value=val(k)}
  for(const k of['n','w','fe','feed','fwater','use','have','rest'])if(act!==k)$(k).value=val(k);
  grams();
 
@@ -1042,7 +1061,8 @@ function preWhen(){if(!ahead())return;const AHEAD=ripeTo();const u=uses[dough.cu
   else if(p?.ok){const s=p.s+p.mix*MIN,lo=s-AHEAD[1]*36e5,hi=s-AHEAD[0]*36e5;if(s>Date.now()&&hi<=Date.now())t+=` Starting at ${hm(s)} ${d(s)} is too soon for that.`;else if(s>Date.now())t+=` To start at ${hm(s)} ${d(s)}, that is between ${h(q(lo))}${d(lo)===d(hi)?'':' '+d(lo)} and ${h(q(hi))} ${d(hi)}.`}}
  else if(!u?.auto||u.auto===2){const from=u?.auto?timeOf(u):Date.now(),lo=q(from+AHEAD[0]*36e5),hi=q(from+AHEAD[1]*36e5);if(hi>Date.now())t+=` Mixed ${u?.auto?'at '+hm(from):'now'}, it is ready between ${h(lo)}${d(lo)===d(hi)?'':' '+d(lo)} and ${h(hi)} ${d(hi)}.`}
  if($('prewhen').textContent!==t)$('prewhen').textContent=t}
-const state=()=>({S,cur:dough.cur,orig:dough.orig,done:[...done],doneAt});
+// lv: this device has had the change of the usual amounts of starter in 0.12.7, from 30 and 20 g to 10 g each
+let lv=0;const state=()=>({S,cur:dough.cur,orig:dough.orig,done:[...done],doneAt,lv});
 // Short messages, with a button where there is something to undo or to do next
 let noteT;function note(t,undo,label='Undo',ms){const n=$('toast');clearTimeout(noteT);n.textContent=t;if(!t)return;if(undo){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{note('');undo()};n.append(b)}noteT=setTimeout(()=>note(''),ms||(undo?8000:3500))}
 const wipe=p=>{for(const k of[...done.keys()])if(k.startsWith(p))done.delete(k)};
@@ -1158,7 +1178,7 @@ async function revAdd(){const q=reverse(rev);if(!q||q.bad)return;const v=pack(do
   const q=R.getBoundingClientRect();if(e.target===R&&(e.clientX||e.clientY)&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom))R.close()})}
 function set(k,v){if(!Number.isFinite(v))return;if(k==='n')v=Math.round(v);S[k]=Math.min(R[k][1],Math.max(R[k][0],v));render()}
 const num=(k,v)=>k==='yeast'?v/yf():v;
-document.addEventListener('input',e=>{const id=e.target.id,x=e.target.value,q=e.target.dataset.p;if(q&&e.target.dataset.p.length>1&&e.target.closest('#v-recipe')){const y=ingAt(q);if(y&&x!==''&&x!=='0.'&&(e.target.type==='range'||+x>=(y.min??y.lo)&&+x<=y.max))ingSet(q,+x);return}
+document.addEventListener('input',e=>{const id=e.target.id,x=e.target.type==='range'&&grip?String(onStep(e.target,+e.target.value)):e.target.value,q=e.target.dataset.p;if(q&&e.target.dataset.p.length>1&&e.target.closest('#v-recipe')){const y=ingAt(q);if(y&&x!==''&&x!=='0.'&&(e.target.type==='range'||+x>=(y.min??y.lo)&&+x<=y.max))ingSet(q,+x);return}
  const w=e.target.dataset;if(id==='start'){setStart(x);return}if(w.sr)return;if(w.sn)return setStep(+w.sn,{n:plain(x)});if(w.st)return setStep(+w.st,{t:x});if(w.sx){if(+x>=1&&+x<=20)setStep(+w.sx,{x:Math.round(+x)});return}
  if(w.bn)return setBake(+w.bn,{n:plain(x)});if(w.b==='s')return setBake(+w.i,{s:e.target.checked});if(w.b){const[lo,hi]=w.b==='c'?[30,550]:[0,600];if(x!==''&&+x>=lo&&+x<=hi)setBake(+w.i,{[w.b]:Math.round(+x)});return}if(id.startsWith('r-'))set(key(id.slice(2)),num(id.slice(2),+x));
  else if(id==='name'){S[A().nk]=x===word(A().orig?.name??'')?A().orig.name:x;render()}
@@ -1215,13 +1235,13 @@ function sliderAt(el,cx,cy){let f=el.closest?.('.f,.pick,.et,.add');
  // Where the slider takes up the row, the name and the number lie on top of it: near the handle they still belong to it at once, elsewhere after a rest
  const c=el.closest('button,input,select');if(c&&!(slim()&&el!==document.activeElement&&(onKnob||c.matches('.nm,.pv input'))))return null;return{x,q,k,onKnob}}
 {let h=null,mute=0;const drop=()=>{if(!h)return;clearTimeout(h.rest);h.x.classList.remove('arm','hot');const was=held;if(was)mute=Date.now();h=held=null;if(was){grip=null;render()}};
- const grab=x=>{held=h;grip=h.x.dataset.p||h.x.id.slice(2);h.sx=x;h.v=+h.x.value;h.span=h.x.max-h.x.min;h.x.classList.replace('arm','hot');document.activeElement?.blur()};
- addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(e.target,t.clientX,t.clientY);if(!a)return;
+ const grab=x=>{held=h;grip=h.x.dataset.p||h.x.id.slice(2);h.sx=x;hold(h.x);h.v=+h.x.value;h.last=onStep(h.x,h.v);h.span=h.x.max-h.x.min;h.x.classList.replace('arm','hot');document.activeElement?.blur()};
+ addEventListener('touchstart',e=>{drop();if(!coarse.matches||e.touches.length>1)return;const t=e.touches[0],a=sliderAt(beneath(e,t),t.clientX,t.clientY);if(!a)return;
   const arm=()=>{h.rest=0;h.x.classList.add('arm')};h={...a,sx:t.clientX,sy:t.clientY};if(a.onKnob)arm();else h.rest=setTimeout(arm,250)},{passive:true});
  addEventListener('touchmove',e=>{if(!h)return;const t=e.touches[0],dx=t.clientX-h.sx,dy=t.clientY-h.sy;
   if(!held){const ax=Math.abs(dx),ay=Math.abs(dy);if(h.rest){if(ax>6||ay>6||e.touches.length>1)drop();return}if(e.touches.length>1||ay>8&&ay>=ax){drop();return}if(ax<4||ax<=ay)return;grab(t.clientX)}
-  if(e.cancelable)e.preventDefault();const x=h.x,lo=+x.min,hi=x._cap??+x.max,st=+x.step,v=Math.min(hi,Math.max(lo,+(lo+Math.round((h.v+(t.clientX-h.sx)/(h.q.width-22)*h.span-lo)/st)*st).toFixed(4)));
-  if(Math.abs(v-x.value)>st/2){if(v>x.max)x.max=v;x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
+  if(e.cancelable)e.preventDefault();const x=h.x,raw=Math.min(x._cap,Math.max(+x.min,h.v+(t.clientX-h.sx)/(h.q.width-22)*h.span)),v=onStep(x,raw);x._raw=raw;showAt(x,raw,Math.max(x._end[0],raw),'any');
+  if(v!==h.last){h.last=v;x.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
  // A drag that began on a name must not open it afterwards
  addEventListener('click',e=>{if(Date.now()-mute<350&&e.target.closest('.f'))e.preventDefault(),e.stopPropagation()},true);
  for(const t of['touchend','touchcancel'])addEventListener(t,drop);
@@ -1237,11 +1257,11 @@ function sliderAt(el,cx,cy){let f=el.closest?.('.f,.pick,.et,.add');
   for(const[k,st]of g.side){const c=st.firstChild;c.style.transition=t;c.style.transform=`translate3d(${dx+k*W}px,0,0)`}
   $('pill').style.transition=ms?t:'none';const n=views().length-1;pill(Math.max(-.06,Math.min(n+.06,g.i-dx/W)))};
  const clean=()=>{for(const st of g.side.values())st.remove();page.style.transition=page.style.transform='';$('pill').style.transition='none';const to=g.to;g.off();g=null;if(to)goView(to);pill(views().indexOf(S.view));void $('pill').offsetWidth;$('pill').style.transition='';barShow()};
- const start=e=>{const t=e.touches[0],x=e.target;if(g?.out){clearTimeout(g.out);clean()}else if(g)return;
+ const start=e=>{const t=e.touches[0],on=e.target,x=beneath(e,t);if(g?.out){clearTimeout(g.out);clean()}else if(g)return;
   if(e.touches.length>1||!x.closest?.('#p-calc')||x.closest('input[type=range],[data-s],[data-f]')||x===document.activeElement&&x.matches('input,select,textarea')||t.clientX<20||t.clientX>innerWidth-20)return;const sl=sliderAt(x,t.clientX,t.clientY);if(sl&&(!slim()||sl.onKnob))return;
   // Listening on the touched element itself: it keeps getting the moves even if a redraw replaces it
-  const off=()=>{x.removeEventListener('touchmove',move);x.removeEventListener('touchend',up);x.removeEventListener('touchcancel',up)};
-  g={x:t.clientX,y:t.clientY,on:0,dx:0,i:views().indexOf(S.view),side:new Map(),log:[],off};x.addEventListener('touchmove',move,{passive:true});x.addEventListener('touchend',up);x.addEventListener('touchcancel',up)};
+  const off=()=>{on.removeEventListener('touchmove',move);on.removeEventListener('touchend',up);on.removeEventListener('touchcancel',up)};
+  g={x:t.clientX,y:t.clientY,on:0,dx:0,i:views().indexOf(S.view),side:new Map(),log:[],off};on.addEventListener('touchmove',move,{passive:true});on.addEventListener('touchend',up);on.addEventListener('touchcancel',up)};
  const move=e=>{if(!g||g.out)return;if(held){g.off();g=null;return}const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
   if(!g.on){if(e.touches.length>1||Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){g.off();g=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.4)return;
    g.on=1;g.x=t.clientX;document.activeElement?.blur();$('bar').classList.remove('up');$('up').classList.remove('up');$('topbar').classList.remove('away')}
@@ -1282,7 +1302,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(d.p){b.blur();document.activeElement?.blur();setMode(d.p);return}
  if(d.way){const w=ways[+d.way];document.activeElement?.blur();asked=null;w?.go();render();if(resNow().getBoundingClientRect().top<84)resNow().scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});return}
  if('folds'in d){foldsOpen=!foldsOpen;planDraw();return}if('ask'in d){asked=asked===U()?null:U();planDraw();barShow();$('line').querySelector('.altq')?.focus({preventScroll:true});if(asked)$('line').querySelector('.opts')?.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'nearest'});return}if(d.inc2){const u=U(),k=d.inc2,on=k==='lead'?!leadOf(u):!bakeOf(u);u[k]=on;store.set('dough-'+k,on);if(!begun(u))delete u.fix;render();return}if(d.chill){chillBy(+d.chill);return}if('cold'in d){const u=U();delete u.cold;if(!begun(u))delete u.fix;render();return}if('unquick'in d){unquick(U());render();return}
- if(d.peak){if(+d.peak){const h=S.fmode==='all'?S.fh/100:S.fwater/S.feed;S.fmode='time';S.feed=+d.peak;S.fwater=+(d.peak*h).toFixed(2);store.set('dough-feed',lent=+d.peak)}else S.fmode='all';b.blur();goView('levain');return}
+ if(d.peak){S.ftemp=S.dtemp;if(+d.peak){const h=S.fmode==='all'?S.fh/100:S.fwater/S.feed;S.fmode='time';S.feed=+d.peak;S.fwater=+(d.peak*h).toFixed(2);store.set('dough-feed',lent=+d.peak)}else S.fmode='all';b.blur();goView('levain');return}
  if(b.id==='nightsw'){const u=U();u.off?delete u.off:u.off=1;if(!begun(u))delete u.fix;render();return}
  if(b.id==='unplan'||b.id==='tonow'){const u=U(),was=Object.fromEntries(PLAN.map(k=>[k,u[k]])),id=dough.cur;clearAt(u);render();note(b.id==='tonow'?'The plan starts now.':'Plan cleared.',()=>{for(const k of PLAN)if(k!=='was')was[k]===undefined?delete u[k]:u[k]=was[k];if(dough.cur===id){S.start=u.start??nowT();render()}lists()});return}
  if(d.tick){const k=d.tick;if(done.has(k))done.delete(k);else{done.set(k,b.closest('li').querySelector('b')._to);doneAt=Date.now()}render();if(done.has(k))ticked(b);if(guest&&done.has(k))keep();else if(done.has(k)&&k[0]!=='f'&&k[0]!=='p')overdue();return}
@@ -1382,17 +1402,58 @@ const IN={rec:'calc',calc:'calc',guest:'calc'},PAGES=['home','search','mine','ne
 let first=true,here={i:0,p:'home'},ys={},vs={},skipNew=false;history.scrollRestoration='manual';
 function show(st,y=0,v){leaving=false;asked=null;if(st.p==='scratch')st={...st,p:'calc'}; // its name until 0.10.0
  if(st.p==='rec'&&!dough.D.some(d=>d.id===st.id)||st.p==='guest'&&!guest){go('home',{},'stay');return}
- here=st;const box=IN[st.p]||st.p,tab=TABS.includes(box);for(const p of PAGES)$('p-'+p).hidden=p!==box;$('brand').hidden=$('nav').hidden=!tab;
+ here=st;const box=IN[st.p]||st.p,tab=TABS.includes(box);for(const p of PAGES){const e=$('p-'+p);e.hidden=p!==box;if(e.hidden)e.classList.remove('still')}opening=true;$('brand').hidden=$('nav').hidden=!tab;
  for(const b of $('nav').children)b.dataset.go===st.p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  if(st.p==='rec')load(dough,dough.D.find(d=>d.id===st.id));else if(st.p==='calc')loadFree();else if(st.p==='guest')render();if(v&&box==='calc'&&S.view!==v&&views().includes(v)){S.view=v;render()}
- if(box!=='calc'){for(const id of['bar','up'])$(id).classList.remove('up');$('act').classList.remove('on')}lists();tint();stamp();if(box==='set')checkVersion();{const e=[...$('p-'+box).querySelectorAll('h1')].find(e=>!e.hidden),t=box==='home'?'':e?.textContent.trim();document.title=(t?tr(t)+' – ':'')+tr('Dough calculator');if(e&&!first){e.tabIndex=-1;e.focus({preventScroll:true})}first=false}$('topbar').classList.remove('away');scrollTo(0,y);lastY=y;dispatchEvent(new CustomEvent('dough-page',{detail:st.p}))}
+ if(box!=='calc'){for(const id of['bar','up'])$(id).classList.remove('up');$('act').classList.remove('on')}lists();tint();stamp();if(box==='set')checkVersion();{const e=[...$('p-'+box).querySelectorAll('h1')].find(e=>!e.hidden),t=box==='home'?'':e?.textContent.trim();document.title=(t?tr(t)+' – ':'')+tr('Dough calculator');if(e&&!first){e.tabIndex=-1;e.focus({preventScroll:true})}first=false}$('topbar').classList.remove('away');scrollTo(0,y);lastY=y;dispatchEvent(new CustomEvent('dough-page',{detail:st.p}));opening=false}
 // how: a new step, or 'stay' to replace the current one
-function go(p,x={},how,url){const s={i:here.i+(how?0:1),p,...x};if(p==='new')skipNew=false;if(!how){ys[here.i]=scrollY;vs[here.i]=IN[here.p]?S.view:0}history[how?'replaceState':'pushState'](s,'',url);show(s)}
+function go(p,x={},how,url){const s={i:here.i+(how?0:1),p,...x};if(p==='new')skipNew=false;if(!how){ys[here.i]=scrollY;vs[here.i]=IN[here.p]?S.view:0}history[how?'replaceState':'pushState'](s,'',url);travel(()=>show(s),s)}
+/* Opening a recipe from a list: its icon and name travel to the title, the list fades and the recipe rises a little into its place. Going
+   back is the same the other way round. Where the browser cannot do this, or motion is not wanted, the page simply changes */
+const rowsOf={},labelled=[];let tapped=null,due=null,trip=0,going=null;
+// A browser takes no taps while pages change over like this, so a finger on the screen ends it and nobody has to wait
+addEventListener('pointerdown',()=>{if(!due)going?.skipTransition()},true);
+// What is under a finger that came down while it was still going on
+const beneath=(e,t)=>e.target===document.documentElement?document.elementFromPoint(t.clientX,t.clientY)||e.target:e.target;
+addEventListener('click',e=>{if(due){e.preventDefault();e.stopPropagation();return}const b=e.target.closest?.('[data-open],[data-lib],#go');tapped=b&&{b,t:Date.now()}},true);
+const unname=()=>{for(const e of labelled.splice(0))e.style.viewTransitionName=''},label=(e,n)=>{e.style.viewTransitionName=n;labelled.push(e)};
+// Where an icon and the first line of a name stand, whatever the space around them
+function standing(icon,name){const a=icon.getBoundingClientRect(),b=name.getBoundingClientRect(),c=getComputedStyle(name),n=k=>parseFloat(c[k])||0,top=n('paddingTop')+n('borderTopWidth'),lh=n('lineHeight');
+ return{ix:a.left,iy:a.top,iw:a.width,x:b.left,y:b.top+top,top,f:n('fontSize'),lh,lines:Math.max(1,Math.round((b.height-top-n('paddingBottom')-n('borderBottomWidth'))/lh))}}
+// The icon and the name of a row, or nothing where it is no recipe, such as the card that offers a first one
+const inRow=b=>{const a=[b?.querySelector('.ico'),b?.querySelector(b.id==='go'?'strong>span':'span>b')];return a[0]&&a[1]&&b.offsetParent?a:null};
+function travel(change,s,back,own){due?.();unname();
+ const rec=p=>p==='rec'||p==='guest',box='p-'+(IN[s.p]||s.p),root=document.documentElement,id=here.id,tap=tapped;tapped=null;let b=null;
+ if(own){change();$(box).classList.add('still');return}
+ if(back?!rec(here.p)||!rowsOf[s.i]:!rec(s.p)||!tap||Date.now()-tap.t>400||!inRow(tap.b)){change();return}
+ if(!back)rowsOf[here.i]=tap.b.id==='go'?'#go':tap.b.dataset.open?`[data-open="${tap.b.dataset.open}"]`:`[data-lib="${tap.b.dataset.lib}"]`;
+ if(!document.startViewTransition||calm.matches||document.hidden){change();return}
+ const mine=++trip,inTitle=()=>[$('icon').querySelector('.ico'),$('name')];
+ const mark=([i,n])=>{label(i,'r-icon');label(n,'r-name');return standing(i,n)},page=()=>{label($('topbar'),'r-tabs');label($('page'),'r-body');label($('bar'),'r-bar');if($('act').classList.contains('on'))label($('act'),'r-act')};
+ let A,B=null;root.classList.add('travel');if($('toast').textContent)label($('toast'),'r-note');
+ if(back){A=mark(inTitle());page()}else A=mark(inRow(tap.b));
+ const run=()=>{if(due!==run)return;due=null;unname();change();$(box).classList.add('still');if($('toast').textContent)label($('toast'),'r-note');
+  if(!back){B=mark(inTitle());page();return}
+  b=[...document.querySelectorAll(rowsOf[s.i])].find(e=>e.offsetParent)||(s.p==='home'&&id&&top()?.id===id?$('go'):null);const r=b?.getBoundingClientRect(),row=inRow(b);if(row&&r.bottom>0&&r.top<innerHeight)B=mark(row)};
+ due=run;const t=going=document.startViewTransition(run),T=340,line='linear',on=[{opacity:0},{opacity:1}],off=[{opacity:1},{opacity:0}];
+ const move=(part,frames,duration,delay=0,easing='cubic-bezier(.3,.05,.1,1)')=>root.animate(frames,{duration,delay,easing,fill:'both',pseudoElement:`::view-transition-${part}`});
+ t.ready.then(()=>{
+  if(B){const d=devicePixelRatio,px=x=>Math[d>1?'floor':'round'](x*d)/d,k=A.f/B.f,y=A.y+(A.lh-B.lh*k)/2-B.top*k;
+   move('group(r-icon)',[{transform:`translate(${A.ix}px,${A.iy}px) scale(${A.iw/B.iw})`},{transform:`translate(${px(B.ix)}px,${px(B.iy)}px)`}],T);
+   move('group(r-name)',[{transform:`translate(${A.x}px,${y}px) scale(${k})`},{transform:`translate(${px(B.x)}px,${px(B.y-B.top)}px)`}],T);
+   // The same name on one line here and on two there: one fades into the other on the way
+   if(A.lines===B.lines)move('old(r-name)',[{opacity:0},{opacity:0}],1);else{const was={transform:`translateY(${(A.y-A.top-y)/k}px) scale(${1/k})`,transformOrigin:'0 0'};move('old(r-name)',off.map(x=>({...was,...x})),150,0,line);move('new(r-name)',on,150,40,line)}}
+  else for(const n of['icon','name'])move(`old(r-${n})`,off,120,0,line);
+  move('old(root)',off,110,0,line);move('new(root)',on,190,back?80:115,line);
+  if(back){for(const n of['tabs','bar','act'])move(`old(r-${n})`,off,110,0,line);move('old(r-body)',[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(12px)'}],130)}
+  else{move('new(r-tabs)',on,190,150,line);for(const n of['bar','act'])move(`new(r-${n})`,on,200,130,line);move('new(r-body)',on,180,105,line);move('group(r-body)',[{translate:'0 24px'},{translate:'0 0'}],245,105,'cubic-bezier(.25,.5,.3,1)')}
+ }).catch(()=>{});
+ t.finished.catch(()=>{}).then(()=>{if(mine===trip){going=null;unname();root.classList.remove('travel')}})}
 let leaving=false;const leave=()=>{if(leaving)return;if(here.i>0){leaving=true;history.back()}else go('home',{},'stay')};
 function visit(p){if(p===here.p){scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});return}if(p==='home')leave();else go(p,{},TABS.includes(p)&&here.p!=='home'?'stay':undefined)}
 // Something went wrong that nobody expected: said once, with a way out
 let upset=false;const trouble=e=>{if(upset||!window.doughReady||/ResizeObserver|Script error/.test(e?.message))return;upset=true;note('Something went wrong here. Your recipes are safe.',()=>location.reload(),'Reload',12000)};addEventListener('error',trouble);addEventListener('unhandledrejection',e=>trouble(e.reason));
-addEventListener('popstate',e=>{for(const w of document.querySelectorAll('dialog[open]'))w.close();const s=e.state;if(!s?.p)return;if(skipNew&&s.p==='new'){skipNew=leaving=false;here=s;leave();return}show(s,ys[s.i]||0,vs[s.i])});
+addEventListener('popstate',e=>{for(const w of document.querySelectorAll('dialog[open]'))w.close();const s=e.state;if(!s?.p)return;if(skipNew&&s.p==='new'){skipNew=leaving=false;here=s;leave();return}travel(()=>show(s,ys[s.i]||0,vs[s.i]),s,true,e.hasUAVisualTransition)});
 const stamp=()=>store.set('dough-page',{p:here.p,id:here.id,t:Date.now()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stamp();gone=Date.now()}else{if(Date.now()-gone>18e5)greet();lists();follow()}});let gone=Date.now();
 $('start').addEventListener('change',()=>{if(coarse.matches)$('start').blur()});
@@ -1521,7 +1582,7 @@ const restore=o=>{if(!o?.S)return;
 S=clean(o.S);if(typeof o.S.plain!=='string')S.plain='Whole wheat flour';dough.cur=typeof o.cur==='string'?o.cur:null;dough.orig=dough.cur&&o.orig?pack(dough,clean(o.orig)):null;
  // Coming from the version without a home page: its open recipe keeps its ticks and unsaved changes
  if(dough.cur&&!uses[dough.cur])uses[dough.cur]={at:Date.now(),done:Date.now()-o.doneAt<288e5?o.done:[]};done=new Map(uses[dough.cur]?.done||[])};
-restore(store.get('dough-now2'));render();
+{const o=store.get('dough-now2');restore(o);if(o?.lv)lv=1;else if(!Object.values(uses).some(baking2)){lv=1;S.have=base.have;S.rest=base.rest}}render();
 (async()=>{const slow=0;db=window.doughStore;
  {const X=dough;let once=true;
  db.collection(X.col).onSnapshot(s=>{X.D=s.docs.map(d=>{const v=d.data();return{id:d.id,at:+v.at||0,v:pack(X,clean(v))}}).sort((a,b)=>a.at-b.at);
